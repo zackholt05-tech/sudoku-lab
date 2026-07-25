@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sudoku Space
 
-## Getting Started
+A deep-space Sudoku built with Next.js, React, and TypeScript — synthwave audio, a
+neon futuristic board, and a realistic animated starfield. Four difficulty tiers driven
+by a **technique-graded generator** (every puzzle is proven to have a unique solution and
+to be solvable by logic alone), plus the full gamified toolkit: pencil marks, hints,
+lives, scoring & combos, timer, best times, achievements, and a deterministic daily
+challenge.
 
-First, run the development server:
+**Play it:** deployed on Vercel.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=next.js) ![License](https://img.shields.io/badge/license-MIT-4fe0ff)
+
+## Features
+
+- **Four difficulties — really.** `easy · medium · hard · extreme` are graded by the set
+  of human techniques a puzzle actually requires (naked/hidden singles → locked
+  candidates → pairs/triples → X-wing → XY-wing), not by counting givens. Puzzles that
+  can't be solved without guessing are **rejected and regenerated**, so difficulty means
+  something.
+- **Guaranteed-unique puzzles.** Every generated board is verified to have exactly one
+  solution before it reaches you.
+- **Pencil marks.** Manual notes plus an optional **auto-candidates** mode that maintains
+  them as you play.
+- **Assists.** A next-logical-move **hint** engine, conflict / peer / same-number
+  highlighting, undo / redo, and erase.
+- **Your rules.** Choose **3-strikes lives** or **unlimited mistakes** in settings.
+- **Gamification.** Score with combos and speed / unit-completion bonuses, a timer,
+  per-difficulty best times and win stats, unlockable achievements with toasts, and a
+  **daily challenge** with a streak (same puzzle for everyone, every day).
+- **Audio.** A dreamy synthwave music loop and reactive SFX (place, note, error,
+  unit-complete chime, hint, win fanfare, achievement) — both independently mutable.
+- **Deep-space visuals.** A dedicated animated starfield canvas (nebula, Milky-Way dust
+  band, twinkling parallax stars) behind an angular neon board. Respects
+  `prefers-reduced-motion`.
+- **Runs entirely in your browser.** Puzzle generation happens off the main thread in a
+  Web Worker; best times, stats, achievements, the daily streak, and an in-progress game
+  all persist to `localStorage`. No backend, no accounts, no tracking.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Click / tap a cell | Select |
+| `1`–`9` | Enter a digit (or a pencil mark in notes mode) |
+| `Backspace` / `Delete` / `0` | Erase |
+| Arrow keys | Move selection |
+| `N` | Toggle notes mode |
+| `H` | Hint |
+| `Ctrl/⌘ + Z` | Undo |
+| `Ctrl/⌘ + Shift + Z` or `Ctrl/⌘ + Y` | Redo |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build    # production build
+npm start        # serve the production build
+npm test         # run the Vitest suite
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires Node 18+.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it works
 
-## Learn More
+The Sudoku engine lives in `sudoku/` as **pure, DOM-free, unit-tested TypeScript**, so its
+logic (and especially the generator's grading) is validated in Node before any UI runs.
 
-To learn more about Next.js, take a look at the following resources:
+- **`rng.ts`** — a seeded `mulberry32` PRNG + string hash, for reproducible generation and
+  the daily puzzle.
+- **`grid.ts`** — index math, the 27 units, peer sets, and bitmask candidate helpers.
+- **`solver.ts`** — an MRV backtracking solver plus `countSolutions(grid, cap)` for
+  uniqueness checks.
+- **`techniques.ts`** — ranked human techniques used for **both grading and hints**; each
+  returns the concrete move it found.
+- **`generator.ts`** — builds a random full solution via band / stack / digit transforms,
+  digs holes while keeping the solution unique, then grades the result. It only returns a
+  puzzle that lands in the requested tier.
+- **`generator.worker.ts`** — runs generation off-thread. `lib/puzzleSource.ts` serves an
+  instant puzzle from a precomputed **bank** (`puzzles.ts`) and quietly swaps in a freshly
+  generated one, so "New Game" never hangs.
+- **`daily.ts`** — maps a date → seed → deterministic puzzle.
+- **`game.ts` / `scoring.ts`** — the pure game reducer (place / note / auto-notes /
+  undo-redo / mistakes / win) and the score math.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The UI is plain **React DOM** (a CSS-grid board — accessible and keyboard-friendly); the
+only `<canvas>` is the background starfield. State flows through a tiny
+`useSyncExternalStore` store (`lib/store.ts`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Regenerating the puzzle bank
 
-## Deploy on Vercel
+```bash
+npx tsx scripts/genbank.ts   # rewrites sudoku/puzzles.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tone.js · Vitest · deployed on
+Vercel.
+
+## License
+
+[MIT](./LICENSE).
