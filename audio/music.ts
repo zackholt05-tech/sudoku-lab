@@ -3,6 +3,8 @@ type ToneModule = typeof import('tone');
 export interface Music {
   start(): void;
   stop(): void;
+  /** Set output level from a 0..1 linear gain (1 = the track's designed level). */
+  setVolume(gain01: number): void;
   dispose(): void;
 }
 
@@ -10,8 +12,9 @@ export interface Music {
 // progression (Cmaj7 – G7 – Am7 – Fmaj7), a soft sine bass, a shimmery
 // triangle arpeggio, and a whispering hat — all built in code, no audio files.
 export function createMusic(Tone: ToneModule): Music {
+  const BASE_DB = -9; // level at gain 1.0
   const reverb = new Tone.Reverb({ decay: 7, wet: 0.35 }).toDestination();
-  const master = new Tone.Volume(-9).connect(reverb);
+  const master = new Tone.Volume(BASE_DB).connect(reverb);
 
   const pad = new Tone.PolySynth(Tone.Synth, {
     oscillator: { type: 'fatsawtooth', spread: 34, count: 3 },
@@ -93,6 +96,9 @@ export function createMusic(Tone: ToneModule): Music {
       arpLoop.stop();
       hatLoop.stop();
       transport.stop();
+    },
+    setVolume(gain01: number) {
+      master.volume.rampTo(gain01 <= 0.001 ? -60 : BASE_DB + Tone.gainToDb(gain01), 0.05);
     },
     dispose() {
       chordLoop.dispose();

@@ -11,12 +11,15 @@ export interface Sfx {
   achievement(): void;
   win(): void;
   lose(): void;
+  /** Set output level from a 0..1 linear gain (1 = the set's designed level). */
+  setVolume(gain01: number): void;
   dispose(): void;
 }
 
 // Crisp, spacey UI sound effects to sit under the synthwave music.
 export function createSfx(Tone: ToneModule): Sfx {
-  const out = new Tone.Volume(-7).toDestination();
+  const BASE_DB = -7; // level at gain 1.0
+  const out = new Tone.Volume(BASE_DB).toDestination();
   const reverb = new Tone.Reverb({ decay: 1.8, wet: 0.18 }).connect(out);
 
   const bell = new Tone.PolySynth(Tone.Synth, {
@@ -74,6 +77,9 @@ export function createSfx(Tone: ToneModule): Sfx {
     },
     lose() {
       run(['G4', 'E4', 'C4', 'G3'], 0.16, '8n', 0.55);
+    },
+    setVolume(gain01: number) {
+      out.volume.rampTo(gain01 <= 0.001 ? -60 : BASE_DB + Tone.gainToDb(gain01), 0.05);
     },
     dispose() {
       bell.dispose();

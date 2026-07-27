@@ -8,9 +8,11 @@ import { PEERS, candidatesMask } from '@/sudoku/grid';
 export default function Board({
   state,
   onSelect,
+  highlight,
 }: {
   state: GameState;
   onSelect: (i: number) => void;
+  highlight: boolean;
 }) {
   const conflicts = useMemo(() => findConflicts(state.cells), [state.cells]);
   const sel = state.selected;
@@ -50,8 +52,8 @@ export default function Board({
               index={i}
               notes={notes}
               selected={i === sel}
-              peer={peerSet.has(i)}
-              same={selValue !== 0 && cell.value === selValue && i !== sel}
+              peer={highlight && peerSet.has(i)}
+              same={highlight && selValue !== 0 && cell.value === selValue && i !== sel}
               conflict={conflicts.has(i)}
             />
           );

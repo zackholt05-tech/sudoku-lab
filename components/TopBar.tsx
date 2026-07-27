@@ -13,6 +13,7 @@ export default function TopBar({
   sfxMuted,
   onToggleMusic,
   onToggleSfx,
+  showTimer,
 }: {
   state: GameState;
   elapsedMs: number;
@@ -22,6 +23,7 @@ export default function TopBar({
   sfxMuted: boolean;
   onToggleMusic: () => void;
   onToggleSfx: () => void;
+  showTimer: boolean;
 }) {
   const showLives = state.maxMistakes !== UNLIMITED;
   const remaining = Math.max(0, state.maxMistakes - state.mistakes);
@@ -63,7 +65,7 @@ export default function TopBar({
         </button>
       </div>
       <div className="hud-row">
-        <span className="chip">
+        <span className="chip" style={showTimer ? undefined : { visibility: 'hidden' }}>
           <b>Time</b>
           {formatTime(elapsedMs)}
         </span>

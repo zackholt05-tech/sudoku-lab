@@ -22,6 +22,7 @@ export interface GameState {
   selected: number | null;
   notesMode: boolean;
   autoNotes: boolean;
+  autoErase: boolean; // placing a digit clears it from peers' pencil marks
   status: GameStatus;
   mistakes: number;
   maxMistakes: number; // 3 for strikes; UNLIMITED for relaxed mode
@@ -35,6 +36,7 @@ export interface GameState {
 export interface GameOptions {
   maxMistakes?: number;
   autoNotes?: boolean;
+  autoErase?: boolean;
 }
 
 export function createGame(p: Puzzle, opts: GameOptions = {}): GameState {
@@ -52,6 +54,7 @@ export function createGame(p: Puzzle, opts: GameOptions = {}): GameState {
     selected: null,
     notesMode: false,
     autoNotes: opts.autoNotes ?? false,
+    autoErase: opts.autoErase ?? true,
     status: 'playing',
     mistakes: 0,
     maxMistakes: opts.maxMistakes ?? 3,
@@ -141,7 +144,7 @@ export function inputDigit(s: GameState, i: number, d: number): GameState {
   const wrong = s.solution[i] !== d;
   const cells = s.cells.slice();
   cells[i] = { ...cell, value: d, notes: 0, wrong };
-  if (!wrong) {
+  if (!wrong && s.autoErase) {
     for (const p of PEERS[i]) {
       const pc = cells[p];
       if (pc.notes & (1 << d)) cells[p] = { ...pc, notes: pc.notes & ~(1 << d) };
@@ -207,9 +210,11 @@ export function applyHint(s: GameState): GameState {
   const value = s.solution[target];
   const cells = s.cells.slice();
   cells[target] = { value, given: false, notes: 0, wrong: false };
-  for (const p of PEERS[target]) {
-    const pc = cells[p];
-    if (pc.notes & (1 << value)) cells[p] = { ...pc, notes: pc.notes & ~(1 << value) };
+  if (s.autoErase) {
+    for (const p of PEERS[target]) {
+      const pc = cells[p];
+      if (pc.notes & (1 << value)) cells[p] = { ...pc, notes: pc.notes & ~(1 << value) };
+    }
   }
   const status = boardSolved(cells, s.solution) ? 'won' : s.status;
   return commit(s, cells, { hintsUsed: s.hintsUsed + 1, selected: target, status });

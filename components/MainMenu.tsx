@@ -3,8 +3,10 @@
 import DifficultyMenu from './DifficultyMenu';
 import { DIFFICULTY_LABEL, type Difficulty } from '@/sudoku/types';
 import type { SavedGame } from '@/lib/persistence';
+import type { ThemeId } from '@/lib/themes';
 
 interface Props {
+  theme: ThemeId;
   dailyDifficulty: Difficulty;
   dailyStreak: number;
   dailyDone: boolean;
@@ -23,7 +25,15 @@ interface Props {
 export default function MainMenu(props: Props) {
   return (
     <main className="app menu-screen">
-      <h1 className="title">Sudoku&nbsp;Space</h1>
+      {props.theme === 'karg' ? (
+        <div className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo" src="/karg-logo.png" alt="Karg" />
+          <span className="brand-sub">Sudoku</span>
+        </div>
+      ) : (
+        <h1 className="title">Sudoku&nbsp;Space</h1>
+      )}
 
       <div className="menu">
         <button className="btn btn-primary daily-btn" onClick={props.onDaily} type="button">

@@ -87,4 +87,25 @@ describe('game reducer', () => {
     const i = s.selected as number;
     expect(s.cells[i].value).toBe(s.solution[i]);
   });
+
+  it('auto-erase clears a placed digit from peer pencil marks when enabled', () => {
+    let s = createGame(puzzle, { autoErase: true });
+    const d = Number(SOL[2]); // correct value for cell 2
+    s = toggleNotesMode(s);
+    s = inputDigit(s, 3, d); // pencil-mark d in cell 3 (a row peer of cell 2)
+    expect(s.cells[3].notes & (1 << d)).toBeTruthy();
+    s = toggleNotesMode(s);
+    s = inputDigit(s, 2, d); // place d correctly in cell 2
+    expect(s.cells[3].notes & (1 << d)).toBeFalsy();
+  });
+
+  it('auto-erase off leaves peer pencil marks intact', () => {
+    let s = createGame(puzzle, { autoErase: false });
+    const d = Number(SOL[2]);
+    s = toggleNotesMode(s);
+    s = inputDigit(s, 3, d);
+    s = toggleNotesMode(s);
+    s = inputDigit(s, 2, d);
+    expect(s.cells[3].notes & (1 << d)).toBeTruthy();
+  });
 });

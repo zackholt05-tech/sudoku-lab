@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Starfield from './Starfield';
+import DataField from './DataField';
 import StartOverlay from './StartOverlay';
 import MainMenu from './MainMenu';
 import GameScreen from './GameScreen';
@@ -9,6 +10,7 @@ import SettingsOverlay from './SettingsOverlay';
 import StatsPanel from './StatsPanel';
 import {
   startAudio,
+  setTheme,
   toggleMusic,
   toggleSfx,
   isMusicMuted,
@@ -43,15 +45,19 @@ export default function SudokuShell() {
   const [menuNonce, setMenuNonce] = useState(0);
 
   const gameOpts = useCallback(
-    () => ({ maxMistakes: settings.strikes ? 3 : UNLIMITED, autoNotes: settings.autoNotes }),
+    () => ({
+      maxMistakes: settings.strikes ? 3 : UNLIMITED,
+      autoNotes: settings.autoNotes,
+      autoErase: settings.autoErase,
+    }),
     [settings],
   );
 
   const handleStart = useCallback(() => {
     setStarted(true);
-    void startAudio();
+    void startAudio(settings.theme);
     warmPuzzles(DIFFICULTIES);
-  }, []);
+  }, [settings.theme]);
 
   const start = useCallback(
     (d: Difficulty) => {
@@ -75,7 +81,8 @@ export default function SudokuShell() {
     if (!s) return;
     setDifficulty(s.difficulty);
     setIsDaily(s.isDaily);
-    setGameStore(createStore(s.state));
+    // Older saved games predate `autoErase`; default it so behavior is consistent.
+    setGameStore(createStore({ ...s.state, autoErase: s.state.autoErase ?? true }));
   }, []);
 
   const onNew = useCallback(() => {
@@ -108,6 +115,13 @@ export default function SudokuShell() {
     return unsub;
   }, [gameStore, isDaily]);
 
+  // Apply the selected theme to the document root: scopes the CSS variables and
+  // covers the fixed background + overlays. Default 'space'.
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+    setTheme(settings.theme);
+  }, [settings.theme]);
+
   const applySettings = useCallback((s: Settings) => {
     setSettings(s);
     saveSettings(s);
@@ -118,13 +132,20 @@ export default function SudokuShell() {
 
   return (
     <>
-      <Starfield />
+      {settings.theme === 'karg' ? <DataField /> : <Starfield />}
 
       {gameStore ? (
-        <GameScreen store={gameStore} onExit={exit} onNew={onNew} />
+        <GameScreen
+          store={gameStore}
+          onExit={exit}
+          onNew={onNew}
+          highlight={settings.highlight}
+          showTimer={settings.showTimer}
+        />
       ) : (
         <MainMenu
           key={menuNonce}
+          theme={settings.theme}
           dailyDifficulty={dailyCfg.difficulty}
           dailyStreak={dailyRec.streak}
           dailyDone={isDailyDone(todayKey())}
@@ -149,7 +170,7 @@ export default function SudokuShell() {
         />
       )}
       {showStats && <StatsPanel onClose={() => setShowStats(false)} />}
-      {!started && <StartOverlay onStart={handleStart} />}
+      {!started && <StartOverlay onStart={handleStart} theme={settings.theme} />}
     </>
   );
 }

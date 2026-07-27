@@ -24,12 +24,17 @@ challenge.
   them as you play.
 - **Assists.** A next-logical-move **hint** engine, conflict / peer / same-number
   highlighting, undo / redo, and erase.
-- **Your rules.** Choose **3-strikes lives** or **unlimited mistakes** in settings.
+- **A real settings menu.** Music and effects **volume**, 3-strikes vs unlimited mistakes,
+  auto-notes, auto-erase pencil marks, related-cell highlighting, the timer, and the theme.
 - **Gamification.** Score with combos and speed / unit-completion bonuses, a timer,
   per-difficulty best times and win stats, unlockable achievements with toasts, and a
   **daily challenge** with a streak (same puzzle for everyone, every day).
-- **Audio.** A dreamy synthwave music loop and reactive SFX (place, note, error,
-  unit-complete chime, hint, win fanfare, achievement) — both independently mutable.
+- **Themes.** Swap the entire look, background, and soundtrack between **Deep Space** and
+  **Karg** — a data-analytics brand theme with an electric-blue data-grid board, mono
+  numerals, a live data-network background, and its own synth score. Gameplay is identical
+  across themes, and the theme system is a registry so more can be added.
+- **Audio.** Original in-code synth soundtracks (a dreamy synthwave loop for Deep Space, a
+  cooler data-processing loop for Karg) and reactive SFX — each with its own volume and mute.
 - **Deep-space visuals.** A dedicated animated starfield canvas (nebula, Milky-Way dust
   band, twinkling parallax stars) behind an angular neon board. Respects
   `prefers-reduced-motion`.

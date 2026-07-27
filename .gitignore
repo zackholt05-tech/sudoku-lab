@@ -39,6 +39,14 @@ yarn-error.log*
 # session memory
 .remember/
 
+# claude code local preview config
+.claude/
+
+# design source material (optimized runtime copies ship in public/)
+/karg-expansion/
+/matrix-expansion/
+/severance-expansion/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

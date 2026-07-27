@@ -66,10 +66,14 @@ export default function GameScreen({
   store,
   onExit,
   onNew,
+  highlight,
+  showTimer,
 }: {
   store: Store<GameState>;
   onExit: () => void;
   onNew: () => void;
+  highlight: boolean;
+  showTimer: boolean;
 }) {
   const state = useStore(store);
   const dispatch = useCallback((fn: (s: GameState) => GameState) => store.setState(fn), [store]);
@@ -244,8 +248,9 @@ export default function GameScreen({
         sfxMuted={sfxMuted}
         onToggleMusic={() => setMusicMuted(toggleMusic())}
         onToggleSfx={() => setSfxMuted(toggleSfx())}
+        showTimer={showTimer}
       />
-      <Board state={state} onSelect={onSelect} />
+      <Board state={state} onSelect={onSelect} highlight={highlight} />
       <NumberPad
         state={state}
         onDigit={onDigit}
