@@ -2,6 +2,8 @@ import { createMusic, type Music } from './music';
 import { createSfx, type Sfx } from './sfx';
 import { createMusicKarg } from './musicKarg';
 import { createSfxKarg } from './sfxKarg';
+import { createMusicMatrix } from './musicMatrix';
+import { createSfxMatrix } from './sfxMatrix';
 import { loadJSON, saveJSON } from '@/lib/storage';
 import type { ThemeId } from '@/lib/themes';
 
@@ -15,10 +17,12 @@ type ToneModule = typeof import('tone');
 const MUSIC_FACTORIES: Record<ThemeId, (t: ToneModule) => Music> = {
   space: createMusic,
   karg: createMusicKarg,
+  matrix: createMusicMatrix,
 };
 const SFX_FACTORIES: Record<ThemeId, (t: ToneModule) => Sfx> = {
   space: createSfx,
   karg: createSfxKarg,
+  matrix: createSfxMatrix,
 };
 
 interface AudioPrefs {

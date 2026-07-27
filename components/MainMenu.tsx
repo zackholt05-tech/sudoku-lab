@@ -31,6 +31,11 @@ export default function MainMenu(props: Props) {
           <img className="brand-logo" src="/karg-logo.png" alt="Karg" />
           <span className="brand-sub">Sudoku</span>
         </div>
+      ) : props.theme === 'matrix' ? (
+        <div className="brand">
+          <h1 className="term-title">Sudoku</h1>
+          <span className="term-sub">{'// digital rain'}</span>
+        </div>
       ) : (
         <h1 className="title">Sudoku&nbsp;Space</h1>
       )}

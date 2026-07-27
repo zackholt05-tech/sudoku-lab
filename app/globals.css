@@ -1208,3 +1208,151 @@ body {
 :root[data-theme='karg'] .chip b {
   letter-spacing: 0.5px;
 }
+
+/* ============================================================
+   MATRIX THEME — a green-on-black digital-rain terminal.
+   Phosphor green on near-black, fully monospace, soft green glow
+   (the space theme's glow structure, recolored via the accent
+   triplets — NOT Karg's hard offset shadows), boxy 0-radius, plus
+   CRT scanlines and a blinking terminal cursor. The MatrixRain
+   canvas provides the animated background.
+   ============================================================ */
+:root[data-theme='matrix'] {
+  /* --bg / --bg-radial only show during the pre-mount flash: the opaque
+     MatrixRain canvas covers the body once it mounts. */
+  --bg: #04110a;
+  --bg-radial: rgba(0, 80, 30, 0.22);
+  --ink: #8affb0;
+  --ink-dim: #46a768;
+  --ink-hi: #d9ffe6;
+  --bright: #ffffff;
+  --given: #52e07f;
+  --user: #d6ffe4;
+  --danger: #ff5f56;
+
+  /* accent triplets → green glows */
+  --accent-rgb: 57, 255, 106; /* phosphor green #39ff6a */
+  --accent2-rgb: 22, 199, 74; /* deeper green #16c74a */
+  --accent-bright-rgb: 125, 255, 158; /* #7dff9e */
+  --neutral-rgb: 70, 130, 90; /* muted green-gray */
+  --line-rgb: 60, 170, 100; /* green borders */
+
+  /* accent solids */
+  --accent: #39ff6a;
+  --accent-2: #16c74a;
+  --accent-bright: #7dff9e;
+  --accent-hi: #5dff88; /* primary-gradient top */
+  --accent-mid: #16c74a; /* primary-gradient bottom */
+  --accent-soft: #7dff9e;
+
+  /* structurally different gradients */
+  --grad-active: linear-gradient(180deg, rgba(57, 255, 106, 0.3), rgba(22, 199, 74, 0.18));
+  --grad-active-strong: linear-gradient(180deg, rgba(57, 255, 106, 0.5), rgba(22, 199, 74, 0.34));
+  --title-grad: linear-gradient(180deg, #d9ffe6, #39ff6a 55%, #16c74a);
+  --title-glow: rgba(57, 255, 106, 0.5);
+
+  /* dark text on bright green accents */
+  --on-primary: #04160b;
+  --on-primary-chip: #04160b;
+  --on-primary-dim: rgba(4, 22, 11, 0.72);
+
+  /* surfaces */
+  --panel: rgba(57, 255, 106, 0.05);
+  --panel-border: rgba(60, 170, 100, 0.3);
+  --panel-border-soft: rgba(60, 170, 100, 0.16);
+  --faint-border: rgba(60, 170, 100, 0.18);
+  --faint-fill: rgba(57, 255, 106, 0.03);
+  --overlay-bg: rgba(1, 6, 3, 0.82);
+  --overlay-card-bg: rgba(4, 15, 9, 0.9);
+  --overlay-glow: rgba(57, 255, 106, 0.16);
+  --toast-bg: rgba(4, 15, 9, 0.94);
+
+  /* board — a dark terminal panel over the rain (mostly opaque, faint glow-through) */
+  --board-frame: linear-gradient(135deg, rgba(57, 255, 106, 0.55), rgba(22, 199, 74, 0.35));
+  --board-frame-glow: rgba(57, 255, 106, 0.28);
+  --board-inset: rgba(0, 0, 0, 0.6);
+  --board-bg: rgba(3, 12, 7, 0.92);
+  --grid-line: rgba(57, 255, 106, 0.12);
+  --grid-div: rgba(57, 255, 106, 0.4);
+
+  /* cell highlight */
+  --peer-bg: rgba(57, 255, 106, 0.06);
+  --same-bg: rgba(57, 255, 106, 0.16);
+  --sel-bg: rgba(57, 255, 106, 0.24);
+  --sel-border: #7dff9e;
+  --pencil: rgba(90, 200, 130, 0.6);
+
+  /* tinted neutrals */
+  --count-color: rgba(90, 220, 140, 0.6);
+  --label-accent: rgba(90, 230, 140, 0.7);
+  --toggle-knob: rgba(210, 255, 224, 0.85);
+
+  /* boxy monospace terminal */
+  --radius: 0px;
+  --radius-card: 0px;
+  --font-ui: var(--font-mono);
+  --font-num: var(--font-mono);
+}
+
+/* Phosphor glow on the board + pad digits. */
+:root[data-theme='matrix'] .cell-val,
+:root[data-theme='matrix'] .pad-btn {
+  text-shadow: 0 0 6px rgba(57, 255, 106, 0.45);
+}
+:root[data-theme='matrix'] .chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0;
+}
+
+/* Subtle CRT scanlines over everything below the overlays. */
+:root[data-theme='matrix'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.45;
+}
+
+/* Terminal title + blinking cursor (Matrix menu / start overlay). */
+.term-title {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  line-height: 1;
+  text-align: center;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(57, 255, 106, 0.55);
+}
+.term-title::after {
+  content: '_';
+  margin-left: 4px;
+  animation: term-blink 1.06s steps(1) infinite;
+}
+@keyframes term-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+.term-sub {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--ink-dim);
+  letter-spacing: 2px;
+  font-size: 0.72rem;
+  text-align: center;
+  text-transform: uppercase;
+}
