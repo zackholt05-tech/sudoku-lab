@@ -1,6 +1,7 @@
 'use client';
 
 import type { ThemeId } from '@/lib/themes';
+import { MdrGlobe } from './Mdr';
 
 export default function StartOverlay({
   onStart,
@@ -24,6 +25,14 @@ export default function StartOverlay({
             <h2 className="overlay-title">Sudoku://Matrix</h2>
             <p className="overlay-sub">Green-on-black digital rain · dystopian synth</p>
           </>
+        ) : theme === 'severance' ? (
+          <div className="mdr-lockup">
+            <MdrGlobe />
+            <h2 className="overlay-title">Macrodata Refinement</h2>
+            <p className="overlay-sub" style={{ marginBottom: 0 }}>
+              Refine the numbers · original eerie score
+            </p>
+          </div>
         ) : (
           <>
             <h2 className="overlay-title">Sudoku Space</h2>

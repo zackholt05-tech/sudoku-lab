@@ -3,7 +3,7 @@
 // audio (music + sfx) set — gameplay is identical across all themes. New themes
 // slot in by adding an entry here + a [data-theme] block + a background/audio set.
 
-export type ThemeId = 'space' | 'karg' | 'matrix';
+export type ThemeId = 'space' | 'karg' | 'matrix' | 'severance';
 
 export interface ThemeMeta {
   id: ThemeId;
@@ -34,6 +34,12 @@ export const THEMES: ThemeMeta[] = [
     label: 'Matrix',
     tagline: 'Green-on-black digital rain',
     swatch: ['#04110a', '#39ff6a', '#7dff9e', '#d9ffe6'],
+  },
+  {
+    id: 'severance',
+    label: 'Severance',
+    tagline: 'Macrodata refinement terminal',
+    swatch: ['#000306', '#00e5ff', '#14c8dc', '#8afff5'],
   },
 ];
 

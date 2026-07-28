@@ -4,6 +4,8 @@ import { createMusicKarg } from './musicKarg';
 import { createSfxKarg } from './sfxKarg';
 import { createMusicMatrix } from './musicMatrix';
 import { createSfxMatrix } from './sfxMatrix';
+import { createMusicSeverance } from './musicSeverance';
+import { createSfxSeverance } from './sfxSeverance';
 import { loadJSON, saveJSON } from '@/lib/storage';
 import type { ThemeId } from '@/lib/themes';
 
@@ -18,11 +20,13 @@ const MUSIC_FACTORIES: Record<ThemeId, (t: ToneModule) => Music> = {
   space: createMusic,
   karg: createMusicKarg,
   matrix: createMusicMatrix,
+  severance: createMusicSeverance,
 };
 const SFX_FACTORIES: Record<ThemeId, (t: ToneModule) => Sfx> = {
   space: createSfx,
   karg: createSfxKarg,
   matrix: createSfxMatrix,
+  severance: createSfxSeverance,
 };
 
 interface AudioPrefs {

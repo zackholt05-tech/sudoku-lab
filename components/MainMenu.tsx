@@ -4,6 +4,7 @@ import DifficultyMenu from './DifficultyMenu';
 import { DIFFICULTY_LABEL, type Difficulty } from '@/sudoku/types';
 import type { SavedGame } from '@/lib/persistence';
 import type { ThemeId } from '@/lib/themes';
+import { MdrGlobe } from './Mdr';
 
 interface Props {
   theme: ThemeId;
@@ -35,6 +36,12 @@ export default function MainMenu(props: Props) {
         <div className="brand">
           <h1 className="term-title">Sudoku</h1>
           <span className="term-sub">{'// digital rain'}</span>
+        </div>
+      ) : props.theme === 'severance' ? (
+        <div className="mdr-lockup">
+          <MdrGlobe />
+          <h1 className="mdr-wordmark">NUMEN</h1>
+          <span className="mdr-sub">Macrodata Refinement</span>
         </div>
       ) : (
         <h1 className="title">Sudoku&nbsp;Space</h1>

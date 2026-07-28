@@ -3,6 +3,8 @@
 import { DIFFICULTY_LABEL } from '@/sudoku/types';
 import { UNLIMITED, type GameState } from '@/sudoku/game';
 import { formatTime } from '@/sudoku/scoring';
+import type { ThemeId } from '@/lib/themes';
+import { MdrHeader } from './Mdr';
 
 export default function TopBar({
   state,
@@ -14,6 +16,7 @@ export default function TopBar({
   onToggleMusic,
   onToggleSfx,
   showTimer,
+  theme,
 }: {
   state: GameState;
   elapsedMs: number;
@@ -24,12 +27,16 @@ export default function TopBar({
   onToggleMusic: () => void;
   onToggleSfx: () => void;
   showTimer: boolean;
+  theme: ThemeId;
 }) {
   const showLives = state.maxMistakes !== UNLIMITED;
   const remaining = Math.max(0, state.maxMistakes - state.mistakes);
 
   return (
     <div className="hud">
+      {theme === 'severance' && (
+        <MdrHeader state={state} label={DIFFICULTY_LABEL[state.difficulty]} />
+      )}
       <div className="hud-row">
         <button className="chip-btn" onClick={onExit} type="button">
           Menu

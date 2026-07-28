@@ -2,11 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { THEMES, themeById, DEFAULT_THEME } from './themes';
 
 describe('themes registry', () => {
-  it('includes space, karg, and matrix', () => {
+  it('includes space, karg, matrix, and severance', () => {
     const ids = THEMES.map((t) => t.id);
     expect(ids).toContain('space');
     expect(ids).toContain('karg');
     expect(ids).toContain('matrix');
+    expect(ids).toContain('severance');
   });
 
   it('every theme has a 4-color swatch', () => {

@@ -1356,3 +1356,315 @@ body {
   text-align: center;
   text-transform: uppercase;
 }
+
+/* ============================================================
+   Severance — Macrodata Refinement console (cyan-on-black CRT)
+   The opaque SeveranceField canvas covers the body once mounted;
+   --bg / --bg-radial show only during the pre-mount flash.
+   ============================================================ */
+:root[data-theme='severance'] {
+  /* raw palette — near-black screen, glowing cyan */
+  --bg: #000306;
+  --bg-radial: rgba(0, 60, 66, 0.16);
+  --ink: #a6f6ff;
+  --ink-dim: #4aa3b2;
+  --ink-hi: #daffff;
+  --bright: #ffffff;
+  --given: #5fe0ee;
+  --user: #b8f8ff;
+  --danger: #ff5a6e;
+
+  /* accent triplets → cyan glows */
+  --accent-rgb: 0, 229, 255; /* bright cyan #00e5ff */
+  --accent2-rgb: 20, 200, 220; /* deeper teal-cyan #14c8dc */
+  --accent-bright-rgb: 138, 255, 245; /* pale aqua #8afff5 */
+  --neutral-rgb: 70, 130, 140; /* muted teal-gray */
+  --line-rgb: 24, 170, 190; /* cyan borders/dividers */
+
+  /* accent solids */
+  --accent: #00e5ff;
+  --accent-2: #14c8dc;
+  --accent-bright: #8afff5;
+  --accent-hi: #66f2ff;
+  --accent-mid: #00c8e0;
+  --accent-soft: #8afff5;
+
+  /* structurally different gradients */
+  --grad-active: linear-gradient(180deg, rgba(0, 229, 255, 0.3), rgba(20, 200, 220, 0.18));
+  --grad-active-strong: linear-gradient(180deg, rgba(0, 229, 255, 0.5), rgba(20, 200, 220, 0.34));
+  --title-grad: linear-gradient(180deg, #daffff, #00e5ff 55%, #14c8dc);
+  --title-glow: rgba(0, 229, 255, 0.5);
+
+  /* dark text on bright cyan accents */
+  --on-primary: #001318;
+  --on-primary-chip: #001318;
+  --on-primary-dim: rgba(0, 19, 24, 0.72);
+
+  /* surfaces */
+  --panel: rgba(0, 229, 255, 0.05);
+  --panel-border: rgba(24, 170, 190, 0.34);
+  --panel-border-soft: rgba(24, 170, 190, 0.16);
+  --faint-border: rgba(24, 170, 190, 0.18);
+  --faint-fill: rgba(0, 229, 255, 0.03);
+  --overlay-bg: rgba(0, 3, 6, 0.82);
+  --overlay-card-bg: rgba(0, 10, 13, 0.9);
+  --overlay-glow: rgba(0, 229, 255, 0.16);
+  --toast-bg: rgba(0, 10, 13, 0.94);
+
+  /* board — OPAQUE backing so the drifting field never bleeds through cells */
+  --board-frame: linear-gradient(135deg, rgba(0, 229, 255, 0.55), rgba(20, 200, 220, 0.32));
+  --board-frame-glow: rgba(0, 229, 255, 0.22);
+  --board-inset: rgba(0, 0, 0, 0.6);
+  --board-bg: #000306;
+  --grid-line: rgba(0, 229, 255, 0.12);
+  --grid-div: rgba(0, 229, 255, 0.42);
+
+  /* cell highlight */
+  --peer-bg: rgba(0, 229, 255, 0.05);
+  --same-bg: rgba(0, 229, 255, 0.15);
+  --sel-bg: rgba(0, 229, 255, 0.18);
+  --sel-border: #8afff5;
+  --pencil: rgba(90, 210, 225, 0.6);
+
+  /* tinted neutrals */
+  --count-color: rgba(90, 210, 225, 0.6);
+  --label-accent: rgba(100, 225, 240, 0.7);
+  --toggle-knob: rgba(210, 255, 255, 0.85);
+
+  /* rounded-rect CRT chrome + monospace terminal */
+  --radius: 5px;
+  --radius-card: 6px;
+  --font-ui: var(--font-mono);
+  --font-num: var(--font-mono);
+}
+
+/* Rounded rectangles (not the base chamfer) for the MDR console look. */
+:root[data-theme='severance'] .btn-primary,
+:root[data-theme='severance'] .diff-btn,
+:root[data-theme='severance'] .chip.diff-chip {
+  clip-path: none;
+}
+:root[data-theme='severance'] .diff-btn {
+  border-radius: var(--radius);
+}
+
+/* Double-line box chrome (border = inner line, offset outline = outer line). */
+:root[data-theme='severance'] .chip,
+:root[data-theme='severance'] .chip-btn,
+:root[data-theme='severance'] .overlay-card {
+  outline: 1px solid rgba(var(--accent-rgb), 0.26);
+  outline-offset: 2px;
+}
+:root[data-theme='severance'] .board-wrap {
+  outline: 1px solid rgba(var(--accent-rgb), 0.32);
+  outline-offset: 3px;
+}
+:root[data-theme='severance'] .chip {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.5px;
+}
+
+/* Phosphor bloom on board + pad digits. */
+:root[data-theme='severance'] .cell-val,
+:root[data-theme='severance'] .pad-btn {
+  text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.5), 0 0 14px rgba(var(--accent-rgb), 0.22);
+}
+
+/* Gentle CRT glow-breathe on the numbers — glow only, never position (they're
+   scanned for minutes). The selected digit's tremble is the one moving accent. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme='severance'] .cell-val {
+    animation: mdr-breathe 4.6s ease-in-out infinite;
+  }
+  :root[data-theme='severance'] .cell.sel .cell-val {
+    animation: mdr-tremble 0.9s ease-in-out infinite;
+  }
+}
+@keyframes mdr-breathe {
+  0%,
+  100% {
+    text-shadow: 0 0 5px rgba(var(--accent-rgb), 0.42);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7), 0 0 18px rgba(var(--accent-rgb), 0.24);
+  }
+}
+@keyframes mdr-tremble {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(0.6px, -0.5px);
+  }
+  40% {
+    transform: translate(-0.5px, 0.5px);
+  }
+  60% {
+    transform: translate(0.5px, 0.4px);
+  }
+  80% {
+    transform: translate(-0.4px, -0.5px);
+  }
+}
+
+/* MDR "select-a-box" — glowing corner brackets on the selected cell. */
+:root[data-theme='severance'] .cell.sel {
+  box-shadow: inset 0 0 0 1.5px var(--sel-border), 0 0 12px rgba(var(--accent-rgb), 0.35);
+}
+:root[data-theme='severance'] .cell.sel::before,
+:root[data-theme='severance'] .cell.sel::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--accent-bright);
+  filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.8));
+}
+:root[data-theme='severance'] .cell.sel::before {
+  top: 2px;
+  left: 2px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+:root[data-theme='severance'] .cell.sel::after {
+  bottom: 2px;
+  right: 2px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Subtle CRT scanlines + vignette over everything below the overlays. */
+:root[data-theme='severance'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.45) 100%);
+  opacity: 0.5;
+}
+
+/* --- MDR console chrome (severance-only elements) --- */
+.mdr-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  border-radius: var(--radius-card);
+  outline: 1px solid rgba(var(--accent-rgb), 0.22);
+  outline-offset: 3px;
+  background: rgba(0, 229, 255, 0.03);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.1), inset 0 0 16px rgba(var(--accent-rgb), 0.04);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.mdr-name {
+  color: var(--ink-hi);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mdr-refined {
+  color: var(--accent);
+  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+  white-space: nowrap;
+}
+.mdr-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mdr-globe {
+  color: var(--accent);
+  width: 40px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.55));
+  flex: none;
+}
+.mdr-wordmark {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--ink-hi);
+  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.5);
+  padding-left: 5px;
+}
+
+/* Menu / overlay brand lockup (globe + wordmark + tagline) */
+.mdr-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.mdr-lockup .mdr-globe {
+  width: clamp(66px, 16vw, 94px);
+}
+.mdr-lockup .mdr-wordmark {
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  letter-spacing: 10px;
+}
+.mdr-sub {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--ink-dim);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  text-align: center;
+  padding-left: 4px;
+}
+
+/* Per-box refinement strip (mirrors the reference bin row) */
+.mdr-strip {
+  width: var(--bw);
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+}
+.mdr-bar {
+  position: relative;
+  height: 9px;
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border-radius: 2px;
+  background: rgba(var(--accent-rgb), 0.05);
+  overflow: hidden;
+}
+.mdr-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55), var(--accent));
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
+  transition: width 0.45s ease;
+}
+.mdr-bar.done {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
+}
+
+/* Hex memory-address footer */
+.mdr-footer {
+  width: var(--bw);
+  text-align: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.5);
+  text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.3);
+  padding-left: 5px;
+}

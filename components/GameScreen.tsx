@@ -39,6 +39,8 @@ import TopBar from './TopBar';
 import WinOverlay from './WinOverlay';
 import GameOverOverlay from './GameOverOverlay';
 import AchievementToast from './AchievementToast';
+import { MdrRefineStrip, MdrFooter } from './Mdr';
+import type { ThemeId } from '@/lib/themes';
 
 function inputSfx(before: GameState, after: GameState, cell: number) {
   const bc = before.cells[cell];
@@ -68,12 +70,14 @@ export default function GameScreen({
   onNew,
   highlight,
   showTimer,
+  theme,
 }: {
   store: Store<GameState>;
   onExit: () => void;
   onNew: () => void;
   highlight: boolean;
   showTimer: boolean;
+  theme: ThemeId;
 }) {
   const state = useStore(store);
   const dispatch = useCallback((fn: (s: GameState) => GameState) => store.setState(fn), [store]);
@@ -249,8 +253,10 @@ export default function GameScreen({
         onToggleMusic={() => setMusicMuted(toggleMusic())}
         onToggleSfx={() => setSfxMuted(toggleSfx())}
         showTimer={showTimer}
+        theme={theme}
       />
       <Board state={state} onSelect={onSelect} highlight={highlight} />
+      {theme === 'severance' && <MdrRefineStrip state={state} />}
       <NumberPad
         state={state}
         onDigit={onDigit}
@@ -260,6 +266,7 @@ export default function GameScreen({
         onHint={onHint}
         canUndo={state.past.length > 0}
       />
+      {theme === 'severance' && <MdrFooter state={state} />}
       {toast && <AchievementToast achievement={toast} />}
       {state.status === 'won' && (
         <WinOverlay
@@ -269,6 +276,7 @@ export default function GameScreen({
           newBest={newBest}
           onNew={onNew}
           onMenu={onExit}
+          theme={theme}
         />
       )}
       {state.status === 'lost' && <GameOverOverlay onRetry={onNew} onMenu={onExit} />}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Starfield from './Starfield';
 import DataField from './DataField';
 import MatrixRain from './MatrixRain';
+import SeveranceField from './SeveranceField';
 import StartOverlay from './StartOverlay';
 import MainMenu from './MainMenu';
 import GameScreen from './GameScreen';
@@ -137,6 +138,8 @@ export default function SudokuShell() {
         <DataField />
       ) : settings.theme === 'matrix' ? (
         <MatrixRain />
+      ) : settings.theme === 'severance' ? (
+        <SeveranceField />
       ) : (
         <Starfield />
       )}
@@ -148,6 +151,7 @@ export default function SudokuShell() {
           onNew={onNew}
           highlight={settings.highlight}
           showTimer={settings.showTimer}
+          theme={settings.theme}
         />
       ) : (
         <MainMenu

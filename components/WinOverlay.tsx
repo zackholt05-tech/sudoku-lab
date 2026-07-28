@@ -3,6 +3,7 @@
 import { DIFFICULTY_LABEL } from '@/sudoku/types';
 import { formatTime } from '@/sudoku/scoring';
 import type { GameState } from '@/sudoku/game';
+import type { ThemeId } from '@/lib/themes';
 
 export default function WinOverlay({
   state,
@@ -11,6 +12,7 @@ export default function WinOverlay({
   newBest,
   onNew,
   onMenu,
+  theme,
 }: {
   state: GameState;
   elapsedMs: number;
@@ -18,11 +20,14 @@ export default function WinOverlay({
   newBest: boolean;
   onNew: () => void;
   onMenu: () => void;
+  theme: ThemeId;
 }) {
+  const severance = theme === 'severance';
   return (
     <div className="overlay">
       <div className="overlay-card">
-        <h2 className="overlay-title">Solved</h2>
+        <h2 className="overlay-title">{severance ? 'Refinement Complete' : 'Solved'}</h2>
+        {severance && <p className="overlay-record">100% Refined</p>}
         {newBest && <p className="overlay-record">New best time!</p>}
 
         <div className="win-stats">
