@@ -17,6 +17,7 @@ export default function TopBar({
   onToggleSfx,
   showTimer,
   theme,
+  onShowShortcuts,
 }: {
   state: GameState;
   elapsedMs: number;
@@ -28,6 +29,7 @@ export default function TopBar({
   onToggleSfx: () => void;
   showTimer: boolean;
   theme: ThemeId;
+  onShowShortcuts: () => void;
 }) {
   const showLives = state.maxMistakes !== UNLIMITED;
   const remaining = Math.max(0, state.maxMistakes - state.mistakes);
@@ -64,6 +66,25 @@ export default function TopBar({
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M4 9v6h4l5 4V5L8 9H4z" />
               <path d="M17 8a5 5 0 0 1 0 8" />
+            </svg>
+          </button>
+          <button
+            className="icon-btn"
+            onClick={onShowShortcuts}
+            type="button"
+            aria-label="Keyboard shortcuts"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
           </button>
         </div>

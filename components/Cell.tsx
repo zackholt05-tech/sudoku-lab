@@ -10,10 +10,11 @@ interface Props {
   selected: boolean;
   peer: boolean;
   same: boolean;
+  hl: boolean; // value matches the active number-highlight (Shift+digit)
   conflict: boolean;
 }
 
-function CellView({ cell, index, notes, selected, peer, same, conflict }: Props) {
+function CellView({ cell, index, notes, selected, peer, same, hl, conflict }: Props) {
   const c = index % 9;
   const r = Math.floor(index / 9);
   const cls = ['cell'];
@@ -21,6 +22,7 @@ function CellView({ cell, index, notes, selected, peer, same, conflict }: Props)
   if (r === 2 || r === 5) cls.push('bB');
   if (peer) cls.push('peer');
   if (same) cls.push('same');
+  if (hl) cls.push('hl');
   if (selected) cls.push('sel');
   if (cell.value) {
     cls.push(cell.given ? 'given' : 'user');

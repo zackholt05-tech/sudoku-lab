@@ -40,6 +40,7 @@ import WinOverlay from './WinOverlay';
 import GameOverOverlay from './GameOverOverlay';
 import AchievementToast from './AchievementToast';
 import { MdrRefineStrip, MdrFooter } from './Mdr';
+import ShortcutsOverlay from './ShortcutsOverlay';
 import type { ThemeId } from '@/lib/themes';
 
 function inputSfx(before: GameState, after: GameState, cell: number) {
@@ -181,10 +182,61 @@ export default function GameScreen({
   const [musicMuted, setMusicMuted] = useState(() => isMusicMuted());
   const [sfxMuted, setSfxMuted] = useState(() => isSfxMuted());
 
+  // --- Number-highlight (Shift+digit) + shortcuts legend: view-only state,
+  // kept out of GameState/undo/persistence. ---
+  const [highlightDigit, setHighlightDigit] = useState(0);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  // Clear the number-highlight when a new puzzle loads (the store swaps).
+  // Adjusting state during render is React's blessed alternative to a
+  // setState-in-effect.
+  const [prevStore, setPrevStore] = useState(store);
+  if (store !== prevStore) {
+    setPrevStore(store);
+    setHighlightDigit(0);
+  }
+
   // --- Keyboard ---
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key;
+      const el = document.activeElement as HTMLElement | null;
+      const tag = el?.tagName;
+      const isButton = tag === 'BUTTON' || el?.getAttribute('role') === 'button';
+
+      // Never hijack keys while typing in a field.
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || el?.isContentEditable) return;
+
+      // Shortcuts legend: '?' opens it; while open, only '?'/Esc act (they close it)
+      // and every other key is swallowed so it can't leak to the board behind.
+      if (showShortcuts) {
+        if (k === '?' || k === 'Escape') setShowShortcuts(false);
+        return;
+      }
+      if (k === '?') {
+        setShowShortcuts(true);
+        return;
+      }
+      if (k === 'Escape') {
+        setHighlightDigit(0);
+        return;
+      }
+
+      // Let a focused button handle its own Space/Enter activation.
+      if ((k === ' ' || k === 'Enter') && isButton) return;
+
+      // Everything below mutates or reads the puzzle — only while it's active,
+      // so nothing fires behind the win/lose overlay.
+      if (store.getSnapshot().status !== 'playing') return;
+
+      // Shift+digit → highlight every cell holding that digit (e.code dodges the
+      // shifted symbols !@#…). Pressing the same digit again clears it.
+      if (e.shiftKey && /^(Digit|Numpad)[1-9]$/.test(e.code)) {
+        e.preventDefault();
+        const d = Number(e.code.slice(-1));
+        setHighlightDigit((cur) => (cur === d ? 0 : d));
+        return;
+      }
+
       if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'Z')) {
         e.preventDefault();
         dispatch(e.shiftKey ? redo : undo);
@@ -207,7 +259,8 @@ export default function GameScreen({
       } else if (k === 'ArrowRight') {
         e.preventDefault();
         dispatch((s) => moveSelection(s, 0, 1));
-      } else if (k === 'n' || k === 'N') {
+      } else if (k === 'n' || k === 'N' || k === ' ') {
+        if (k === ' ') e.preventDefault();
         dispatch(toggleNotesMode);
       } else if (k === 'h' || k === 'H') {
         onHint();
@@ -215,7 +268,7 @@ export default function GameScreen({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [dispatch, onDigit, onErase, onHint]);
+  }, [dispatch, onDigit, onErase, onHint, store, showShortcuts]);
 
   // Dev-only hook for deterministic browser verification.
   useEffect(() => {
@@ -254,8 +307,14 @@ export default function GameScreen({
         onToggleSfx={() => setSfxMuted(toggleSfx())}
         showTimer={showTimer}
         theme={theme}
+        onShowShortcuts={() => setShowShortcuts(true)}
       />
-      <Board state={state} onSelect={onSelect} highlight={highlight} />
+      <Board
+        state={state}
+        onSelect={onSelect}
+        highlight={highlight}
+        highlightDigit={highlightDigit}
+      />
       {theme === 'severance' && <MdrRefineStrip state={state} />}
       <NumberPad
         state={state}
@@ -280,6 +339,7 @@ export default function GameScreen({
         />
       )}
       {state.status === 'lost' && <GameOverOverlay onRetry={onNew} onMenu={onExit} />}
+      {showShortcuts && <ShortcutsOverlay onClose={() => setShowShortcuts(false)} />}
     </main>
   );
 }

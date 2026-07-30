@@ -9,10 +9,12 @@ export default function Board({
   state,
   onSelect,
   highlight,
+  highlightDigit,
 }: {
   state: GameState;
   onSelect: (i: number) => void;
   highlight: boolean;
+  highlightDigit: number; // 0 = none; otherwise light up every cell with this value
 }) {
   const conflicts = useMemo(() => findConflicts(state.cells), [state.cells]);
   const sel = state.selected;
@@ -54,6 +56,7 @@ export default function Board({
               selected={i === sel}
               peer={highlight && peerSet.has(i)}
               same={highlight && selValue !== 0 && cell.value === selValue && i !== sel}
+              hl={highlightDigit !== 0 && cell.value === highlightDigit}
               conflict={conflicts.has(i)}
             />
           );

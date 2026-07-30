@@ -497,6 +497,15 @@ body {
 .cell.same {
   background: var(--same-bg);
 }
+/* Number-highlight (Shift+digit): light up every cell holding that value.
+   Uses --accent-rgb (defined by every theme) + digit glow; background only so
+   it never fights .cell.sel's ring. Placed before .sel so selection still wins. */
+.cell.hl {
+  background: rgba(var(--accent-rgb), 0.2);
+}
+.cell.hl .cell-val {
+  text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.85);
+}
 .cell.sel {
   background: var(--sel-bg);
   box-shadow: inset 0 0 0 1.5px var(--sel-border);
@@ -651,6 +660,51 @@ body {
   font-weight: 700;
   letter-spacing: 1px;
   margin-bottom: 6px;
+}
+
+/* --- Keyboard shortcuts legend (theme-agnostic via --accent-rgb) --- */
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 6px 0 20px;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shortcut-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.shortcut-label {
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  text-align: right;
+}
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+}
+.kbd-sep {
+  color: var(--ink-dim);
+  font-size: 11px;
+  padding: 0 1px;
 }
 
 /* --- HUD (two rows) --- */
