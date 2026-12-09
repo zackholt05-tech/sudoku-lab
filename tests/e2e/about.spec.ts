@@ -13,7 +13,7 @@ test.describe('About', () => {
 
     const links: [RegExp, string][] = [
       [/^GitHub/, 'https://github.com/zackholt05-tech'],
-      [/^Personal Website/, 'https://zackaryholt.vercel.app'],
+      [/^Personal Website/, 'https://zackaryholt.com'],
       [/^Email/, 'mailto:zackholt05@gmail.com'],
       [/^LinkedIn/, 'https://www.linkedin.com/in/zackary-holt/'],
     ];

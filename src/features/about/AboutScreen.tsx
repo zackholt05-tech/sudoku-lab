@@ -19,7 +19,7 @@ interface Contact {
 
 const CONTACTS: readonly Contact[] = [
   { label: 'GitHub', href: 'https://github.com/zackholt05-tech', shown: 'github.com/zackholt05-tech', Icon: IconGitHub },
-  { label: 'Personal Website', href: 'https://zackaryholt.vercel.app', shown: 'zackaryholt.vercel.app', Icon: IconGlobe },
+  { label: 'Personal Website', href: 'https://zackaryholt.com', shown: 'zackaryholt.com', Icon: IconGlobe },
   { label: 'Email', href: 'mailto:zackholt05@gmail.com', shown: 'zackholt05@gmail.com', Icon: IconMail },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zackary-holt/', shown: 'linkedin.com/in/zackary-holt', Icon: IconLinkedIn },
 ];
