@@ -107,7 +107,7 @@ def train_run(
     start_epoch, best, best_epoch, stale, train_seconds, seen = 0, -1.0, -1, 0, 0.0, 0
     ckpt_path = out_dir / "checkpoint.pt"
     if ckpt_path.exists():
-        ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        ck = torch.load(ckpt_path, map_location="cpu", weights_only=True)
         check_resume_source(ck, source, out_dir)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])

@@ -68,7 +68,7 @@ def test_resume_refuses_different_code(tmp_path, tiny_corpus):
 
     cfg = _cfg(tmp_path)
     assert train_run(cfg, tiny_corpus, 0, tmp_path / "r", torch.device("cpu"), log=lambda m: None, session_epochs=1) is None
-    ck = torch.load(tmp_path / "r" / "checkpoint.pt", weights_only=False)
+    ck = torch.load(tmp_path / "r" / "checkpoint.pt", weights_only=True)
     assert ck["source"]["sourceSha256"] and ck["rng"]["cpu"] is not None
     ck["source"] = {**ck["source"], "sourceSha256": "0" * 64}
     torch.save(ck, tmp_path / "r" / "checkpoint.pt")

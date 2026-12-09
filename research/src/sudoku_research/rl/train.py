@@ -86,7 +86,7 @@ def train_policy(
     start, best, best_it, seconds = 0, -1.0, -1, 0.0
     ck_path = out_dir / "checkpoint.pt"
     if ck_path.exists():
-        ck = torch.load(ck_path, map_location="cpu", weights_only=False)
+        ck = torch.load(ck_path, map_location="cpu", weights_only=True)
         check_resume_source(ck, source, out_dir)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
