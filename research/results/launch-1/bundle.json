@@ -1,0 +1,228 @@
+{
+  "format": "training-outputs-1",
+  "plan": {
+    "id": "launch-1",
+    "corpus": "launch-1",
+    "models": [
+      "mlp-small",
+      "cnn-small",
+      "gnn-small",
+      "rrn-small",
+      "transformer-small"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "ablations": {
+      "models": [
+        "gnn-small-onehot"
+      ],
+      "seeds": [
+        0
+      ]
+    },
+    "policy": {
+      "model": "policy-small",
+      "seeds": [
+        0
+      ]
+    },
+    "evaluation": {
+      "bootstrap": 1000,
+      "eceBins": 15,
+      "transformSeed": 7,
+      "sampleSeed": 0
+    },
+    "release": "For each model, the seed with the highest validation masked cell accuracy."
+  },
+  "package": "0.1.0",
+  "source": {
+    "revision": "028be8a",
+    "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+    "forwardSha256": "09f15e2fc5bac44b657705562f37ad6e9e8294415eacbad79e313aa3b6ee917e"
+  },
+  "corpus": {
+    "id": "launch-1",
+    "sha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+    "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9"
+  },
+  "runs": [
+    {
+      "runKey": "mlp-small-a45ad97db6-s0",
+      "modelId": "mlp-small",
+      "seed": 0,
+      "role": "main",
+      "configHash": "a45ad97db6",
+      "selection": 0.4268437922000885,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "mlp-small-a45ad97db6-s1",
+      "modelId": "mlp-small",
+      "seed": 1,
+      "role": "main",
+      "configHash": "a45ad97db6",
+      "selection": 0.4265131950378418,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "mlp-small-a45ad97db6-s2",
+      "modelId": "mlp-small",
+      "seed": 2,
+      "role": "main",
+      "configHash": "a45ad97db6",
+      "selection": 0.4259301424026489,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "cnn-small-7533e5f746-s0",
+      "modelId": "cnn-small",
+      "seed": 0,
+      "role": "main",
+      "configHash": "7533e5f746",
+      "selection": 0.5580993890762329,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "cnn-small-7533e5f746-s1",
+      "modelId": "cnn-small",
+      "seed": 1,
+      "role": "main",
+      "configHash": "7533e5f746",
+      "selection": 0.5580272674560547,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "cnn-small-7533e5f746-s2",
+      "modelId": "cnn-small",
+      "seed": 2,
+      "role": "main",
+      "configHash": "7533e5f746",
+      "selection": 0.5583999752998352,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "gnn-small-16aabdaf66-s0",
+      "modelId": "gnn-small",
+      "seed": 0,
+      "role": "main",
+      "configHash": "16aabdaf66",
+      "selection": 0.7770090699195862,
+      "testExactMatch": 0.07324740647595096
+    },
+    {
+      "runKey": "gnn-small-16aabdaf66-s1",
+      "modelId": "gnn-small",
+      "seed": 1,
+      "role": "main",
+      "configHash": "16aabdaf66",
+      "selection": 0.7759331464767456,
+      "testExactMatch": 0.06978937441056271
+    },
+    {
+      "runKey": "gnn-small-16aabdaf66-s2",
+      "modelId": "gnn-small",
+      "seed": 2,
+      "role": "main",
+      "configHash": "16aabdaf66",
+      "selection": 0.7760112881660461,
+      "testExactMatch": 0.07104684061615844
+    },
+    {
+      "runKey": "rrn-small-c7da91a64a-s0",
+      "modelId": "rrn-small",
+      "seed": 0,
+      "role": "main",
+      "configHash": "c7da91a64a",
+      "selection": 0.8745627403259277,
+      "testExactMatch": 0.3703237975479409
+    },
+    {
+      "runKey": "rrn-small-c7da91a64a-s1",
+      "modelId": "rrn-small",
+      "seed": 1,
+      "role": "main",
+      "configHash": "c7da91a64a",
+      "selection": 0.8745747208595276,
+      "testExactMatch": 0.3813266268469035
+    },
+    {
+      "runKey": "rrn-small-c7da91a64a-s2",
+      "modelId": "rrn-small",
+      "seed": 2,
+      "role": "main",
+      "configHash": "c7da91a64a",
+      "selection": 0.8692973256111145,
+      "testExactMatch": 0.36780886513674943
+    },
+    {
+      "runKey": "transformer-small-0198e70e9e-s0",
+      "modelId": "transformer-small",
+      "seed": 0,
+      "role": "main",
+      "configHash": "0198e70e9e",
+      "selection": 0.5583698749542236,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "transformer-small-0198e70e9e-s1",
+      "modelId": "transformer-small",
+      "seed": 1,
+      "role": "main",
+      "configHash": "0198e70e9e",
+      "selection": 0.5584900975227356,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "transformer-small-0198e70e9e-s2",
+      "modelId": "transformer-small",
+      "seed": 2,
+      "role": "main",
+      "configHash": "0198e70e9e",
+      "selection": 0.5588567852973938,
+      "testExactMatch": 0.0
+    },
+    {
+      "runKey": "gnn-small-onehot-4f402eb198-s0",
+      "modelId": "gnn-small-onehot",
+      "seed": 0,
+      "role": "ablation",
+      "configHash": "4f402eb198",
+      "selection": 0.733822226524353,
+      "testExactMatch": 0.019490726186733733
+    },
+    {
+      "runKey": "policy-small-7b023b0d37-s0",
+      "modelId": "policy-small",
+      "seed": 0,
+      "role": "policy",
+      "configHash": "7b023b0d37",
+      "selection": 0.232421875
+    }
+  ],
+  "release": {
+    "mlp-small": "mlp-small-a45ad97db6-s0",
+    "cnn-small": "cnn-small-7533e5f746-s2",
+    "gnn-small": "gnn-small-16aabdaf66-s0",
+    "rrn-small": "rrn-small-c7da91a64a-s1",
+    "transformer-small": "transformer-small-0198e70e9e-s2",
+    "policy-small": "policy-small-7b023b0d37-s0"
+  },
+  "releaseRule": "For each model, the seed with the highest validation masked cell accuracy.",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "device": "cuda",
+    "cpuThreads": 2,
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "host": "kaggle"
+  },
+  "finishedAt": "2026-12-09T13:32:04+00:00"
+}

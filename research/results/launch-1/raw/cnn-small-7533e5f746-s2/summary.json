@@ -1,0 +1,63 @@
+{
+  "runKey": "cnn-small-7533e5f746-s2",
+  "modelId": "cnn-small",
+  "modelVersion": "0.1.0",
+  "config": {
+    "id": "cnn-small",
+    "version": "0.1.0",
+    "description": "Four 3x3 convolutions of 64 channels (BatchNorm, ReLU), 1x1 readout per cell. Receptive field 9x9.",
+    "arch": {
+      "family": "cnn",
+      "features": "cells-onehot-cand-v1",
+      "channels": 64,
+      "layers": 4
+    },
+    "train": {
+      "batch": 128,
+      "lr": 0.001,
+      "weightDecay": 0.0001,
+      "maxEpochs": 40,
+      "patience": 6,
+      "warmupFrac": 0.03,
+      "gradClip": 1.0,
+      "deepSupervision": true,
+      "augment": {
+        "symmetry": true,
+        "revealProb": 0.5,
+        "revealMax": 30
+      }
+    }
+  },
+  "corpus": "launch-1",
+  "corpusSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+  "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+  "seed": 2,
+  "epochsRun": 40,
+  "maxEpochs": 40,
+  "bestEpoch": 35,
+  "selection": {
+    "metric": "val masked cell accuracy",
+    "value": 0.5583999752998352
+  },
+  "trainSeconds": 75.94292585900007,
+  "samplesPerSecond": 13398.482985619821,
+  "parameters": 122889,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "device": "cuda",
+    "cpuThreads": 2,
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "host": "kaggle"
+  },
+  "source": {
+    "revision": "028be8a",
+    "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+    "forwardSha256": "09f15e2fc5bac44b657705562f37ad6e9e8294415eacbad79e313aa3b6ee917e"
+  }
+}

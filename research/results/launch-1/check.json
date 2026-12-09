@@ -1,0 +1,101 @@
+{
+  "device": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "device": "cuda",
+    "cpuThreads": 2,
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "host": "kaggle"
+  },
+  "source": {
+    "revision": "028be8a",
+    "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+    "forwardSha256": "09f15e2fc5bac44b657705562f37ad6e9e8294415eacbad79e313aa3b6ee917e"
+  },
+  "repeat": {
+    "model": "gnn-small",
+    "identical": true,
+    "stateHashes": [
+      "8c5f28374aaea241af609b8ef51917d7f68df53f067d94d63c4942a2b65dfdbf",
+      "8c5f28374aaea241af609b8ef51917d7f68df53f067d94d63c4942a2b65dfdbf"
+    ],
+    "seconds": [
+      9.3,
+      1.4
+    ]
+  },
+  "models": {
+    "mlp-small": {
+      "trainSamplesPerSecond": 21112.8,
+      "inferenceSamplesPerSecond": 534798.0,
+      "epochSeconds": 1.3,
+      "maxEpochs": 40,
+      "evaluationSeconds": 1.8,
+      "seeds": 3,
+      "upperBoundMinutes": 2.6
+    },
+    "cnn-small": {
+      "trainSamplesPerSecond": 10358.8,
+      "inferenceSamplesPerSecond": 76250.4,
+      "epochSeconds": 2.6,
+      "maxEpochs": 40,
+      "evaluationSeconds": 12.4,
+      "seeds": 3,
+      "upperBoundMinutes": 5.7
+    },
+    "gnn-small": {
+      "trainSamplesPerSecond": 3362.5,
+      "inferenceSamplesPerSecond": 7423.3,
+      "epochSeconds": 8.1,
+      "maxEpochs": 40,
+      "evaluationSeconds": 127.1,
+      "seeds": 3,
+      "upperBoundMinutes": 22.5
+    },
+    "rrn-small": {
+      "trainSamplesPerSecond": 1596.7,
+      "inferenceSamplesPerSecond": 3591.5,
+      "epochSeconds": 16.9,
+      "maxEpochs": 40,
+      "evaluationSeconds": 262.7,
+      "seeds": 3,
+      "upperBoundMinutes": 47.0
+    },
+    "transformer-small": {
+      "trainSamplesPerSecond": 5702.4,
+      "inferenceSamplesPerSecond": 17523.3,
+      "epochSeconds": 4.7,
+      "maxEpochs": 40,
+      "evaluationSeconds": 53.8,
+      "seeds": 3,
+      "upperBoundMinutes": 12.1
+    },
+    "gnn-small-onehot": {
+      "trainSamplesPerSecond": 3405.3,
+      "inferenceSamplesPerSecond": 7456.8,
+      "epochSeconds": 8.0,
+      "maxEpochs": 40,
+      "evaluationSeconds": 126.5,
+      "seeds": 1,
+      "upperBoundMinutes": 7.4
+    }
+  },
+  "policy": {
+    "model": "policy-small",
+    "iterationSeconds": 1.94,
+    "validationSeconds": 1.94,
+    "iterations": 400,
+    "finalEvaluationSeconds": 104.5,
+    "seeds": 1,
+    "upperBoundMinutes": 15.2
+  },
+  "estimate": {
+    "upperBoundHours": 1.87,
+    "note": "Measured on this device. Upper bounds assume every run uses all its epochs or iterations; early stopping usually ends sooner. Model evaluation time is scaled from the measured graph-model evaluation by inference speed."
+  }
+}

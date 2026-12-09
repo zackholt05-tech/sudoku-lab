@@ -1,0 +1,4859 @@
+{
+  "format": "neural-results-1",
+  "plan": "launch-1",
+  "corpus": {
+    "id": "launch-1",
+    "sha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+    "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+    "stats": {
+      "attempts": {
+        "main": 40000,
+        "seedShift": 3744
+      },
+      "duplicateGivensDropped": 0,
+      "requiresSearchUnused": 5201,
+      "bySplit": {
+        "train": 25438,
+        "val": 3180,
+        "test": 3181,
+        "ood-search": 3000,
+        "seed-shift": 3000
+      },
+      "byLabel": {
+        "train": {
+          "easy": 20957,
+          "medium": 3409,
+          "expert": 978,
+          "hard": 94
+        },
+        "val": {
+          "easy": 2620,
+          "medium": 425,
+          "expert": 122,
+          "hard": 13
+        },
+        "test": {
+          "easy": 2620,
+          "medium": 427,
+          "expert": 123,
+          "hard": 11
+        },
+        "ood-search": {
+          "requires-search": 3000
+        },
+        "seed-shift": {
+          "easy": 2494,
+          "medium": 388,
+          "expert": 110,
+          "hard": 8
+        }
+      },
+      "byClueBand": {
+        "train": {
+          "30-33": 6020,
+          "34-81": 4701,
+          "26-29": 6385,
+          "17-25": 8332
+        },
+        "val": {
+          "30-33": 754,
+          "17-25": 1041,
+          "26-29": 799,
+          "34-81": 586
+        },
+        "test": {
+          "30-33": 752,
+          "34-81": 589,
+          "26-29": 798,
+          "17-25": 1042
+        },
+        "ood-search": {
+          "17-25": 1848,
+          "26-29": 974,
+          "30-33": 153,
+          "34-81": 25
+        },
+        "seed-shift": {
+          "26-29": 740,
+          "34-81": 583,
+          "17-25": 938,
+          "30-33": 739
+        }
+      },
+      "clues": {
+        "train": {
+          "min": 21,
+          "max": 36,
+          "mean": 28.71
+        },
+        "val": {
+          "min": 21,
+          "max": 36,
+          "mean": 28.68
+        },
+        "test": {
+          "min": 21,
+          "max": 36,
+          "mean": 28.7
+        },
+        "ood-search": {
+          "min": 22,
+          "max": 36,
+          "mean": 25.51
+        },
+        "seed-shift": {
+          "min": 20,
+          "max": 36,
+          "mean": 28.87
+        }
+      }
+    },
+    "versions": {
+      "format": "corpus-1",
+      "generator": "gen-2 dig",
+      "rating": "rating-1"
+    }
+  },
+  "training": {
+    "environment": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "device": "cuda",
+      "cpuThreads": 2,
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "cudnn": 92700,
+      "host": "kaggle"
+    },
+    "finishedAt": "2026-12-09T13:32:04+00:00",
+    "package": "0.1.0",
+    "source": {
+      "revision": "028be8a",
+      "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+      "forwardSha256": "09f15e2fc5bac44b657705562f37ad6e9e8294415eacbad79e313aa3b6ee917e",
+      "matchesLocal": true
+    },
+    "check": {
+      "device": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "device": "cuda",
+        "cpuThreads": 2,
+        "gpu": "Tesla T4",
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "host": "kaggle"
+      },
+      "source": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "forwardSha256": "09f15e2fc5bac44b657705562f37ad6e9e8294415eacbad79e313aa3b6ee917e"
+      },
+      "repeat": {
+        "model": "gnn-small",
+        "identical": true,
+        "stateHashes": [
+          "8c5f28374aaea241af609b8ef51917d7f68df53f067d94d63c4942a2b65dfdbf",
+          "8c5f28374aaea241af609b8ef51917d7f68df53f067d94d63c4942a2b65dfdbf"
+        ],
+        "seconds": [
+          9.3,
+          1.4
+        ]
+      },
+      "models": {
+        "mlp-small": {
+          "trainSamplesPerSecond": 21112.8,
+          "inferenceSamplesPerSecond": 534798.0,
+          "epochSeconds": 1.3,
+          "maxEpochs": 40,
+          "evaluationSeconds": 1.8,
+          "seeds": 3,
+          "upperBoundMinutes": 2.6
+        },
+        "cnn-small": {
+          "trainSamplesPerSecond": 10358.8,
+          "inferenceSamplesPerSecond": 76250.4,
+          "epochSeconds": 2.6,
+          "maxEpochs": 40,
+          "evaluationSeconds": 12.4,
+          "seeds": 3,
+          "upperBoundMinutes": 5.7
+        },
+        "gnn-small": {
+          "trainSamplesPerSecond": 3362.5,
+          "inferenceSamplesPerSecond": 7423.3,
+          "epochSeconds": 8.1,
+          "maxEpochs": 40,
+          "evaluationSeconds": 127.1,
+          "seeds": 3,
+          "upperBoundMinutes": 22.5
+        },
+        "rrn-small": {
+          "trainSamplesPerSecond": 1596.7,
+          "inferenceSamplesPerSecond": 3591.5,
+          "epochSeconds": 16.9,
+          "maxEpochs": 40,
+          "evaluationSeconds": 262.7,
+          "seeds": 3,
+          "upperBoundMinutes": 47.0
+        },
+        "transformer-small": {
+          "trainSamplesPerSecond": 5702.4,
+          "inferenceSamplesPerSecond": 17523.3,
+          "epochSeconds": 4.7,
+          "maxEpochs": 40,
+          "evaluationSeconds": 53.8,
+          "seeds": 3,
+          "upperBoundMinutes": 12.1
+        },
+        "gnn-small-onehot": {
+          "trainSamplesPerSecond": 3405.3,
+          "inferenceSamplesPerSecond": 7456.8,
+          "epochSeconds": 8.0,
+          "maxEpochs": 40,
+          "evaluationSeconds": 126.5,
+          "seeds": 1,
+          "upperBoundMinutes": 7.4
+        }
+      },
+      "policy": {
+        "model": "policy-small",
+        "iterationSeconds": 1.94,
+        "validationSeconds": 1.94,
+        "iterations": 400,
+        "finalEvaluationSeconds": 104.5,
+        "seeds": 1,
+        "upperBoundMinutes": 15.2
+      },
+      "estimate": {
+        "upperBoundHours": 1.87,
+        "note": "Measured on this device. Upper bounds assume every run uses all its epochs or iterations; early stopping usually ends sooner. Model evaluation time is scaled from the measured graph-model evaluation by inference speed."
+      }
+    },
+    "releaseRule": "For each model, the seed with the highest validation masked cell accuracy."
+  },
+  "models": {
+    "mlp-small": {
+      "family": "mlp",
+      "title": "MLP",
+      "parameters": 714713,
+      "onnxBytes": 2862781,
+      "compressedBytes": 2654685,
+      "released": {
+        "runKey": "mlp-small-a45ad97db6-s0",
+        "seed": 0,
+        "bestEpoch": 39,
+        "epochsRun": 40,
+        "trainSeconds": 50.70431879800009
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "valCellAccuracy": 0.4268437922000885,
+          "testCellAccuracy": 0.4270532794768225,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.43099654196793463
+        },
+        {
+          "seed": 1,
+          "valCellAccuracy": 0.4265131950378418,
+          "testCellAccuracy": 0.426620503943066,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.419993712668972
+        },
+        {
+          "seed": 2,
+          "valCellAccuracy": 0.4259301424026489,
+          "testCellAccuracy": 0.4262959222927486,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.42345174473436026
+        }
+      ],
+      "acrossSeeds": {
+        "testCellAccuracy": {
+          "mean": 0.426656568570879,
+          "sd": 0.00037996443136371173,
+          "n": 3,
+          "values": [
+            0.4270532794768225,
+            0.426620503943066,
+            0.4262959222927486
+          ]
+        },
+        "testExactMatch": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 3,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "testGreedySolve": {
+          "mean": 0.42481399979042234,
+          "sd": 0.005626488005306022,
+          "n": 3,
+          "values": [
+            0.43099654196793463,
+            0.419993712668972,
+            0.42345174473436026
+          ]
+        }
+      },
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.4268437819318387,
+            "lo": 0.42382304550059485,
+            "hi": 0.4300508449131261,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.3418825509406744,
+            "lo": 0.339414705352439,
+            "hi": 0.34461562587495315,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 1.7518637596919586,
+            "lo": 1.7471882061795,
+            "hi": 1.756287182123357,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.1632187956649322,
+            "lo": 1.1578280831911325,
+            "hi": 1.1685017967194635,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.039075102376512946,
+          "eceMasked": 0.08548460275027915,
+          "greedySolve": {
+            "value": 0.42421383647798744,
+            "lo": 0.4071376816051986,
+            "hi": 0.4414728774125616,
+            "k": 1349,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.5757861635220126,
+            "lo": 0.5585271225874384,
+            "hi": 0.5928623183948014,
+            "k": 1831,
+            "n": 3180
+          },
+          "greedyMeanSteps": 33.835533142089844
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.4270532794768225,
+            "lo": 0.4239002788969582,
+            "hi": 0.4303820045006266,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.3404681188690133,
+            "lo": 0.3378525421682662,
+            "hi": 0.3435132084077872,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 1.7543986606515356,
+            "lo": 1.7496092374615584,
+            "hi": 1.7588360318436775,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.1645914732114377,
+            "lo": 1.158658289233402,
+            "hi": 1.1698114831642714,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.03831167357893502,
+          "eceMasked": 0.08538293325969032,
+          "greedySolve": {
+            "value": 0.43099654196793463,
+            "lo": 0.41388044273349744,
+            "hi": 0.4482791070538452,
+            "k": 1371,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.5690034580320654,
+            "lo": 0.5517208929461548,
+            "hi": 0.5861195572665026,
+            "k": 1810,
+            "n": 3181
+          },
+          "greedyMeanSteps": 34.050296783447266
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.42664454702827465,
+            "lo": 0.4235553113745566,
+            "hi": 0.42963314468607156,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.340215666474322,
+            "lo": 0.33760988775349055,
+            "hi": 0.3428644226781852,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 1.7536187761676933,
+            "lo": 1.7489308281592904,
+            "hi": 1.7581212946913591,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.164710393167959,
+            "lo": 1.1593931289454025,
+            "hi": 1.170095053470246,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.03832519865392562,
+          "eceMasked": 0.08572280219012476,
+          "greedySolve": {
+            "value": 0.41905061301477525,
+            "lo": 0.4020117763352428,
+            "hi": 0.43628473423533004,
+            "k": 1333,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.5809493869852248,
+            "lo": 0.56371526576467,
+            "hi": 0.5979882236647573,
+            "k": 1848,
+            "n": 3181
+          },
+          "greedyMeanSteps": 33.64350891113281
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.37422881686841075,
+            "lo": 0.3717501345074705,
+            "hi": 0.37664268813747676,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.2984471210164299,
+            "lo": 0.2961754676812285,
+            "hi": 0.30065862581210495,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 1.8422407942528918,
+            "lo": 1.8392211772531029,
+            "hi": 1.8452244528062134,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.2715700247100628,
+            "lo": 1.268382034958264,
+            "hi": 1.2748090904870932,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.02580801629285757,
+          "eceMasked": 0.08560693725548352,
+          "greedySolve": {
+            "value": 0.08333333333333333,
+            "lo": 0.07396785450862141,
+            "hi": 0.0937645585453825,
+            "k": 250,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.9166666666666666,
+            "lo": 0.9062354414546175,
+            "hi": 0.9260321454913786,
+            "k": 2750,
+            "n": 3000
+          },
+          "greedyMeanSteps": 26.072999954223633
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.42860066120564516,
+            "lo": 0.4254631300906161,
+            "hi": 0.43216384951899584,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.3429828431842743,
+            "lo": 0.3402051390553083,
+            "hi": 0.346203151867013,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 1.7486514282987644,
+            "lo": 1.7436100627953923,
+            "hi": 1.7533779264101013,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.159088753290023,
+            "lo": 1.153296724981965,
+            "hi": 1.1647037486596012,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.03819719917236124,
+          "eceMasked": 0.08605119019068146,
+          "greedySolve": {
+            "value": 0.42133333333333334,
+            "lo": 0.40377552358107244,
+            "hi": 0.43909235600352364,
+            "k": 1264,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.5786666666666667,
+            "lo": 0.5609076439964765,
+            "hi": 0.5962244764189276,
+            "k": 1736,
+            "n": 3000
+          },
+          "greedyMeanSteps": 33.38933181762695
+        }
+      },
+      "calibration": {
+        "raw": {
+          "ece": 0.03831167357893502,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 3,
+              "accuracy": 0.0,
+              "confidence": 0.12937603145837784
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 14593,
+              "accuracy": 0.2222983622284657,
+              "confidence": 0.18393318639260342
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 55498,
+              "accuracy": 0.2747846769252946,
+              "confidence": 0.2346772871364593
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 45952,
+              "accuracy": 0.336916782729805,
+              "confidence": 0.2973041435123829
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 25399,
+              "accuracy": 0.4075751013819442,
+              "confidence": 0.36287243306446726
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 13086,
+              "accuracy": 0.457053339446737,
+              "confidence": 0.4293653500675882
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 6346,
+              "accuracy": 0.5053577056413489,
+              "confidence": 0.49525331220452506
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 3097,
+              "accuracy": 0.5411688731030029,
+              "confidence": 0.5624059687362858
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 1468,
+              "accuracy": 0.5722070844686649,
+              "confidence": 0.6282647275226317
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 625,
+              "accuracy": 0.6528,
+              "confidence": 0.6955789072036743
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 222,
+              "accuracy": 0.6711711711711712,
+              "confidence": 0.7586993483809737
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 72,
+              "accuracy": 0.6944444444444444,
+              "confidence": 0.8219325865308443
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 7,
+              "accuracy": 0.5714285714285714,
+              "confidence": 0.8805355685097831
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            }
+          ],
+          "n": 166368
+        },
+        "masked": {
+          "ece": 0.08538293325969032,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 85,
+              "accuracy": 0.08235294117647059,
+              "confidence": 0.191493981200106
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 4019,
+              "accuracy": 0.23164966409554616,
+              "confidence": 0.24591141065634078
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 17597,
+              "accuracy": 0.26811388304824685,
+              "confidence": 0.30457664403534956
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 28657,
+              "accuracy": 0.3184562236102872,
+              "confidence": 0.3682985984447526
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 29071,
+              "accuracy": 0.35901757765470743,
+              "confidence": 0.4325122785356645
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 24494,
+              "accuracy": 0.41352984404343923,
+              "confidence": 0.50025507731565
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 19757,
+              "accuracy": 0.46024193956572357,
+              "confidence": 0.5648509419331843
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 13752,
+              "accuracy": 0.4935282140779523,
+              "confidence": 0.6313888144881452
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 9635,
+              "accuracy": 0.5400103788271925,
+              "confidence": 0.6974155743875587
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 6349,
+              "accuracy": 0.5731611277366514,
+              "confidence": 0.7645098289498609
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 3790,
+              "accuracy": 0.6503957783641161,
+              "confidence": 0.8298429276037342
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 1865,
+              "accuracy": 0.6997319034852547,
+              "confidence": 0.8951527862702234
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 7297,
+              "accuracy": 0.9878032067973139,
+              "confidence": 0.9972532269512608
+            }
+          ],
+          "n": 166368
+        }
+      },
+      "breakdown": {
+        "label": {
+          "easy": {
+            "puzzles": 2620,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.5015267133712769
+          },
+          "expert": {
+            "puzzles": 123,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.12195122241973877
+          },
+          "hard": {
+            "puzzles": 11,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.09090909361839294
+          },
+          "medium": {
+            "puzzles": 427,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.09601873904466629
+          }
+        },
+        "clueBand": {
+          "17-25": {
+            "puzzles": 1042,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.10940498858690262
+          },
+          "26-29": {
+            "puzzles": 798,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.29197993874549866
+          },
+          "30-33": {
+            "puzzles": 752,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.6622340679168701
+          },
+          "34-81": {
+            "puzzles": 589,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.8930390477180481
+          }
+        }
+      },
+      "notebookLatency": [
+        {
+          "batch": 1,
+          "medianMs": 0.9587049999595365,
+          "device": "cuda"
+        },
+        {
+          "batch": 256,
+          "medianMs": 0.9928540000032626,
+          "device": "cuda"
+        }
+      ]
+    },
+    "cnn-small": {
+      "family": "cnn",
+      "title": "CNN",
+      "parameters": 122889,
+      "onnxBytes": 492393,
+      "compressedBytes": 457569,
+      "released": {
+        "runKey": "cnn-small-7533e5f746-s2",
+        "seed": 2,
+        "bestEpoch": 35,
+        "epochsRun": 40,
+        "trainSeconds": 75.94292585900007
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "valCellAccuracy": 0.5580993890762329,
+          "testCellAccuracy": 0.5591880650125024,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.5686890914806665
+        },
+        {
+          "seed": 1,
+          "valCellAccuracy": 0.5580272674560547,
+          "testCellAccuracy": 0.5586651279092133,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.5639735932096825
+        },
+        {
+          "seed": 2,
+          "valCellAccuracy": 0.5583999752998352,
+          "testCellAccuracy": 0.5581602231198307,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.565859792518076
+        }
+      ],
+      "acrossSeeds": {
+        "testCellAccuracy": {
+          "mean": 0.5586711386805154,
+          "sd": 0.0005139473086917225,
+          "n": 3,
+          "values": [
+            0.5591880650125024,
+            0.5586651279092133,
+            0.5581602231198307
+          ]
+        },
+        "testExactMatch": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 3,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "testGreedySolve": {
+          "mean": 0.566174159069475,
+          "sd": 0.0023734154150489542,
+          "n": 3,
+          "values": [
+            0.5686890914806665,
+            0.5639735932096825,
+            0.565859792518076
+          ]
+        }
+      },
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.5583999519144076,
+            "lo": 0.5553490038627835,
+            "hi": 0.561768642682842,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5583999519144076,
+            "lo": 0.5553490038627835,
+            "hi": 0.561768642682842,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 0.9613654388188814,
+            "lo": 0.9544700815784313,
+            "hi": 0.9677964355468003,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9602503163600875,
+            "lo": 0.9533684716144205,
+            "hi": 0.9666696109916603,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.014017070204426177,
+          "eceMasked": 0.014377413839397356,
+          "greedySolve": {
+            "value": 0.5710691823899371,
+            "lo": 0.5537915364413839,
+            "hi": 0.5881753252266086,
+            "k": 1816,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.4289308176100629,
+            "lo": 0.41182467477339135,
+            "hi": 0.4462084635586161,
+            "k": 1364,
+            "n": 3180
+          },
+          "greedyMeanSteps": 40.96226501464844
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.5581602231198307,
+            "lo": 0.5550161915686761,
+            "hi": 0.5615090736564503,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5581602231198307,
+            "lo": 0.5550161915686761,
+            "hi": 0.5615090736564503,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.9618522336011117,
+            "lo": 0.9556614641089224,
+            "hi": 0.9678627755793197,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9607470602651219,
+            "lo": 0.9545746800724141,
+            "hi": 0.9667543160464751,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.014358324920667263,
+          "eceMasked": 0.014648139547534422,
+          "greedySolve": {
+            "value": 0.565859792518076,
+            "lo": 0.5485661770664484,
+            "hi": 0.582994525983901,
+            "k": 1800,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.43414020748192395,
+            "lo": 0.41700547401609894,
+            "hi": 0.45143382293355155,
+            "k": 1381,
+            "n": 3181
+          },
+          "greedyMeanSteps": 40.68594741821289
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.5577274475860743,
+            "lo": 0.5544847741180895,
+            "hi": 0.5610388678312579,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5577274475860743,
+            "lo": 0.5544847741180895,
+            "hi": 0.5610388678312579,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.961815743898974,
+            "lo": 0.9554492526600843,
+            "hi": 0.9680864560289196,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9607137523320667,
+            "lo": 0.9543618088489224,
+            "hi": 0.9669827074888444,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.01554077537407893,
+          "eceMasked": 0.015900920425470248,
+          "greedySolve": {
+            "value": 0.5708896573404589,
+            "lo": 0.5536140610792679,
+            "hi": 0.5879942374307741,
+            "k": 1816,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.429110342659541,
+            "lo": 0.41200576256922594,
+            "hi": 0.446385938920732,
+            "k": 1365,
+            "n": 3181
+          },
+          "greedyMeanSteps": 41.06475830078125
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.49676508575376205,
+            "lo": 0.494674317856771,
+            "hi": 0.49902438996190623,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.49676508575376205,
+            "lo": 0.494674317856771,
+            "hi": 0.49902438996190623,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 1.102127673770388,
+            "lo": 1.0989105692840333,
+            "hi": 1.105186576004556,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.1008632881623557,
+            "lo": 1.0976447451276534,
+            "hi": 1.1039198507520525,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.0181819269436247,
+          "eceMasked": 0.018591332858299055,
+          "greedySolve": {
+            "value": 0.14933333333333335,
+            "lo": 0.13702786148351506,
+            "hi": 0.16253573734273472,
+            "k": 448,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.8506666666666667,
+            "lo": 0.8374642626572655,
+            "hi": 0.862972138516485,
+            "k": 2552,
+            "n": 3000
+          },
+          "greedyMeanSteps": 34.82433319091797
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.5607075028296277,
+            "lo": 0.557519900519144,
+            "hi": 0.5641519911294487,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5607075028296277,
+            "lo": 0.557519900519144,
+            "hi": 0.5641519911294487,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.9569343661456364,
+            "lo": 0.9503710310680495,
+            "hi": 0.9630067821433391,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9558352260618994,
+            "lo": 0.9492843827911311,
+            "hi": 0.9618938244402114,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.01240843117929641,
+          "eceMasked": 0.012828391543804898,
+          "greedySolve": {
+            "value": 0.567,
+            "lo": 0.5491945426698653,
+            "hi": 0.5846340853110507,
+            "k": 1701,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.433,
+            "lo": 0.41536591468894934,
+            "hi": 0.45080545733013455,
+            "k": 1299,
+            "n": 3000
+          },
+          "greedyMeanSteps": 40.354331970214844
+        }
+      },
+      "calibration": {
+        "raw": {
+          "ece": 0.014358324920667263,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 136,
+              "accuracy": 0.2426470588235294,
+              "confidence": 0.1896732876844266
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 3743,
+              "accuracy": 0.25166978359604597,
+              "confidence": 0.2449917752467914
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 13642,
+              "accuracy": 0.3006157454918634,
+              "confidence": 0.30401689777353647
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 22027,
+              "accuracy": 0.3637354156262768,
+              "confidence": 0.3682396013061204
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 23501,
+              "accuracy": 0.41908854942342877,
+              "confidence": 0.43252125712771256
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 21513,
+              "accuracy": 0.4788267559150281,
+              "confidence": 0.5012982342982178
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 19508,
+              "accuracy": 0.54464834939512,
+              "confidence": 0.56548939100819
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 14810,
+              "accuracy": 0.6067521944632005,
+              "confidence": 0.6317899987473833
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 11342,
+              "accuracy": 0.677570093457944,
+              "confidence": 0.6985499550690413
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 8770,
+              "accuracy": 0.7589509692132269,
+              "confidence": 0.7654955421845209
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 7124,
+              "accuracy": 0.8388545760808535,
+              "confidence": 0.8322234871279048
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 6324,
+              "accuracy": 0.9250474383301708,
+              "confidence": 0.8995147373840675
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 13928,
+              "accuracy": 0.9939689833429064,
+              "confidence": 0.9846060244406112
+            }
+          ],
+          "n": 166368
+        },
+        "masked": {
+          "ece": 0.014648139547534422,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 132,
+              "accuracy": 0.25,
+              "confidence": 0.1897686358654138
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 3693,
+              "accuracy": 0.2512862171676144,
+              "confidence": 0.2451824470164167
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 13573,
+              "accuracy": 0.30059677300523097,
+              "confidence": 0.3041525072622148
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 21958,
+              "accuracy": 0.3630567446944166,
+              "confidence": 0.368323449908965
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 23505,
+              "accuracy": 0.4184641565624335,
+              "confidence": 0.4325426316507267
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 21496,
+              "accuracy": 0.4787402307406029,
+              "confidence": 0.5012747524857277
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 19554,
+              "accuracy": 0.5440830520609594,
+              "confidence": 0.5654792848498565
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 14850,
+              "accuracy": 0.6055218855218856,
+              "confidence": 0.6317706742471316
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 11385,
+              "accuracy": 0.677119016249451,
+              "confidence": 0.6985156176223218
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 8798,
+              "accuracy": 0.7591498067742669,
+              "confidence": 0.7654739219875708
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 7142,
+              "accuracy": 0.838000560067208,
+              "confidence": 0.832221005759764
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 6334,
+              "accuracy": 0.9243763814335333,
+              "confidence": 0.8995215397246975
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 13948,
+              "accuracy": 0.9937625466016633,
+              "confidence": 0.9850773930737649
+            }
+          ],
+          "n": 166368
+        }
+      },
+      "breakdown": {
+        "label": {
+          "easy": {
+            "puzzles": 2620,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.6469465494155884
+          },
+          "expert": {
+            "puzzles": 123,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.2601625919342041
+          },
+          "hard": {
+            "puzzles": 11,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.0
+          },
+          "medium": {
+            "puzzles": 427,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.1709601879119873
+          }
+        },
+        "clueBand": {
+          "17-25": {
+            "puzzles": 1042,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.25719770789146423
+          },
+          "26-29": {
+            "puzzles": 798,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.45989975333213806
+          },
+          "30-33": {
+            "puzzles": 752,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.8058510422706604
+          },
+          "34-81": {
+            "puzzles": 589,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.9490662217140198
+          }
+        }
+      },
+      "notebookLatency": [
+        {
+          "batch": 1,
+          "medianMs": 0.6776509999326663,
+          "device": "cuda"
+        },
+        {
+          "batch": 256,
+          "medianMs": 3.4432090000109383,
+          "device": "cuda"
+        }
+      ]
+    },
+    "gnn-small": {
+      "family": "gnn",
+      "title": "Graph neural network",
+      "parameters": 111497,
+      "onnxBytes": 499014,
+      "compressedBytes": 421616,
+      "released": {
+        "runKey": "gnn-small-16aabdaf66-s0",
+        "seed": 0,
+        "bestEpoch": 37,
+        "epochsRun": 40,
+        "trainSeconds": 303.255812728
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "valCellAccuracy": 0.7770090699195862,
+          "testCellAccuracy": 0.7820374110405848,
+          "testExactMatch": 0.07324740647595096,
+          "testGreedySolve": 0.9261238604212512
+        },
+        {
+          "seed": 1,
+          "valCellAccuracy": 0.7759331464767456,
+          "testCellAccuracy": 0.778689411425274,
+          "testExactMatch": 0.06978937441056271,
+          "testGreedySolve": 0.9273813266268469
+        },
+        {
+          "seed": 2,
+          "valCellAccuracy": 0.7760112881660461,
+          "testCellAccuracy": 0.7800899211386805,
+          "testExactMatch": 0.07104684061615844,
+          "testGreedySolve": 0.9251807607670544
+        }
+      ],
+      "acrossSeeds": {
+        "testCellAccuracy": {
+          "mean": 0.7802722478681797,
+          "sd": 0.001681430234427715,
+          "n": 3,
+          "values": [
+            0.7820374110405848,
+            0.778689411425274,
+            0.7800899211386805
+          ]
+        },
+        "testExactMatch": {
+          "mean": 0.07136120716755738,
+          "sd": 0.0017503188817447445,
+          "n": 3,
+          "values": [
+            0.07324740647595096,
+            0.06978937441056271,
+            0.07104684061615844
+          ]
+        },
+        "testGreedySolve": {
+          "mean": 0.9262286492717174,
+          "sd": 0.0011040190456725275,
+          "n": 3,
+          "values": [
+            0.9261238604212512,
+            0.9273813266268469,
+            0.9251807607670544
+          ]
+        }
+      },
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.7770090761555569,
+            "lo": 0.7727439975076255,
+            "hi": 0.7815747870673789,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7770090761555569,
+            "lo": 0.7727439975076255,
+            "hi": 0.7815747870673789,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.07075471698113207,
+            "lo": 0.06235076419719565,
+            "hi": 0.0801945182063008,
+            "k": 225,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.07075471698113207,
+            "lo": 0.06235076419719565,
+            "hi": 0.0801945182063008,
+            "k": 225,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.07075471698113207,
+            "lo": 0.06235076419719565,
+            "hi": 0.0801945182063008,
+            "k": 225,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 0.9292452830188679,
+            "lo": 0.9198054817936991,
+            "hi": 0.9376492358028043,
+            "k": 2955,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 0.9292452830188679,
+            "lo": 0.9198054817936991,
+            "hi": 0.9376492358028043,
+            "k": 2955,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 0.5049958743665699,
+            "lo": 0.49560419021616453,
+            "hi": 0.5139852283015435,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.5049151622523387,
+            "lo": 0.4955247246493386,
+            "hi": 0.5139035014141211,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.011895823611973515,
+          "eceMasked": 0.011936857222761934,
+          "greedySolve": {
+            "value": 0.9229559748427673,
+            "lo": 0.9131688332848744,
+            "hi": 0.931722445225966,
+            "k": 2935,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.0770440251572327,
+            "lo": 0.06827755477403394,
+            "hi": 0.08683116671512559,
+            "k": 245,
+            "n": 3180
+          },
+          "greedyMeanSteps": 50.69371032714844,
+          "roundAccuracy": [
+            0.5832602031616277,
+            0.6724950411732884,
+            0.7322894752659734,
+            0.7770090761555569
+          ]
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.7820374110405848,
+            "lo": 0.777538222759099,
+            "hi": 0.7864925072927008,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7820374110405848,
+            "lo": 0.777538222759099,
+            "hi": 0.7864925072927008,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.07324740647595096,
+            "lo": 0.06469874863311176,
+            "hi": 0.08282557408359728,
+            "k": 233,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.07324740647595096,
+            "lo": 0.06469874863311176,
+            "hi": 0.08282557408359728,
+            "k": 233,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.07324740647595096,
+            "lo": 0.06469874863311176,
+            "hi": 0.08282557408359728,
+            "k": 233,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.926752593524049,
+            "lo": 0.9171744259164026,
+            "hi": 0.9353012513668882,
+            "k": 2948,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.926752593524049,
+            "lo": 0.9171744259164026,
+            "hi": 0.9353012513668882,
+            "k": 2948,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.49551261836895133,
+            "lo": 0.4861469698919384,
+            "hi": 0.5047404054005029,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.495432291132559,
+            "lo": 0.4860670885789224,
+            "hi": 0.5046595701708101,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.009027076438879032,
+          "eceMasked": 0.00905648055610878,
+          "greedySolve": {
+            "value": 0.9261238604212512,
+            "lo": 0.9165108815601766,
+            "hi": 0.9347088462906528,
+            "k": 2946,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.07387613957874882,
+            "lo": 0.06529115370934716,
+            "hi": 0.08348911843982346,
+            "k": 235,
+            "n": 3181
+          },
+          "greedyMeanSteps": 50.80100631713867,
+          "roundAccuracy": [
+            0.5822093190998269,
+            0.6740539045970378,
+            0.7357484612425467,
+            0.7820374110405848
+          ]
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.7817488940180805,
+            "lo": 0.7772329815200337,
+            "hi": 0.7860739378833617,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7817488940180805,
+            "lo": 0.7772329815200337,
+            "hi": 0.7860739378833617,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.07576233888714241,
+            "lo": 0.06706950403211284,
+            "hi": 0.08547861641444249,
+            "k": 241,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.07576233888714241,
+            "lo": 0.06706950403211284,
+            "hi": 0.08547861641444249,
+            "k": 241,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.07576233888714241,
+            "lo": 0.06706950403211284,
+            "hi": 0.08547861641444249,
+            "k": 241,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.9242376611128575,
+            "lo": 0.9145213835855575,
+            "hi": 0.932930495967887,
+            "k": 2940,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.9242376611128575,
+            "lo": 0.9145213835855575,
+            "hi": 0.932930495967887,
+            "k": 2940,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.49513526513651684,
+            "lo": 0.4855547838305484,
+            "hi": 0.5046533890783141,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.49505506396647303,
+            "lo": 0.48547520271908373,
+            "hi": 0.5045725907826648,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.009334084680681927,
+          "eceMasked": 0.009379260948583117,
+          "greedySolve": {
+            "value": 0.9254951273184533,
+            "lo": 0.9158475278498682,
+            "hi": 0.9341162505684996,
+            "k": 2944,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.07450487268154668,
+            "lo": 0.06588374943150044,
+            "hi": 0.08415247215013172,
+            "k": 237,
+            "n": 3181
+          },
+          "greedyMeanSteps": 50.75605010986328,
+          "roundAccuracy": [
+            0.5832912579342181,
+            0.6745047124447009,
+            0.7364156568570879,
+            0.7817488940180805
+          ]
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.6540954555011564,
+            "lo": 0.6512883016389855,
+            "hi": 0.6571589289662781,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.6540954555011564,
+            "lo": 0.6512883016389855,
+            "hi": 0.6571589289662781,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.7761627854952295,
+            "lo": 0.7701909069415096,
+            "hi": 0.7811834311166697,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.7760628453537912,
+            "lo": 0.770091206499287,
+            "hi": 0.7810828918621336,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.03769692969174329,
+          "eceMasked": 0.03775637664854864,
+          "greedySolve": {
+            "value": 0.589,
+            "lo": 0.571290532829559,
+            "hi": 0.6064818237421057,
+            "k": 1767,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.411,
+            "lo": 0.3935181762578943,
+            "hi": 0.428709467170441,
+            "k": 1233,
+            "n": 3000
+          },
+          "greedyMeanSteps": 48.586666107177734,
+          "roundAccuracy": [
+            0.5164929564773376,
+            0.5832637491364551,
+            0.6248460637371219,
+            0.6540954555011564
+          ]
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.7796791170282835,
+            "lo": 0.7752923714262836,
+            "hi": 0.784253529205973,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7796791170282835,
+            "lo": 0.7752923714262836,
+            "hi": 0.784253529205973,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.06866666666666667,
+            "lo": 0.06015785201989907,
+            "hi": 0.07827874197360578,
+            "k": 206,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.06866666666666667,
+            "lo": 0.06015785201989907,
+            "hi": 0.07827874197360578,
+            "k": 206,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.06866666666666667,
+            "lo": 0.06015785201989907,
+            "hi": 0.07827874197360578,
+            "k": 206,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 0.9313333333333333,
+            "lo": 0.9217212580263943,
+            "hi": 0.9398421479801009,
+            "k": 2794,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 0.9313333333333333,
+            "lo": 0.9217212580263943,
+            "hi": 0.9398421479801009,
+            "k": 2794,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.4959395010240588,
+            "lo": 0.48622700309340205,
+            "hi": 0.5049564521265275,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.49586005341210065,
+            "lo": 0.4861486835613131,
+            "hi": 0.5048757566881281,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.011964875285656915,
+          "eceMasked": 0.011982432977778663,
+          "greedySolve": {
+            "value": 0.9243333333333333,
+            "lo": 0.9143174285064601,
+            "hi": 0.9332638820393424,
+            "k": 2773,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.07566666666666666,
+            "lo": 0.06673611796065769,
+            "hi": 0.0856825714935399,
+            "k": 227,
+            "n": 3000
+          },
+          "greedyMeanSteps": 50.58266830444336,
+          "roundAccuracy": [
+            0.584975156828515,
+            0.6731508303438397,
+            0.7352107992658955,
+            0.7796791170282835
+          ]
+        }
+      },
+      "calibration": {
+        "raw": {
+          "ece": 0.009027076438879032,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 1,
+              "accuracy": 0.0,
+              "confidence": 0.18697036802768707
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 108,
+              "accuracy": 0.2037037037037037,
+              "confidence": 0.25243413958836486
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 1366,
+              "accuracy": 0.2972181551976574,
+              "confidence": 0.3088317195152643
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 5031,
+              "accuracy": 0.37626714370900416,
+              "confidence": 0.37082482624707935
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 8634,
+              "accuracy": 0.4308547602501737,
+              "confidence": 0.43521849636764254
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 12830,
+              "accuracy": 0.5000779423226812,
+              "confidence": 0.502223048501431
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 13515,
+              "accuracy": 0.5563448020717721,
+              "confidence": 0.5657205816070283
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 12192,
+              "accuracy": 0.614009186351706,
+              "confidence": 0.6328745019521926
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 11023,
+              "accuracy": 0.6703256826635218,
+              "confidence": 0.6994397488229127
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 10695,
+              "accuracy": 0.74315100514259,
+              "confidence": 0.7661856725317343
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 10517,
+              "accuracy": 0.8133498145859085,
+              "confidence": 0.8332752410116628
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 11879,
+              "accuracy": 0.8982237562084351,
+              "confidence": 0.9013302167544351
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 68577,
+              "accuracy": 0.9927964186243201,
+              "confidence": 0.9896252811314012
+            }
+          ],
+          "n": 166368
+        },
+        "masked": {
+          "ece": 0.00905648055610878,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 1,
+              "accuracy": 0.0,
+              "confidence": 0.1870923936367035
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 108,
+              "accuracy": 0.2037037037037037,
+              "confidence": 0.2524776362158634
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 1363,
+              "accuracy": 0.2971386647101981,
+              "confidence": 0.30883578211615736
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 5023,
+              "accuracy": 0.37607007764284295,
+              "confidence": 0.37080298596446126
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 8636,
+              "accuracy": 0.4308707735062529,
+              "confidence": 0.4352099640694356
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 12830,
+              "accuracy": 0.5,
+              "confidence": 0.5022462498835075
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 13509,
+              "accuracy": 0.5561477533496187,
+              "confidence": 0.5657335074068448
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 12192,
+              "accuracy": 0.614501312335958,
+              "confidence": 0.6328700466809936
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 11025,
+              "accuracy": 0.6698412698412698,
+              "confidence": 0.6994349662949438
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 10697,
+              "accuracy": 0.7431990277647939,
+              "confidence": 0.7661895415510341
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 10517,
+              "accuracy": 0.8133498145859085,
+              "confidence": 0.8332803392575768
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 11881,
+              "accuracy": 0.8979042168167662,
+              "confidence": 0.901341371921144
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 68586,
+              "accuracy": 0.9927973638935059,
+              "confidence": 0.9896411845859808
+            }
+          ],
+          "n": 166368
+        }
+      },
+      "breakdown": {
+        "label": {
+          "easy": {
+            "puzzles": 2620,
+            "exactMatch": 0.08893129974603653,
+            "greedySolveRate": 0.9641221165657043
+          },
+          "expert": {
+            "puzzles": 123,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.7642276287078857
+          },
+          "hard": {
+            "puzzles": 11,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.8181818127632141
+          },
+          "medium": {
+            "puzzles": 427,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.7423887848854065
+          }
+        },
+        "clueBand": {
+          "17-25": {
+            "puzzles": 1042,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.8330134153366089
+          },
+          "26-29": {
+            "puzzles": 798,
+            "exactMatch": 0.002506265649572015,
+            "greedySolveRate": 0.9360902309417725
+          },
+          "30-33": {
+            "puzzles": 752,
+            "exactMatch": 0.05585106462240219,
+            "greedySolveRate": 0.9867021441459656
+          },
+          "34-81": {
+            "puzzles": 589,
+            "exactMatch": 0.3208828568458557,
+            "greedySolveRate": 1.0
+          }
+        }
+      },
+      "notebookLatency": [
+        {
+          "batch": 1,
+          "medianMs": 6.168482000020958,
+          "device": "cuda"
+        },
+        {
+          "batch": 256,
+          "medianMs": 34.37375299995438,
+          "device": "cuda"
+        }
+      ]
+    },
+    "rrn-small": {
+      "family": "rrn",
+      "title": "Recurrent relational network",
+      "parameters": 56009,
+      "onnxBytes": 315093,
+      "compressedBytes": 221364,
+      "released": {
+        "runKey": "rrn-small-c7da91a64a-s1",
+        "seed": 1,
+        "bestEpoch": 39,
+        "epochsRun": 40,
+        "trainSeconds": 641.2119577949998
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "valCellAccuracy": 0.8745627403259277,
+          "testCellAccuracy": 0.8786846028082324,
+          "testExactMatch": 0.3703237975479409,
+          "testGreedySolve": 0.9619616472807293
+        },
+        {
+          "seed": 1,
+          "valCellAccuracy": 0.8745747208595276,
+          "testCellAccuracy": 0.8776146855164455,
+          "testExactMatch": 0.3813266268469035,
+          "testGreedySolve": 0.9553599497013517
+        },
+        {
+          "seed": 2,
+          "valCellAccuracy": 0.8692973256111145,
+          "testCellAccuracy": 0.8744470090402,
+          "testExactMatch": 0.36780886513674943,
+          "testGreedySolve": 0.9465576862621817
+        }
+      ],
+      "acrossSeeds": {
+        "testCellAccuracy": {
+          "mean": 0.8769154324549593,
+          "sd": 0.0022036370773598412,
+          "n": 3,
+          "values": [
+            0.8786846028082324,
+            0.8776146855164455,
+            0.8744470090402
+          ]
+        },
+        "testExactMatch": {
+          "mean": 0.37315309651053125,
+          "sd": 0.007189309415925356,
+          "n": 3,
+          "values": [
+            0.3703237975479409,
+            0.3813266268469035,
+            0.36780886513674943
+          ]
+        },
+        "testGreedySolve": {
+          "mean": 0.9546264277480875,
+          "sd": 0.007728133319707524,
+          "n": 3,
+          "values": [
+            0.9619616472807293,
+            0.9553599497013517,
+            0.9465576862621817
+          ]
+        }
+      },
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.8745747430426158,
+            "lo": 0.8696366831265512,
+            "hi": 0.8793292106999102,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.8745747430426158,
+            "lo": 0.8696366831265512,
+            "hi": 0.8793292106999102,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.3757861635220126,
+            "lo": 0.35911182958590315,
+            "hi": 0.39276024847225155,
+            "k": 1195,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.3757861635220126,
+            "lo": 0.35911182958590315,
+            "hi": 0.39276024847225155,
+            "k": 1195,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.3757861635220126,
+            "lo": 0.35911182958590315,
+            "hi": 0.39276024847225155,
+            "k": 1195,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 0.6242138364779874,
+            "lo": 0.6072397515277486,
+            "hi": 0.640888170414097,
+            "k": 1985,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 0.6242138364779874,
+            "lo": 0.6072397515277486,
+            "hi": 0.640888170414097,
+            "k": 1985,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 0.31060574897947424,
+            "lo": 0.29932780065701325,
+            "hi": 0.32169587713473335,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.3093151499758706,
+            "lo": 0.2980669132744091,
+            "hi": 0.3203702836552876,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.010194150961354655,
+          "eceMasked": 0.011138726719914612,
+          "greedySolve": {
+            "value": 0.9537735849056603,
+            "lo": 0.9459118400379822,
+            "hi": 0.9605402899926072,
+            "k": 3033,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.04622641509433962,
+            "lo": 0.03945971000739275,
+            "hi": 0.054088159962017796,
+            "k": 147,
+            "n": 3180
+          },
+          "greedyMeanSteps": 51.43962097167969,
+          "roundAccuracy": [
+            0.5843361182905572,
+            0.6670854120334195,
+            0.7289114624030775,
+            0.7758490112400072,
+            0.8102963274628839,
+            0.8384263989902025,
+            0.8581354811564585,
+            0.8745747430426158
+          ]
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.8776146855164455,
+            "lo": 0.8730157146478383,
+            "hi": 0.8822185931863732,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.8776146855164455,
+            "lo": 0.8730157146478383,
+            "hi": 0.8822185931863732,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.3813266268469035,
+            "lo": 0.36460008368864577,
+            "hi": 0.39833946093423284,
+            "k": 1213,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.3813266268469035,
+            "lo": 0.36460008368864577,
+            "hi": 0.39833946093423284,
+            "k": 1213,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.3813266268469035,
+            "lo": 0.36460008368864577,
+            "hi": 0.39833946093423284,
+            "k": 1213,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.6186733731530966,
+            "lo": 0.6016605390657672,
+            "hi": 0.6353999163113544,
+            "k": 1968,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.6186733731530966,
+            "lo": 0.6016605390657672,
+            "hi": 0.6353999163113544,
+            "k": 1968,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.30409467774265675,
+            "lo": 0.2926442571598872,
+            "hi": 0.3153077652722815,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.30281749434822286,
+            "lo": 0.29139420470155275,
+            "hi": 0.3140048756020896,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.010477996908327456,
+          "eceMasked": 0.011301685355988498,
+          "greedySolve": {
+            "value": 0.9553599497013517,
+            "lo": 0.9476173947565895,
+            "hi": 0.9620039817037028,
+            "k": 3039,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.044640050298648225,
+            "lo": 0.03799601829629709,
+            "hi": 0.0523826052434105,
+            "k": 142,
+            "n": 3181
+          },
+          "greedyMeanSteps": 51.485382080078125,
+          "roundAccuracy": [
+            0.583772119638392,
+            0.6675682823619927,
+            0.7313365551067513,
+            0.7777577418734372,
+            0.8132092710136565,
+            0.8403839680707829,
+            0.8609408059242162,
+            0.8776146855164455
+          ]
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.8764786497403346,
+            "lo": 0.8719623240973475,
+            "hi": 0.8811277238234764,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.8764786497403346,
+            "lo": 0.8719623240973475,
+            "hi": 0.8811277238234764,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.37881169443571205,
+            "lo": 0.3621097388195371,
+            "hi": 0.3958060080734952,
+            "k": 1205,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.37881169443571205,
+            "lo": 0.3621097388195371,
+            "hi": 0.3958060080734952,
+            "k": 1205,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.37881169443571205,
+            "lo": 0.3621097388195371,
+            "hi": 0.3958060080734952,
+            "k": 1205,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.621188305564288,
+            "lo": 0.6041939919265048,
+            "hi": 0.6378902611804628,
+            "k": 1976,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.621188305564288,
+            "lo": 0.6041939919265048,
+            "hi": 0.6378902611804628,
+            "k": 1976,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.3051624390111362,
+            "lo": 0.29452136570589355,
+            "hi": 0.31595805388893583,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.30387848895722236,
+            "lo": 0.2932752816804926,
+            "hi": 0.31463576123456566,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.011373836835095769,
+          "eceMasked": 0.012161539763980324,
+          "greedySolve": {
+            "value": 0.9547312165985539,
+            "lo": 0.9469416611468794,
+            "hi": 0.9614237658809514,
+            "k": 3037,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.045268783401446085,
+            "lo": 0.038576234119048564,
+            "hi": 0.0530583388531206,
+            "k": 144,
+            "n": 3181
+          },
+          "greedyMeanSteps": 51.463375091552734,
+          "roundAccuracy": [
+            0.5853589632621659,
+            0.6689387382188883,
+            0.7320999230621273,
+            0.7782626466628197,
+            0.8126863339103674,
+            0.8393621369494133,
+            0.860345739565301,
+            0.8764786497403346
+          ]
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.7143183251734598,
+            "lo": 0.7100324545200939,
+            "hi": 0.7189225920257829,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7143183251734598,
+            "lo": 0.7100324545200939,
+            "hi": 0.7189225920257829,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.01,
+            "lo": 0.007013658954895165,
+            "hi": 0.01423965879661344,
+            "k": 30,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.01,
+            "lo": 0.007013658954895165,
+            "hi": 0.01423965879661344,
+            "k": 30,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.01,
+            "lo": 0.007013658954895165,
+            "hi": 0.01423965879661344,
+            "k": 30,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 0.99,
+            "lo": 0.9857603412033866,
+            "hi": 0.992986341045105,
+            "k": 2970,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 0.99,
+            "lo": 0.9857603412033866,
+            "hi": 0.992986341045105,
+            "k": 2970,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.6940340952590738,
+            "lo": 0.6823993513067377,
+            "hi": 0.7052519926731348,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.6918813844523333,
+            "lo": 0.6802643777804995,
+            "hi": 0.7030904204127466,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.06557339528904008,
+          "eceMasked": 0.06703272853466816,
+          "greedySolve": {
+            "value": 0.6966666666666667,
+            "lo": 0.6799736684008661,
+            "hi": 0.712856632637644,
+            "k": 2090,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.30333333333333334,
+            "lo": 0.2871433673623561,
+            "hi": 0.3200263315991339,
+            "k": 910,
+            "n": 3000
+          },
+          "greedyMeanSteps": 50.68466567993164,
+          "roundAccuracy": [
+            0.5183732316102484,
+            0.578944522872676,
+            0.6246898747484456,
+            0.6547262187246569,
+            0.6754993542186045,
+            0.6926621211666116,
+            0.705121196647944,
+            0.7143183251734598
+          ]
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.8783803659012284,
+            "lo": 0.8733804569620881,
+            "hi": 0.8832472497790507,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.8783803659012284,
+            "lo": 0.8733804569620881,
+            "hi": 0.8832472497790507,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.389,
+            "lo": 0.37170674033887535,
+            "hi": 0.4065771744987114,
+            "k": 1167,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.389,
+            "lo": 0.37170674033887535,
+            "hi": 0.4065771744987114,
+            "k": 1167,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.389,
+            "lo": 0.37170674033887535,
+            "hi": 0.4065771744987114,
+            "k": 1167,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 0.611,
+            "lo": 0.5934228255012887,
+            "hi": 0.6282932596611247,
+            "k": 1833,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 0.611,
+            "lo": 0.5934228255012887,
+            "hi": 0.6282932596611247,
+            "k": 1833,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.2991118841060124,
+            "lo": 0.28783854021238164,
+            "hi": 0.3106211407817854,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.29784825514816465,
+            "lo": 0.28662135175446946,
+            "hi": 0.30932876327847186,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.009047791715897247,
+          "eceMasked": 0.009758995766575091,
+          "greedySolve": {
+            "value": 0.9613333333333334,
+            "lo": 0.9538233189403993,
+            "hi": 0.9676633533262078,
+            "k": 2884,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.03866666666666667,
+            "lo": 0.03233664667379235,
+            "hi": 0.046176681059600794,
+            "k": 116,
+            "n": 3000
+          },
+          "greedyMeanSteps": 51.45466613769531,
+          "roundAccuracy": [
+            0.5843548768712311,
+            0.6680990657432808,
+            0.732186135144295,
+            0.777760725407818,
+            0.813525939852028,
+            0.8407607062239019,
+            0.8619973014624539,
+            0.8783803659012284
+          ]
+        }
+      },
+      "calibration": {
+        "raw": {
+          "ece": 0.010477996908327456,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 26,
+              "accuracy": 0.15384615384615385,
+              "confidence": 0.2535153145973499
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 428,
+              "accuracy": 0.3364485981308411,
+              "confidence": 0.3088646823557738
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 1758,
+              "accuracy": 0.3799772468714448,
+              "confidence": 0.37192986778431786
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 3257,
+              "accuracy": 0.446730119742094,
+              "confidence": 0.4361036084146268
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 6122,
+              "accuracy": 0.5004900359359686,
+              "confidence": 0.5026522763791484
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 6846,
+              "accuracy": 0.5400233713117149,
+              "confidence": 0.5662585019003116
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 6599,
+              "accuracy": 0.6097893620245491,
+              "confidence": 0.6334824885251144
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 6743,
+              "accuracy": 0.6643927035444165,
+              "confidence": 0.6998267724732166
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 7014,
+              "accuracy": 0.7182777302537782,
+              "confidence": 0.7671799378956625
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 8233,
+              "accuracy": 0.7994655654075064,
+              "confidence": 0.834235701217232
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 11233,
+              "accuracy": 0.8810647200213656,
+              "confidence": 0.9028773335710952
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 108109,
+              "accuracy": 0.9893163381402104,
+              "confidence": 0.9913294797527686
+            }
+          ],
+          "n": 166368
+        },
+        "masked": {
+          "ece": 0.011301685355988498,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 24,
+              "accuracy": 0.125,
+              "confidence": 0.25365782094498474
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 413,
+              "accuracy": 0.3414043583535109,
+              "confidence": 0.30886698007294977
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 1712,
+              "accuracy": 0.3744158878504673,
+              "confidence": 0.37203891806861505
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 3236,
+              "accuracy": 0.4468479604449938,
+              "confidence": 0.4362983251052675
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 6031,
+              "accuracy": 0.5000829049908805,
+              "confidence": 0.5030182981852809
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 6819,
+              "accuracy": 0.5377621352104414,
+              "confidence": 0.5663102191640303
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 6604,
+              "accuracy": 0.6090248334342823,
+              "confidence": 0.6334702918866705
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 6729,
+              "accuracy": 0.6613166889582405,
+              "confidence": 0.699892810521641
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 6983,
+              "accuracy": 0.7155950164685665,
+              "confidence": 0.7671453288542786
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 8228,
+              "accuracy": 0.7987360233349539,
+              "confidence": 0.8342257506373906
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 11130,
+              "accuracy": 0.8789757412398922,
+              "confidence": 0.9028108970120696
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 108459,
+              "accuracy": 0.9890281120054583,
+              "confidence": 0.9915622051679787
+            }
+          ],
+          "n": 166368
+        }
+      },
+      "breakdown": {
+        "label": {
+          "easy": {
+            "puzzles": 2620,
+            "exactMatch": 0.4572519063949585,
+            "greedySolveRate": 0.9805343747138977
+          },
+          "expert": {
+            "puzzles": 123,
+            "exactMatch": 0.024390242993831635,
+            "greedySolveRate": 0.8536585569381714
+          },
+          "hard": {
+            "puzzles": 11,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.9090909361839294
+          },
+          "medium": {
+            "puzzles": 427,
+            "exactMatch": 0.028103044256567955,
+            "greedySolveRate": 0.8313817381858826
+          }
+        },
+        "clueBand": {
+          "17-25": {
+            "puzzles": 1042,
+            "exactMatch": 0.020153550431132317,
+            "greedySolveRate": 0.9097888469696045
+          },
+          "26-29": {
+            "puzzles": 798,
+            "exactMatch": 0.21929824352264404,
+            "greedySolveRate": 0.9498746991157532
+          },
+          "30-33": {
+            "puzzles": 752,
+            "exactMatch": 0.646276593208313,
+            "greedySolveRate": 0.9920212626457214
+          },
+          "34-81": {
+            "puzzles": 589,
+            "exactMatch": 0.901528000831604,
+            "greedySolveRate": 0.9966044425964355
+          }
+        }
+      },
+      "notebookLatency": [
+        {
+          "batch": 1,
+          "medianMs": 12.632375999601209,
+          "device": "cuda"
+        },
+        {
+          "batch": 256,
+          "medianMs": 70.9798600000795,
+          "device": "cuda"
+        }
+      ]
+    },
+    "transformer-small": {
+      "family": "transformer",
+      "title": "Transformer",
+      "parameters": 346281,
+      "onnxBytes": 1399666,
+      "compressedBytes": 1284256,
+      "released": {
+        "runKey": "transformer-small-0198e70e9e-s2",
+        "seed": 2,
+        "bestEpoch": 35,
+        "epochsRun": 40,
+        "trainSeconds": 180.38145373599946
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "valCellAccuracy": 0.5583698749542236,
+          "testCellAccuracy": 0.5591820542412003,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.7629676202452059
+        },
+        {
+          "seed": 1,
+          "valCellAccuracy": 0.5584900975227356,
+          "testCellAccuracy": 0.5586230525100981,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.7708267840301792
+        },
+        {
+          "seed": 2,
+          "valCellAccuracy": 0.5588567852973938,
+          "testCellAccuracy": 0.559554722061935,
+          "testExactMatch": 0.0,
+          "testGreedySolve": 0.7585664885256209
+        }
+      ],
+      "acrossSeeds": {
+        "testCellAccuracy": {
+          "mean": 0.5591199429377445,
+          "sd": 0.0004689300576500885,
+          "n": 3,
+          "values": [
+            0.5591820542412003,
+            0.5586230525100981,
+            0.559554722061935
+          ]
+        },
+        "testExactMatch": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 3,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "testGreedySolve": {
+          "mean": 0.7641202976003353,
+          "sd": 0.006210894482966552,
+          "n": 3,
+          "values": [
+            0.7629676202452059,
+            0.7708267840301792,
+            0.7585664885256209
+          ]
+        }
+      },
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.5588567650417744,
+            "lo": 0.5560606830535797,
+            "hi": 0.5618517771681398,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5588567650417744,
+            "lo": 0.5560606830535797,
+            "hi": 0.5618517771681398,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.00120659268978708,
+            "k": 0,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.998793407310213,
+            "hi": 1.0,
+            "k": 3180,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 0.9150712029925474,
+            "lo": 0.9085034504763186,
+            "hi": 0.9213731469323377,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9139684986264228,
+            "lo": 0.9074090398433382,
+            "hi": 0.9202624989582039,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.006892026535678076,
+          "eceMasked": 0.00686137532081898,
+          "greedySolve": {
+            "value": 0.7578616352201258,
+            "lo": 0.7426671056740275,
+            "hi": 0.7724338968381579,
+            "k": 2410,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.24213836477987422,
+            "lo": 0.22756610316184217,
+            "hi": 0.25733289432597256,
+            "k": 770,
+            "n": 3180
+          },
+          "greedyMeanSteps": 46.57138442993164
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.559554722061935,
+            "lo": 0.5565566192342049,
+            "hi": 0.5624669064332382,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.559554722061935,
+            "lo": 0.5565566192342049,
+            "hi": 0.5624669064332382,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.9152806571445274,
+            "lo": 0.9091735486796311,
+            "hi": 0.9212110396957344,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9141788765326627,
+            "lo": 0.9080782929133873,
+            "hi": 0.9201019895516939,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.008090143376174232,
+          "eceMasked": 0.007821161617371016,
+          "greedySolve": {
+            "value": 0.7585664885256209,
+            "lo": 0.7433882863979181,
+            "hi": 0.7731209177019028,
+            "k": 2413,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.24143351147437914,
+            "lo": 0.22687908229809722,
+            "hi": 0.2566117136020819,
+            "k": 768,
+            "n": 3181
+          },
+          "greedyMeanSteps": 46.41810607910156
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.5588033756491633,
+            "lo": 0.5558568265010376,
+            "hi": 0.5616037976469083,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5588033756491633,
+            "lo": 0.5558568265010376,
+            "hi": 0.5616037976469083,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012062138349360923,
+            "k": 0,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987937861650639,
+            "hi": 0.9999999999999999,
+            "k": 3181,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.9150432959316465,
+            "lo": 0.9090326340754848,
+            "hi": 0.9209715746427087,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9139410478148375,
+            "lo": 0.9079370951002823,
+            "hi": 0.9198640148993502,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.006078886940762207,
+          "eceMasked": 0.006198899942885734,
+          "greedySolve": {
+            "value": 0.7698836843759824,
+            "lo": 0.7549361706294434,
+            "hi": 0.7841801232546858,
+            "k": 2449,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.2301163156240176,
+            "lo": 0.2158198767453142,
+            "hi": 0.24506382937055668,
+            "k": 732,
+            "n": 3181
+          },
+          "greedyMeanSteps": 46.88934326171875
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.49976271288258795,
+            "lo": 0.49803359651024287,
+            "hi": 0.5016700814084636,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.49976271288258795,
+            "lo": 0.49803359651024287,
+            "hi": 0.5016700814084636,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 1.0580208259765618,
+            "lo": 1.0551643078550605,
+            "hi": 1.0606544202126014,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 1.0567504983871672,
+            "lo": 1.0538977357888546,
+            "hi": 1.059381885762534,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.005368350204040636,
+          "eceMasked": 0.005679037520162397,
+          "greedySolve": {
+            "value": 0.266,
+            "lo": 0.250494633697641,
+            "hi": 0.28210388947348763,
+            "k": 798,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.734,
+            "lo": 0.7178961105265125,
+            "hi": 0.749505366302359,
+            "k": 2202,
+            "n": 3000
+          },
+          "greedyMeanSteps": 39.936668395996094
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.5601575638984275,
+            "lo": 0.5574084125412159,
+            "hi": 0.563065453486439,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.5601575638984275,
+            "lo": 0.5574084125412159,
+            "hi": 0.563065453486439,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.9104928160834936,
+            "lo": 0.9043530420670545,
+            "hi": 0.9166848410492522,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.9093924191677424,
+            "lo": 0.903256770309129,
+            "hi": 0.9155762226520461,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.005707448939959969,
+          "eceMasked": 0.0058461436601795315,
+          "greedySolve": {
+            "value": 0.7786666666666666,
+            "lo": 0.7634597544193871,
+            "hi": 0.7931608077300951,
+            "k": 2336,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.22133333333333333,
+            "lo": 0.20683919226990496,
+            "hi": 0.2365402455806129,
+            "k": 664,
+            "n": 3000
+          },
+          "greedyMeanSteps": 46.759666442871094
+        }
+      },
+      "calibration": {
+        "raw": {
+          "ece": 0.008090143376174232,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 77,
+              "accuracy": 0.18181818181818182,
+              "confidence": 0.19224010969137217
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 3933,
+              "accuracy": 0.2540045766590389,
+              "confidence": 0.2461299960686904
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 16991,
+              "accuracy": 0.2988052498381496,
+              "confidence": 0.3037799754594453
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 26939,
+              "accuracy": 0.37184008315082223,
+              "confidence": 0.36695235451773495
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 24079,
+              "accuracy": 0.44171269570995475,
+              "confidence": 0.4321645055455253
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 27268,
+              "accuracy": 0.5058310107085228,
+              "confidence": 0.503358670233701
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 17953,
+              "accuracy": 0.5483763159360553,
+              "confidence": 0.5622798466273405
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 9936,
+              "accuracy": 0.623792270531401,
+              "confidence": 0.6300952060451063
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 4901,
+              "accuracy": 0.6778208528871659,
+              "confidence": 0.695871707554424
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 2459,
+              "accuracy": 0.7080113867425782,
+              "confidence": 0.7629357819248865
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 1479,
+              "accuracy": 0.8201487491548344,
+              "confidence": 0.8321008508152217
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 1661,
+              "accuracy": 0.937989163154726,
+              "confidence": 0.9029022344331437
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 28692,
+              "accuracy": 0.9995469120312283,
+              "confidence": 0.9929622857807139
+            }
+          ],
+          "n": 166368
+        },
+        "masked": {
+          "ece": 0.007821161617371016,
+          "bins": 15,
+          "binning": "equal-width",
+          "table": [
+            {
+              "lo": 0.0,
+              "hi": 0.06666666666666667,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.06666666666666667,
+              "hi": 0.13333333333333333,
+              "count": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lo": 0.13333333333333333,
+              "hi": 0.2,
+              "count": 74,
+              "accuracy": 0.1891891891891892,
+              "confidence": 0.19213476877760244
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.26666666666666666,
+              "count": 3880,
+              "accuracy": 0.25412371134020617,
+              "confidence": 0.24611965458187246
+            },
+            {
+              "lo": 0.26666666666666666,
+              "hi": 0.3333333333333333,
+              "count": 16884,
+              "accuracy": 0.298803601042407,
+              "confidence": 0.3038112458474431
+            },
+            {
+              "lo": 0.3333333333333333,
+              "hi": 0.4,
+              "count": 26874,
+              "accuracy": 0.3710277591724343,
+              "confidence": 0.36701864252986854
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.4666666666666667,
+              "count": 24073,
+              "accuracy": 0.4407427408299755,
+              "confidence": 0.43216107335380033
+            },
+            {
+              "lo": 0.4666666666666667,
+              "hi": 0.5333333333333333,
+              "count": 27257,
+              "accuracy": 0.5054114539384378,
+              "confidence": 0.5034081237233122
+            },
+            {
+              "lo": 0.5333333333333333,
+              "hi": 0.6,
+              "count": 18068,
+              "accuracy": 0.5484281602833739,
+              "confidence": 0.5622776294799672
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.6666666666666666,
+              "count": 9993,
+              "accuracy": 0.6217352146502552,
+              "confidence": 0.6301384585332932
+            },
+            {
+              "lo": 0.6666666666666666,
+              "hi": 0.7333333333333334,
+              "count": 4932,
+              "accuracy": 0.6780210867802109,
+              "confidence": 0.6958196959356322
+            },
+            {
+              "lo": 0.7333333333333334,
+              "hi": 0.8,
+              "count": 2485,
+              "accuracy": 0.7086519114688129,
+              "confidence": 0.7628730835089501
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.8666666666666667,
+              "count": 1491,
+              "accuracy": 0.8209255533199196,
+              "confidence": 0.8322167600424477
+            },
+            {
+              "lo": 0.8666666666666667,
+              "hi": 0.9333333333333333,
+              "count": 1658,
+              "accuracy": 0.9366706875753921,
+              "confidence": 0.9030809690063624
+            },
+            {
+              "lo": 0.9333333333333333,
+              "hi": 1.0,
+              "count": 28699,
+              "accuracy": 0.9995470225443395,
+              "confidence": 0.9930248143340724
+            }
+          ],
+          "n": 166368
+        }
+      },
+      "breakdown": {
+        "label": {
+          "easy": {
+            "puzzles": 2620,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.8477098941802979
+          },
+          "expert": {
+            "puzzles": 123,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.39024388790130615
+          },
+          "hard": {
+            "puzzles": 11,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.09090909361839294
+          },
+          "medium": {
+            "puzzles": 427,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.3348946273326874
+          }
+        },
+        "clueBand": {
+          "17-25": {
+            "puzzles": 1042,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.5239923000335693
+          },
+          "26-29": {
+            "puzzles": 798,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.7318295836448669
+          },
+          "30-33": {
+            "puzzles": 752,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.9321808218955994
+          },
+          "34-81": {
+            "puzzles": 589,
+            "exactMatch": 0.0,
+            "greedySolveRate": 0.9881154298782349
+          }
+        }
+      },
+      "notebookLatency": [
+        {
+          "batch": 1,
+          "medianMs": 4.134496000006038,
+          "device": "cuda"
+        },
+        {
+          "batch": 256,
+          "medianMs": 15.163070999733463,
+          "device": "cuda"
+        }
+      ]
+    }
+  },
+  "policy": {
+    "policy-small": {
+      "family": "policy",
+      "title": "RL placement policy",
+      "parameters": 66826,
+      "onnxBytes": 320904,
+      "compressedBytes": 253607,
+      "released": {
+        "runKey": "policy-small-7b023b0d37-s0",
+        "seed": 0,
+        "iterations": 400,
+        "bestIteration": 174,
+        "trainSeconds": 740.9524312040003
+      },
+      "selection": {
+        "metric": "val success, argmax policy",
+        "value": 0.232421875,
+        "puzzles": 512
+      },
+      "rl": {
+        "iterations": 400,
+        "episodes": 256,
+        "lr": 0.0003,
+        "ppoEpochs": 2,
+        "minibatch": 1024,
+        "clip": 0.2,
+        "valueCoef": 0.5,
+        "entropyCoef": 0.01,
+        "gradClip": 1.0,
+        "evalEvery": 25,
+        "evalPuzzles": 512,
+        "curriculum": {
+          "revealProbStart": 1.0,
+          "revealMax": 40,
+          "annealFrac": 0.6
+        }
+      },
+      "cohorts": {
+        "test": {
+          "argmax": {
+            "successRate": {
+              "value": 0.22760138321282616,
+              "lo": 0.21336427064901298,
+              "hi": 0.2424956377370116,
+              "k": 724,
+              "n": 3181
+            },
+            "deadEndRate": {
+              "value": 0.7723986167871738,
+              "lo": 0.7575043622629883,
+              "hi": 0.786635729350987,
+              "k": 2457,
+              "n": 3181
+            },
+            "meanActions": 25.86199378967285,
+            "meanReward": -0.5447972416877747
+          },
+          "sample": {
+            "successRate": {
+              "value": 0.00031436655139893113,
+              "lo": 5.549414364617222e-05,
+              "hi": 0.001778694407520705,
+              "k": 1,
+              "n": 3181
+            },
+            "deadEndRate": {
+              "value": 0.9996856334486011,
+              "lo": 0.9982213055924792,
+              "hi": 0.9999445058563537,
+              "k": 3180,
+              "n": 3181
+            },
+            "meanActions": 6.773341655731201,
+            "meanReward": -0.9993712902069092,
+            "seed": 0
+          },
+          "randomLegalBaseline": {
+            "successRate": {
+              "value": 0.0,
+              "lo": 1.0842021724855044e-19,
+              "hi": 0.0012062138349360923,
+              "k": 0,
+              "n": 3181
+            },
+            "deadEndRate": {
+              "value": 1.0,
+              "lo": 0.9987937861650639,
+              "hi": 0.9999999999999999,
+              "k": 3181,
+              "n": 3181
+            },
+            "meanActions": 6.595724582672119,
+            "meanReward": -1.0,
+            "seed": 0
+          }
+        },
+        "ood-search": {
+          "argmax": {
+            "successRate": {
+              "value": 0.019,
+              "lo": 0.014694199276256266,
+              "hi": 0.02453609835328585,
+              "k": 57,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 0.981,
+              "lo": 0.9754639016467143,
+              "hi": 0.9853058007237437,
+              "k": 2943,
+              "n": 3000
+            },
+            "meanActions": 20.316333770751953,
+            "meanReward": -0.9620000123977661
+          },
+          "sample": {
+            "successRate": {
+              "value": 0.0,
+              "lo": 1.0842021724855044e-19,
+              "hi": 0.0012788956648046956,
+              "k": 0,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 1.0,
+              "lo": 0.9987211043351955,
+              "hi": 1.0,
+              "k": 3000,
+              "n": 3000
+            },
+            "meanActions": 8.045666694641113,
+            "meanReward": -1.0,
+            "seed": 0
+          },
+          "randomLegalBaseline": {
+            "successRate": {
+              "value": 0.0,
+              "lo": 1.0842021724855044e-19,
+              "hi": 0.0012788956648046956,
+              "k": 0,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 1.0,
+              "lo": 0.9987211043351955,
+              "hi": 1.0,
+              "k": 3000,
+              "n": 3000
+            },
+            "meanActions": 8.154333114624023,
+            "meanReward": -1.0,
+            "seed": 0
+          }
+        },
+        "seed-shift": {
+          "argmax": {
+            "successRate": {
+              "value": 0.21866666666666668,
+              "lo": 0.2042402945540935,
+              "hi": 0.23381263073997002,
+              "k": 656,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 0.7813333333333333,
+              "lo": 0.76618736926003,
+              "hi": 0.7957597054459066,
+              "k": 2344,
+              "n": 3000
+            },
+            "meanActions": 25.497333526611328,
+            "meanReward": -0.562666654586792
+          },
+          "sample": {
+            "successRate": {
+              "value": 0.001,
+              "lo": 0.0003401410630165598,
+              "hi": 0.002936196810458527,
+              "k": 3,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 0.999,
+              "lo": 0.9970638031895415,
+              "hi": 0.9996598589369835,
+              "k": 2997,
+              "n": 3000
+            },
+            "meanActions": 6.836333274841309,
+            "meanReward": -0.9980000257492065,
+            "seed": 0
+          },
+          "randomLegalBaseline": {
+            "successRate": {
+              "value": 0.0,
+              "lo": 1.0842021724855044e-19,
+              "hi": 0.0012788956648046956,
+              "k": 0,
+              "n": 3000
+            },
+            "deadEndRate": {
+              "value": 1.0,
+              "lo": 0.9987211043351955,
+              "hi": 1.0,
+              "k": 3000,
+              "n": 3000
+            },
+            "meanActions": 6.627666473388672,
+            "meanReward": -1.0,
+            "seed": 0
+          }
+        }
+      }
+    }
+  },
+  "ablations": {
+    "gnn-small-onehot": {
+      "seed": 0,
+      "architecture": {
+        "family": "gnn",
+        "features": "cells-onehot-v1",
+        "width": 64,
+        "rounds": 4
+      },
+      "parameters": 108617,
+      "cohorts": {
+        "val": {
+          "puzzles": 3180,
+          "cellAccuracyMasked": {
+            "value": 0.7338222035222697,
+            "lo": 0.7296365041587181,
+            "hi": 0.7384203640096065,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7338222035222697,
+            "lo": 0.7296365041587181,
+            "hi": 0.7384203640096065,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.015723270440251572,
+            "lo": 0.011947007710933112,
+            "hi": 0.020668182693011607,
+            "k": 50,
+            "n": 3180
+          },
+          "exactMatchRaw": {
+            "value": 0.015723270440251572,
+            "lo": 0.011947007710933112,
+            "hi": 0.020668182693011607,
+            "k": 50,
+            "n": 3180
+          },
+          "validSolveMasked": {
+            "value": 0.015723270440251572,
+            "lo": 0.011947007710933112,
+            "hi": 0.020668182693011607,
+            "k": 50,
+            "n": 3180
+          },
+          "violationRateRaw": {
+            "value": 0.9842767295597484,
+            "lo": 0.9793318173069884,
+            "hi": 0.988052992289067,
+            "k": 3130,
+            "n": 3180
+          },
+          "violationRateMasked": {
+            "value": 0.9842767295597484,
+            "lo": 0.9793318173069884,
+            "hi": 0.988052992289067,
+            "k": 3130,
+            "n": 3180
+          },
+          "nllRaw": {
+            "value": 0.5985144881931622,
+            "lo": 0.5892725571047698,
+            "hi": 0.6072310811969639,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.5983808815132656,
+            "lo": 0.5891403158002757,
+            "hi": 0.6070966116341523,
+            "n": 3180,
+            "resamples": 1000
+          },
+          "eceRaw": 0.01484687374653406,
+          "eceMasked": 0.014922594162121914,
+          "greedySolve": {
+            "value": 0.8427672955974843,
+            "lo": 0.8297023377965324,
+            "hi": 0.8550050923721043,
+            "k": 2680,
+            "n": 3180
+          },
+          "greedyDeadEnd": {
+            "value": 0.15723270440251572,
+            "lo": 0.14499490762789577,
+            "hi": 0.17029766220346773,
+            "k": 500,
+            "n": 3180
+          },
+          "greedyMeanSteps": 49.0474853515625,
+          "roundAccuracy": [
+            0.33958045320670793,
+            0.5924926368936707,
+            0.6779888200997776,
+            0.7338222035222697
+          ]
+        },
+        "test": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.7386456530101942,
+            "lo": 0.7343855669328822,
+            "hi": 0.7426594133381567,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7386456530101942,
+            "lo": 0.7343855669328822,
+            "hi": 0.7426594133381567,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.019490726186733733,
+            "lo": 0.015234241077008772,
+            "hi": 0.024906405164236006,
+            "k": 62,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.019490726186733733,
+            "lo": 0.015234241077008772,
+            "hi": 0.024906405164236006,
+            "k": 62,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.019490726186733733,
+            "lo": 0.015234241077008772,
+            "hi": 0.024906405164236006,
+            "k": 62,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.9805092738132662,
+            "lo": 0.975093594835764,
+            "hi": 0.9847657589229912,
+            "k": 3119,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.9805092738132662,
+            "lo": 0.975093594835764,
+            "hi": 0.9847657589229912,
+            "k": 3119,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.5909464976473864,
+            "lo": 0.5817339189563449,
+            "hi": 0.5999028749871133,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.5908132653293268,
+            "lo": 0.5816010794715877,
+            "hi": 0.5997678799120273,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.011244066655213068,
+          "eceMasked": 0.01130836674215202,
+          "greedySolve": {
+            "value": 0.844702923608928,
+            "lo": 0.831701277810171,
+            "hi": 0.8568729985368849,
+            "k": 2687,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.155297076391072,
+            "lo": 0.14312700146311502,
+            "hi": 0.16829872218982894,
+            "k": 494,
+            "n": 3181
+          },
+          "greedyMeanSteps": 49.02200698852539,
+          "roundAccuracy": [
+            0.3404380650125024,
+            0.5929325351029044,
+            0.6800646758992114,
+            0.7386456530101942
+          ]
+        },
+        "test-transformed": {
+          "puzzles": 3181,
+          "cellAccuracyMasked": {
+            "value": 0.7385675129832661,
+            "lo": 0.7345591001625636,
+            "hi": 0.7427694270620153,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7385675129832661,
+            "lo": 0.7345591001625636,
+            "hi": 0.7427694270620153,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.02169129204652625,
+            "lo": 0.0171761170875257,
+            "hi": 0.027360352167334574,
+            "k": 69,
+            "n": 3181
+          },
+          "exactMatchRaw": {
+            "value": 0.02169129204652625,
+            "lo": 0.0171761170875257,
+            "hi": 0.027360352167334574,
+            "k": 69,
+            "n": 3181
+          },
+          "validSolveMasked": {
+            "value": 0.02169129204652625,
+            "lo": 0.0171761170875257,
+            "hi": 0.027360352167334574,
+            "k": 69,
+            "n": 3181
+          },
+          "violationRateRaw": {
+            "value": 0.9783087079534738,
+            "lo": 0.9726396478326654,
+            "hi": 0.9828238829124744,
+            "k": 3112,
+            "n": 3181
+          },
+          "violationRateMasked": {
+            "value": 0.9783087079534738,
+            "lo": 0.9726396478326654,
+            "hi": 0.9828238829124744,
+            "k": 3112,
+            "n": 3181
+          },
+          "nllRaw": {
+            "value": 0.5905919366539102,
+            "lo": 0.5814443544763365,
+            "hi": 0.5993455731756844,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.5904586113949988,
+            "lo": 0.5813129633234415,
+            "hi": 0.5992118687616874,
+            "n": 3181,
+            "resamples": 1000
+          },
+          "eceRaw": 0.01162196667519187,
+          "eceMasked": 0.011673969432144105,
+          "greedySolve": {
+            "value": 0.8597925180760767,
+            "lo": 0.8472921884657464,
+            "hi": 0.8714248742603873,
+            "k": 2735,
+            "n": 3181
+          },
+          "greedyDeadEnd": {
+            "value": 0.1402074819239233,
+            "lo": 0.1285751257396127,
+            "hi": 0.15270781153425358,
+            "k": 446,
+            "n": 3181
+          },
+          "greedyMeanSteps": 49.305877685546875,
+          "roundAccuracy": [
+            0.33820205808809384,
+            0.5920429409501827,
+            0.6794395556837853,
+            0.7385675129832661
+          ]
+        },
+        "ood-search": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.6268645060523234,
+            "lo": 0.624332786064544,
+            "hi": 0.6296205346645534,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.6268645060523234,
+            "lo": 0.624332786064544,
+            "hi": 0.6296205346645534,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.0,
+            "lo": 1.0842021724855044e-19,
+            "hi": 0.0012788956648046956,
+            "k": 0,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 1.0,
+            "lo": 0.9987211043351955,
+            "hi": 1.0,
+            "k": 3000,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.8363170853797762,
+            "lo": 0.8313487249226329,
+            "hi": 0.8409143719604529,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.8361722265220671,
+            "lo": 0.831204554767305,
+            "hi": 0.8407695639102596,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.03362200750518107,
+          "eceMasked": 0.03369980858821216,
+          "greedySolve": {
+            "value": 0.4633333333333333,
+            "lo": 0.44554748350903883,
+            "hi": 0.48121296883971354,
+            "k": 1390,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.5366666666666666,
+            "lo": 0.5187870311602863,
+            "hi": 0.5544525164909612,
+            "k": 1610,
+            "n": 3000
+          },
+          "greedyMeanSteps": 45.96933364868164,
+          "roundAccuracy": [
+            0.29847115009161085,
+            0.5253716997567056,
+            0.5879193824527679,
+            0.6268645060523234
+          ]
+        },
+        "seed-shift": {
+          "puzzles": 3000,
+          "cellAccuracyMasked": {
+            "value": 0.7355177419251699,
+            "lo": 0.7312984431962899,
+            "hi": 0.7399768065816229,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "cellAccuracyRaw": {
+            "value": 0.7355177419251699,
+            "lo": 0.7312984431962899,
+            "hi": 0.7399768065816229,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "exactMatchMasked": {
+            "value": 0.017,
+            "lo": 0.012953675419908658,
+            "hi": 0.022281737792292682,
+            "k": 51,
+            "n": 3000
+          },
+          "exactMatchRaw": {
+            "value": 0.017,
+            "lo": 0.012953675419908658,
+            "hi": 0.022281737792292682,
+            "k": 51,
+            "n": 3000
+          },
+          "validSolveMasked": {
+            "value": 0.017,
+            "lo": 0.012953675419908658,
+            "hi": 0.022281737792292682,
+            "k": 51,
+            "n": 3000
+          },
+          "violationRateRaw": {
+            "value": 0.983,
+            "lo": 0.9777182622077074,
+            "hi": 0.9870463245800913,
+            "k": 2949,
+            "n": 3000
+          },
+          "violationRateMasked": {
+            "value": 0.983,
+            "lo": 0.9777182622077074,
+            "hi": 0.9870463245800913,
+            "k": 2949,
+            "n": 3000
+          },
+          "nllRaw": {
+            "value": 0.5924188645709731,
+            "lo": 0.5833485290431824,
+            "hi": 0.6013934830136565,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "nllMasked": {
+            "value": 0.5922859959827128,
+            "lo": 0.5832147362306042,
+            "hi": 0.6012594739825461,
+            "n": 3000,
+            "resamples": 1000
+          },
+          "eceRaw": 0.016931688876609736,
+          "eceMasked": 0.017029751476847536,
+          "greedySolve": {
+            "value": 0.8513333333333334,
+            "lo": 0.8381535325371288,
+            "hi": 0.8636144967757353,
+            "k": 2554,
+            "n": 3000
+          },
+          "greedyDeadEnd": {
+            "value": 0.14866666666666667,
+            "lo": 0.1363855032242648,
+            "hi": 0.16184646746287135,
+            "k": 446,
+            "n": 3000
+          },
+          "greedyMeanSteps": 49.01533508300781,
+          "roundAccuracy": [
+            0.33821244268805034,
+            0.5930068230795301,
+            0.6792704996131244,
+            0.7355177419251699
+          ]
+        }
+      }
+    }
+  },
+  "guided": null
+}

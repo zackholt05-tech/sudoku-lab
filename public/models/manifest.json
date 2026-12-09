@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "plan": "launch-1",
+  "models": [
+    {
+      "id": "mlp-small",
+      "family": "mlp",
+      "title": "MLP",
+      "version": "0.1.0",
+      "status": "released",
+      "description": "Flattened board, 3 hidden layers of 256 (LayerNorm, GELU, dropout 0.1).",
+      "artifact": "/models/mlp-small-0.1.0.onnx",
+      "sha256": "d85ed60a24ff94521b77b9d61399176449d28b77edf3396b604bdf3a3773cda5",
+      "bytes": 2862781,
+      "compressedBytes": 2654685,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 714713,
+      "architecture": {
+        "family": "mlp",
+        "features": "cells-onehot-cand-v1",
+        "hidden": 256,
+        "layers": 3,
+        "dropout": 0.1
+      },
+      "architectureConfig": "research/config/models/mlp-small.json@a45ad97db6",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 0,
+        "seedsTrained": [
+          0,
+          1,
+          2
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.4268437922000885
+        },
+        "trainSeconds": 50.70431879800009,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#mlp-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    },
+    {
+      "id": "cnn-small",
+      "family": "cnn",
+      "title": "CNN",
+      "version": "0.1.0",
+      "status": "released",
+      "description": "Four 3x3 convolutions of 64 channels (BatchNorm, ReLU), 1x1 readout per cell. Receptive field 9x9.",
+      "artifact": "/models/cnn-small-0.1.0.onnx",
+      "sha256": "b6bfcb00333a5652f1564440042635d2dd52861d9f62901c9e1bb8d746fbb8eb",
+      "bytes": 492393,
+      "compressedBytes": 457569,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 122889,
+      "architecture": {
+        "family": "cnn",
+        "features": "cells-onehot-cand-v1",
+        "channels": 64,
+        "layers": 4
+      },
+      "architectureConfig": "research/config/models/cnn-small.json@7533e5f746",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 2,
+        "seedsTrained": [
+          0,
+          1,
+          2
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.5583999752998352
+        },
+        "trainSeconds": 75.94292585900007,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#cnn-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    },
+    {
+      "id": "gnn-small",
+      "family": "gnn",
+      "title": "Graph neural network",
+      "version": "0.1.0",
+      "status": "released",
+      "description": "Constraint-graph network, width 64, 4 message-passing rounds with separate weights, mean aggregation over 20 peers, deep supervision.",
+      "artifact": "/models/gnn-small-0.1.0.onnx",
+      "sha256": "fd373693d0b2d0237910ff59a0d44357b5a9d8451b84db613cdb08ffc2af10e0",
+      "bytes": 499014,
+      "compressedBytes": 421616,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "round_logits",
+          "schema": "rounds-81x9-logits-v1",
+          "shape": [
+            1,
+            4,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 111497,
+      "architecture": {
+        "family": "gnn",
+        "features": "cells-onehot-cand-v1",
+        "width": 64,
+        "rounds": 4
+      },
+      "architectureConfig": "research/config/models/gnn-small.json@16aabdaf66",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 0,
+        "seedsTrained": [
+          0,
+          1,
+          2
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.7770090699195862
+        },
+        "trainSeconds": 303.255812728,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#gnn-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    },
+    {
+      "id": "rrn-small",
+      "family": "rrn",
+      "title": "Recurrent relational network",
+      "version": "0.1.0",
+      "status": "released",
+      "description": "Recurrent relational network, width 64, 8 rounds with one shared message function and GRU update, deep supervision.",
+      "artifact": "/models/rrn-small-0.1.0.onnx",
+      "sha256": "61e2ad80cddc95ad3481e9fa420b2a4cc53e6e7091e3966ed8d8226038c44215",
+      "bytes": 315093,
+      "compressedBytes": 221364,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "round_logits",
+          "schema": "rounds-81x9-logits-v1",
+          "shape": [
+            1,
+            8,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 56009,
+      "architecture": {
+        "family": "rrn",
+        "features": "cells-onehot-cand-v1",
+        "width": 64,
+        "rounds": 8
+      },
+      "architectureConfig": "research/config/models/rrn-small.json@c7da91a64a",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1,
+          2
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.8745747208595276
+        },
+        "trainSeconds": 641.2119577949998,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#rrn-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    },
+    {
+      "id": "transformer-small",
+      "family": "transformer",
+      "title": "Transformer",
+      "version": "0.1.0",
+      "status": "released",
+      "description": "81 cell tokens, learned positions, 3 pre-norm layers of width 96 with 4 heads and feed-forward 384.",
+      "artifact": "/models/transformer-small-0.1.0.onnx",
+      "sha256": "5615653b508ca4e3559fdd176733ab7af56debc04939d380fa0f6947edeaf349",
+      "bytes": 1399666,
+      "compressedBytes": 1284256,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "attention",
+          "schema": "layers-heads-81x81-attention-v1",
+          "shape": [
+            1,
+            3,
+            4,
+            81,
+            81
+          ]
+        }
+      ],
+      "parameters": 346281,
+      "architecture": {
+        "family": "transformer",
+        "features": "cells-onehot-cand-v1",
+        "width": 96,
+        "layers": 3,
+        "heads": 4,
+        "ff": 384,
+        "dropout": 0.1
+      },
+      "architectureConfig": "research/config/models/transformer-small.json@0198e70e9e",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 2,
+        "seedsTrained": [
+          0,
+          1,
+          2
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.5588567852973938
+        },
+        "trainSeconds": 180.38145373599946,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#transformer-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    },
+    {
+      "id": "policy-small",
+      "family": "policy",
+      "title": "RL placement policy",
+      "version": "0.1.0",
+      "status": "experimental",
+      "description": "Masked placement policy for the RL experiment: GNN trunk (width 48, 4 rounds) with action and value heads, trained with PPO.",
+      "artifact": "/models/policy-small-0.1.0.onnx",
+      "sha256": "acdabae75d309bd6136f478c3c8b6bd9b67ed9decc4f25915c2aaa8c20efbeb1",
+      "bytes": 320904,
+      "compressedBytes": 253607,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "action_logits",
+          "schema": "81x9-action-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "value",
+          "schema": "scalar-value-v1",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "parameters": 66826,
+      "architecture": {
+        "family": "policy",
+        "features": "cells-onehot-cand-v1",
+        "width": 48,
+        "rounds": 4
+      },
+      "architectureConfig": "research/config/models/policy-small.json@7b023b0d37",
+      "datasetVersion": "launch-1",
+      "datasetSha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+      "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+      "trainPuzzles": 25438,
+      "training": {
+        "plan": "launch-1",
+        "seed": 0,
+        "seedsTrained": [
+          0
+        ],
+        "selection": {
+          "metric": "val success, argmax policy",
+          "value": 0.232421875,
+          "puzzles": 512
+        },
+        "trainSeconds": 740.9524312040003,
+        "environment": {
+          "python": "3.13.16",
+          "torch": "2.11.0+cu130",
+          "numpy": "2.1.3",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "processor": "x86_64",
+          "device": "cuda",
+          "cpuThreads": 2,
+          "gpu": "Tesla T4",
+          "cuda": "13.0",
+          "cudnn": 92700,
+          "host": "kaggle"
+        }
+      },
+      "evaluation": "/models/results/launch-1.json#policy-small",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "028be8a",
+        "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
+        "trainedAt": "2026-12-09T13:32:04+00:00"
+      }
+    }
+  ]
+}
