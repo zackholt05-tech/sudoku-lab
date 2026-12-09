@@ -1,10 +1,12 @@
 /** Help: module overview and the complete keyboard matrix. */
 'use client';
 
-import Link from 'next/link';
 import { Dialog } from '@/components/ui/Dialog';
 import { Kbd } from '@/components/ui/primitives';
 import { useApp } from '@/state/app-store';
+
+/** The written methodology lives with the source, in the repository's docs folder. */
+const METHODOLOGY_URL = 'https://github.com/zackholt05-tech/sudoku-lab/tree/main/docs';
 
 const KEYS: [React.ReactNode, string][] = [
   [<><Kbd>1</Kbd>–<Kbd>9</Kbd></>, 'Place a digit, or toggle a note in notes mode'],
@@ -42,11 +44,11 @@ export function HelpDialog() {
             ))}
           </dl>
           <p className="mt-4 text-sm text-fg-3">
-            Everything runs and is stored in this browser. Read the{' '}
-            <Link href="/about/" className="text-accent underline" onClick={() => openDialog(null)}>
-              methodology
-            </Link>{' '}
-            for how puzzles are rated and metrics are defined.
+            Everything runs and is stored in this browser. The{' '}
+            <a href={METHODOLOGY_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline">
+              methodology notes
+            </a>{' '}
+            on GitHub explain how puzzles are rated and metrics are defined.
           </p>
         </section>
         <section>
