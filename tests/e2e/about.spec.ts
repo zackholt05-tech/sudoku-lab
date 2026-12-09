@@ -5,6 +5,9 @@ test.describe('About', () => {
     await page.goto('/about/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Behind the Lab');
     await expect(page.getByText('Zackary Holt', { exact: true })).toBeVisible();
+    const portrait = page.getByRole('img', { name: /^Zackary Holt on a backyard deck/ });
+    await expect(portrait).toBeVisible();
+    await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     for (const h of ['About the Creator', 'A Lifelong Fascination with Sudoku', 'The Motivation Behind Sudoku Lab', 'Connect'])
       await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
 

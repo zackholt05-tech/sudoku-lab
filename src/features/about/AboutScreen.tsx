@@ -1,6 +1,7 @@
 /**
  * About: who made Sudoku Lab and why. A centered editorial column in four
- * numbered sections (the creator, the hobby, the motivation, contact links).
+ * numbered sections (the creator with a portrait, the hobby, the motivation,
+ * contact links).
  * The copy is the creator's own and is reproduced as written; nothing here
  * reads or writes game state, so visiting mid-game leaves the session as it
  * was.
@@ -42,13 +43,18 @@ export function AboutScreen() {
       <Section n="01" title="About the Creator" id="creator">
         <div className="relative border border-line bg-panel px-6 py-7 md:px-8 md:py-9">
           <span aria-hidden className="metal-brushed absolute inset-x-0 -top-px h-[2px]" />
-          <p className="metal-text font-display text-[clamp(30px,4vw,44px)] leading-none font-medium tracking-[-0.025em]">
-            <strong className="font-medium">Zackary Holt</strong>
-          </p>
-          <p className="mt-6 text-[16px] leading-[1.75] text-fg-2">
-            I am a student at the University of Virginia with an academic focus on analytics and artificial intelligence. My interests center on machine
-            learning, predictive algorithms, neural architectures, and the development of intelligent computational systems.
-          </p>
+          <div className="grid gap-7 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-center md:gap-9">
+            <CreatorPortrait />
+            <div className="min-w-0">
+              <p className="metal-text font-display text-[clamp(30px,4vw,44px)] leading-none font-medium tracking-[-0.025em]">
+                <strong className="font-medium">Zackary Holt</strong>
+              </p>
+              <p className="mt-6 text-[16px] leading-[1.75] text-fg-2">
+                I am a student at the University of Virginia with an academic focus on analytics and artificial intelligence. My interests center on machine
+                learning, predictive algorithms, neural architectures, and the development of intelligent computational systems.
+              </p>
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -92,6 +98,33 @@ export function AboutScreen() {
         </ul>
       </Section>
     </article>
+  );
+}
+
+/** Displayed width: 200 px beside the text from the sm breakpoint, up to 320 px stacked above it on phones. */
+const PORTRAIT_SIZES = '(min-width: 640px) 200px, 320px';
+
+/**
+ * The creator's portrait. AVIF with a WebP fallback, each at 480 and 960 px
+ * square, so the browser downloads the smallest file that stays sharp at the
+ * displayed size and pixel density. The files were exported from the original
+ * photo with all camera metadata, location included, removed.
+ */
+function CreatorPortrait() {
+  return (
+    <picture className="block aspect-square w-full max-w-[320px] overflow-hidden border border-line bg-elevated">
+      <source type="image/avif" srcSet="/images/creator-480.avif 480w, /images/creator-960.avif 960w" sizes={PORTRAIT_SIZES} />
+      <img
+        src="/images/creator-480.webp"
+        srcSet="/images/creator-480.webp 480w, /images/creator-960.webp 960w"
+        sizes={PORTRAIT_SIZES}
+        width={480}
+        height={480}
+        decoding="async"
+        alt="Zackary Holt on a backyard deck, holding a small dog"
+        className="block size-full object-cover"
+      />
+    </picture>
   );
 }
 
