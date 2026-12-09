@@ -4,7 +4,7 @@ A Sudoku research workstation by Zackary Holt. Play with hints that explain them
 decisions, trace classical solvers step by step and see how much information each placement removes.
 Everything runs and is stored in your browser: no accounts, no backend, no tracking.
 
-**Live:** [sudoku-lab-app.vercel.app](https://sudoku-lab-app.vercel.app)
+**Live:** [sudoku.zackaryholt.com](https://sudoku.zackaryholt.com)
 
 ## Modules
 
