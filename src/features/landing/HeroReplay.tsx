@@ -46,6 +46,20 @@ function toneOf(kind: number): Tone {
 }
 
 const fmt = (n: number) => n.toLocaleString('en-US');
+/** Two significant figures below 10 ms ("0.84", "1.6"), whole milliseconds above. */
+const fmtMs = (ms: number) => (ms < 1 ? ms.toFixed(2) : ms < 10 ? ms.toFixed(1) : String(Math.round(ms)));
+
+/**
+ * How many times slower the replay runs than the solve itself, rounded to two
+ * significant figures ("6,000"). Playback advances at least one event per
+ * frame, so a short trace finishes in under RUN_SECONDS (frames at ~60 Hz).
+ */
+function slowdown(computeMs: number, events: number): string {
+  const playbackMs = Math.min(RUN_SECONDS * 1000, (events / 60) * 1000);
+  const ratio = playbackMs / Math.max(computeMs, 0.01);
+  const magnitude = 10 ** Math.max(0, Math.floor(Math.log10(ratio)) - 1);
+  return fmt(Math.round(ratio / magnitude) * magnitude);
+}
 
 export function HeroReplay({ onRun }: { onRun?: (run: HeroRun) => void }) {
   const state = useHeroTrace();
@@ -132,7 +146,8 @@ function Replay({ run }: { run: HeroRun }) {
       caption={
         <>
           <span className="text-fg-2">{run.solver}</span> on the expert puzzle from the golden suite. Solved in your browser in{' '}
-          <span className="num-tabular text-fg">{run.computeMs < 10 ? run.computeMs.toFixed(1) : Math.round(run.computeMs)} ms</span>; replayed here event by event.
+          <span className="num-tabular text-fg">{fmtMs(run.computeMs)} ms</span>; replayed here in slow motion,
+          about <span className="num-tabular">{slowdown(run.computeMs, total)}x</span> slower.
         </>
       }
       controls={

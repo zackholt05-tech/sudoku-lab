@@ -262,7 +262,7 @@ function StatBand({ run }: { run: HeroRun | null }) {
         { value: run.trace.recorded, label: 'trace events recorded', note: `${run.solver}, one run` },
         { value: run.removals, label: 'candidate removals', note: 'by propagation and arc consistency, counted per event' },
         { value: run.index.decisions.length, label: 'search decisions', note: `${fmt(run.index.backtracks.length)} of them undone by backtracking` },
-        { value: run.computeMs, label: 'milliseconds to solve', note: 'measured on this device just now', decimals: run.computeMs < 10 ? 1 : 0 },
+        { value: run.computeMs, label: 'milliseconds to solve', note: 'measured on this device just now', decimals: run.computeMs < 1 ? 2 : run.computeMs < 10 ? 1 : 0 },
       ]
     : null;
   return (
