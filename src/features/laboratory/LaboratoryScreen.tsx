@@ -28,7 +28,7 @@ export function LaboratoryScreen() {
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-4 px-4 py-5 sm:px-6">
       <div>
-        <h1 className="font-display text-xl font-light text-fg">Laboratory</h1>
+        <h1 className="font-display text-[22px] font-medium tracking-[-0.01em] text-fg">Laboratory</h1>
         <p className="text-[13px] text-fg-3">Classical solvers, step by step: backtracking, propagation, exact cover, SAT and logic, traced and benchmarked.</p>
       </div>
       <Suspense fallback={<LoadingState label="Loading…" />}>

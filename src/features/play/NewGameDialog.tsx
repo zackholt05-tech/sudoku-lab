@@ -109,7 +109,7 @@ export function NewGameDialog({
               value={seedText}
               onChange={(e) => setSeedText(e.target.value)}
               inputMode="numeric"
-              className="mt-1 block h-10 w-full rounded-md border border-line bg-canvas px-3 font-mono"
+              className="mt-1 block h-10 w-full border border-line bg-canvas px-3 font-mono"
               placeholder="e.g. 20261208"
             />
           </label>
@@ -133,7 +133,7 @@ export function NewGameDialog({
               rows={5}
               spellCheck={false}
               maxLength={4096}
-              className="mt-1 block w-full rounded-md border border-line bg-canvas p-3 font-mono text-[13px] leading-relaxed"
+              className="mt-1 block w-full border border-line bg-canvas p-3 font-mono text-[13px] leading-relaxed"
               placeholder="53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
             />
           </label>
@@ -141,18 +141,18 @@ export function NewGameDialog({
             {checking ? 'Checking…' : 'Check puzzle'}
           </Button>
           {assess ? (
-            <div role="status" className="rounded-md border border-line p-3 text-sm">
+            <div role="status" className="border border-line p-3 text-sm">
               {!assess.ok ? (
                 <p className="text-err">{assess.error}</p>
               ) : (
                 <>
                   <p className={assess.playable ? 'text-ok' : 'text-warn'}>{assess.message}</p>
-                  <p className="mt-1 font-mono text-xs text-fg-3">
+                  <p className="mt-1 text-xs text-fg-3 num-tabular">
                     {assess.record.clueCount} givens · {assess.record.id}
                     {assess.record.rating ? ` · ${ratingLabelText(assess.record.rating)}` : ''}
                   </p>
                   {assess.conflicts.length ? (
-                    <p className="mt-1 font-mono text-xs text-err">Conflicts: {assess.conflicts.map(cellLabel).join(', ')}</p>
+                    <p className="mt-1 text-xs text-err">Conflicts: {assess.conflicts.map(cellLabel).join(', ')}</p>
                   ) : null}
                   {assess.playable ? (
                     <Button variant="primary" className="mt-3 w-full" onClick={() => onStart({ kind: 'puzzle', record: assess.record })}>

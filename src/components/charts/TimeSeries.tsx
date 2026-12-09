@@ -75,9 +75,9 @@ export function TimeSeries({ points, height = 170, color, onOpen, label }: { poi
           <g transform={`translate(${M.left},${M.top})`}>
             <AxisLeft scale={y} width={iw} tickValues={yTicks.ticks} format={(v) => fmtMs(v)} />
             <AxisBottom scale={x as never} height={ih} tickValues={timeTicks} format={(v) => new Date(v).toISOString().slice(5, 10)} />
-            {path ? <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" /> : null}
+            {path ? <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="miter" strokeLinecap="square" /> : null}
             {points.map((pt, i) => (
-              <circle key={pt.id} cx={x(pt.t)} cy={y(pt.ms)} r={i === active ? 5.5 : 4} fill={color} fillOpacity={0.55} stroke="var(--panel)" strokeWidth={2} />
+              <rect key={pt.id} x={x(pt.t) - (i === active ? 5 : 3.5)} y={y(pt.ms) - (i === active ? 5 : 3.5)} width={i === active ? 10 : 7} height={i === active ? 10 : 7} fill={color} fillOpacity={0.55} stroke="var(--panel)" strokeWidth={2} />
             ))}
             {p ? <line x1={x(p.t)} x2={x(p.t)} y1={0} y2={ih} stroke="var(--fg-3)" strokeWidth={1} /> : null}
             <rect
@@ -98,7 +98,7 @@ export function TimeSeries({ points, height = 170, color, onOpen, label }: { poi
         <ChartTooltip x={M.left + x(p.t)} y={M.top + y(p.ms)} containerWidth={width}>
           <TipRow value={fmtMs(p.ms)} label="active time" />
           <TipRow value={fmtMs(p.rolling)} label={`rolling median (n=${p.rollingN})`} color={color} />
-          <div className="mt-1 font-mono text-[10px] text-fg-3">{fmtDate(p.iso)} · click to review</div>
+          <div className="mt-1 text-[11px] text-fg-3 num-tabular">{fmtDate(p.iso)} · click to review</div>
         </ChartTooltip>
       ) : null}
     </div>

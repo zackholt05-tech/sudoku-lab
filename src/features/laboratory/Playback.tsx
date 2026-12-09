@@ -105,7 +105,7 @@ export function Playback({ runs, start, playerEntries }: { runs: LaneResult[]; s
 
   return (
     <div className="space-y-4">
-      <section aria-label="Playback controls" className="space-y-3 rounded-lg border border-line bg-panel p-3">
+      <section aria-label="Playback controls" className="space-y-3 border border-line bg-panel p-3">
         <div className="flex flex-wrap items-center gap-2">
           <IconButton label="Reset to the start" onClick={() => go(0)}>
             <IconRestart />
@@ -152,7 +152,7 @@ export function Playback({ runs, start, playerEntries }: { runs: LaneResult[]; s
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-fg-2">
             <label className="flex items-center gap-2">
               Jump to
-              <select className="h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg" value={activeJump} onChange={(e) => setJump(e.target.value as JumpKind)}>
+              <select className="h-8 border border-line bg-panel px-2 text-[13px] text-fg" value={activeJump} onChange={(e) => setJump(e.target.value as JumpKind)}>
                 {jumpKinds.map((k) => (
                   <option key={k} value={k}>
                     {JUMP_TEXT[k]} ({fmt(findex![k].length)})
@@ -238,11 +238,11 @@ function LanePanel({
   return (
     <section
       aria-label={`Run ${index + 1}: ${laneLabel(lane)}`}
-      className={cx('min-w-0 space-y-2 rounded-lg border bg-panel p-3', focused && multi ? 'border-line-strong' : 'border-line', !focused && 'hidden md:block')}
+      className={cx('min-w-0 space-y-2 border bg-panel p-3', focused && multi ? 'border-line-strong' : 'border-line', !focused && 'hidden md:block')}
     >
       <header className="space-y-0.5">
         <div className="flex items-center gap-2">
-          <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: LANE_COLOR[index] }} />
+          <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0" style={{ background: LANE_COLOR[index] }} />
           <h3 className="min-w-0 truncate text-[13px] text-fg">
             Run {index + 1} · {laneLabel(lane)}
           </h3>
@@ -250,7 +250,7 @@ function LanePanel({
             focused ? (
               <span className="ml-auto shrink-0 text-[11px] text-fg-3">In detail below</span>
             ) : (
-              <button type="button" onClick={onFocus} className="ml-auto shrink-0 rounded px-1.5 text-[11px] text-accent hover:underline">
+              <button type="button" onClick={onFocus} className="ml-auto shrink-0 px-1.5 text-[11px] text-accent hover:underline">
                 Show in detail
               </button>
             )
@@ -334,7 +334,7 @@ function FocusDetails({ run, index, trace, traceIndex, position, onSeek, start }
   const current = position > 0 ? eventAt(trace, position - 1) : null;
   const base = `sudoku-lab-run-${index + 1}-${lane.algorithmId}`;
   return (
-    <section aria-label={`Details of run ${index + 1}`} className="min-w-0 rounded-lg border border-line bg-panel">
+    <section aria-label={`Details of run ${index + 1}`} className="min-w-0 border border-line bg-panel">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5">
         <h3 className="label-instrument">Run {index + 1} in detail</h3>
         <SegmentedControl size="sm" label="Detail view" value={view} options={views} onChange={setView} />

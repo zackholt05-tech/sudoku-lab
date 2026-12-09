@@ -58,10 +58,10 @@ export function CompletionPanel({ controller, onNewGame, onRestart }: { controll
 
   const time = state.elapsedActiveMs;
   return (
-    <section aria-label="Puzzle complete" className="rounded-lg border border-ok/40 bg-panel">
+    <section aria-label="Puzzle complete" className="border border-ok/40 bg-panel">
       <header className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <h2 className="label-instrument text-ok">Solved</h2>
-        <span className="font-mono text-[11px] text-fg-3">
+        <span className="text-[12px] text-fg-3 num-tabular">
           {ratingLabelText(controller.puzzle.rating)} · attempt {controller.attempt}
         </span>
       </header>
@@ -90,10 +90,10 @@ export function CompletionPanel({ controller, onNewGame, onRestart }: { controll
         ) : null}
       </div>
       <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
-        <Link href={`/review/?session=${controller.sessionId}`} className="inline-flex h-10 items-center rounded-md border border-line px-3.5 text-sm hover:border-line-strong">
+        <Link href={`/review/?session=${controller.sessionId}`} className="inline-flex h-10 items-center border border-line px-3.5 text-sm hover:border-line-strong">
           Review this game
         </Link>
-        <Link href="/analytics/" className="inline-flex h-10 items-center rounded-md border border-line px-3.5 text-sm hover:border-line-strong">
+        <Link href="/analytics/" className="inline-flex h-10 items-center border border-line px-3.5 text-sm hover:border-line-strong">
           Analytics
         </Link>
         <span className="flex-1" />

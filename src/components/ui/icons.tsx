@@ -238,3 +238,56 @@ export const IconJumpForward = (p: IconProps) => (
     <path d="M5 6l6 6-6 6M12 6l6 6-6 6" />
   </Icon>
 );
+
+/** About: a person, head over shoulders. */
+export const IconAbout = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="8.5" y="4" width="7" height="7" />
+    <path d="M5 20v-3.5A2.5 2.5 0 0 1 7.5 14h9a2.5 2.5 0 0 1 2.5 2.5V20" />
+  </Icon>
+);
+
+/** Leaves the site: an arrow out of a box. */
+export const IconExternal = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M14 4h6v6M20 4l-9 9" />
+    <path d="M18 14v6H4V6h6" />
+  </Icon>
+);
+
+/** Email: an envelope. */
+export const IconMail = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3" y="5.5" width="18" height="13" />
+    <path d="M3 6.5l9 6.5 9-6.5" />
+  </Icon>
+);
+
+/** Website: a globe with a meridian and two parallels. */
+export const IconGlobe = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 3.5c-2.6 2.4-3.8 5.2-3.8 8.5s1.2 6.1 3.8 8.5c2.6-2.4 3.8-5.2 3.8-8.5s-1.2-6.1-3.8-8.5zM3.5 12h17" />
+  </Icon>
+);
+
+/** LinkedIn: the "in" mark in a square, drawn in line. */
+export const IconLinkedIn = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="3.5" width="17" height="17" />
+    <path d="M8.25 10.5v6.5M12 17v-6.5M12 13.25c0-1.6 1.1-2.75 2.5-2.75s2.25 1 2.25 2.6V17" />
+    <rect x="7.5" y="6.75" width="1.5" height="1.5" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+/** GitHub: the GitHub mark (filled, as the mark is published). */
+export const IconGitHub = (p: IconProps) => (
+  <Icon {...p}>
+    <path
+      transform="translate(2 2) scale(1.25)"
+      fill="currentColor"
+      stroke="none"
+      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+    />
+  </Icon>
+);

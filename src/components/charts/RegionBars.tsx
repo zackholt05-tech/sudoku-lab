@@ -33,10 +33,7 @@ export function RegionBars({ title, bars, format, max }: { title: string; bars: 
               </text>
               <line x1={labelW} x2={labelW} y1={2} y2={rowH - 2} stroke="var(--viz-axis)" />
               {b.value !== null ? (
-                <path
-                  d={`M${labelW},${4}h${Math.max(0, x(b.value) - 4)}a4,4 0 0 1 4,4v${rowH - 16}a4,4 0 0 1 -4,4h${-Math.max(0, x(b.value) - 4)}z`}
-                  fill="var(--viz-cat-1)"
-                />
+                <rect x={labelW} y={4} width={Math.max(0, x(b.value))} height={rowH - 8} fill="var(--viz-line)" />
               ) : null}
               <text x={labelW + (b.value !== null ? x(b.value) : 0) + 6} y={rowH / 2} dy="0.32em" className="fill-fg-2 font-mono text-[10px] num-tabular">
                 {b.value === null ? '—' : format(b.value)}

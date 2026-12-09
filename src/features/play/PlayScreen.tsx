@@ -26,6 +26,7 @@ import { NewGameDialog } from './NewGameDialog';
 import { Timer } from './Timer';
 import { useGameKeys } from './useGameKeys';
 import { type GameSource, usePlaySession } from './usePlaySession';
+import { Lamp } from '@/components/fx/Lamp';
 
 export function PlayScreen() {
   const { controller, snapshot, phase, error, notice, setNotice, startNew, restart, takeOver } = usePlaySession();
@@ -259,7 +260,7 @@ export function PlayScreen() {
         style={{ maxWidth: zen ? 'min(680px, max(300px, calc(100dvh - 200px)))' : 'min(600px, max(300px, calc(100dvh - 290px)))' }}
       >
         {snapshot?.readOnly ? (
-          <div role="status" className="flex items-center justify-between gap-3 rounded-md border border-warn/40 bg-warn-surface px-3 py-2 text-sm">
+          <div role="status" className="flex items-center justify-between gap-3 border border-warn/40 bg-warn-surface px-3 py-2 text-sm">
             <span className="text-fg-2">This game is open in another tab. It is shown read-only here.</span>
             <Button size="sm" onClick={() => void takeOver()}>
               Continue here
@@ -267,7 +268,7 @@ export function PlayScreen() {
           </div>
         ) : null}
         {snapshot?.saveError ? (
-          <div role="alert" className="rounded-md border border-err/40 bg-err-surface px-3 py-2 text-sm text-err">
+          <div role="alert" className="border border-err/40 bg-err-surface px-3 py-2 text-sm text-err">
             Progress is not being saved ({snapshot.saveError}). Keep this tab open; export your data from Settings if the problem continues.
           </div>
         ) : null}
@@ -285,33 +286,35 @@ export function PlayScreen() {
           {showTimer ? <Timer read={() => controller.elapsed()} running={active && !paused} className="font-display text-[28px] leading-none font-light text-fg" /> : null}
         </div>
 
-        <div className="relative">
-          <SudokuBoard
-            values={state.values}
-            givens={state.givens}
-            notes={state.notes}
-            autoCandidates={autoCandidates}
-            selected={selected}
-            onSelect={selectCell}
-            peerHighlight={prefs.peerHighlight}
-            matchHighlight={prefs.matchHighlight}
-            conflicts={invalidCells.size ? new Set([...conflicts, ...invalidCells]) : conflicts}
-            incorrect={incorrect}
-            cellMarks={hintOverlay.marks}
-            eliminations={hintOverlay.elims}
-            placements={hintOverlay.places}
-            concealed={paused}
-            label={`Sudoku board, ${ratingLabelText(controller.puzzle.rating)}`}
-          />
-          {paused ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <p className="text-sm text-fg-2">{state.paused === 'visibility' ? 'Paused while the tab was hidden.' : 'Paused.'} The timer is stopped.</p>
-              <Button variant="primary" onClick={() => controller.resume()}>
-                <IconResume size={16} /> Resume
-              </Button>
-            </div>
-          ) : null}
-        </div>
+        <Lamp>
+          <div className="relative">
+            <SudokuBoard
+              values={state.values}
+              givens={state.givens}
+              notes={state.notes}
+              autoCandidates={autoCandidates}
+              selected={selected}
+              onSelect={selectCell}
+              peerHighlight={prefs.peerHighlight}
+              matchHighlight={prefs.matchHighlight}
+              conflicts={invalidCells.size ? new Set([...conflicts, ...invalidCells]) : conflicts}
+              incorrect={incorrect}
+              cellMarks={hintOverlay.marks}
+              eliminations={hintOverlay.elims}
+              placements={hintOverlay.places}
+              concealed={paused}
+              label={`Sudoku board, ${ratingLabelText(controller.puzzle.rating)}`}
+            />
+            {paused ? (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <p className="text-sm text-fg-2">{state.paused === 'visibility' ? 'Paused while the tab was hidden.' : 'Paused.'} The timer is stopped.</p>
+                <Button variant="primary" onClick={() => controller.resume()}>
+                  <IconResume size={16} /> Resume
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        </Lamp>
 
         <div className="flex gap-1.5">
           <ToolButton label="Undo" shortcut="Control+Z" onClick={undo} disabled={!canEdit || !state.undoStack.length}>
@@ -338,7 +341,7 @@ export function PlayScreen() {
       {!zen ? (
         <aside className="flex w-full flex-col gap-4 lg:sticky lg:top-16 lg:w-[340px] lg:shrink-0" aria-label="Session inspector">
           {notice ? (
-            <div role="status" className="rounded-md border border-line bg-panel px-3 py-2 text-[13px] text-fg-2">
+            <div role="status" className="border border-line bg-panel px-3 py-2 text-[13px] text-fg-2">
               {notice}{' '}
               <button type="button" className="text-fg-3 underline" onClick={() => setNotice(null)}>
                 Dismiss
@@ -362,10 +365,10 @@ export function PlayScreen() {
             />
           ) : null}
 
-          <section className="rounded-lg border border-line bg-panel">
+          <section className="border border-line bg-panel">
             <header className="flex items-center justify-between border-b border-line px-4 py-2.5">
               <h2 className="label-instrument">Session</h2>
-              <span className="font-mono text-[11px] text-fg-3">{state.status === 'active' ? (paused ? 'paused' : 'active') : state.status}</span>
+              <span className="text-[12px] text-fg-3">{state.status === 'active' ? (paused ? 'paused' : 'active') : state.status}</span>
             </header>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 px-4 py-3 text-[13px]">
               <dt className="text-fg-3">Puzzle</dt>

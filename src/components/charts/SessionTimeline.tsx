@@ -23,7 +23,7 @@ const LANES: Lane[] = [
   { key: 'mistake', label: 'Mistakes', kinds: ['mistake'], color: 'var(--err)' },
   { key: 'notes', label: 'Notes', kinds: ['note-add', 'note-remove'], color: 'var(--viz-cat-3)' },
   { key: 'edits', label: 'Erase · undo', kinds: ['erase', 'undo', 'redo'], color: 'var(--fg-2)' },
-  { key: 'assist', label: 'Hints', kinds: ['hint-request', 'hint', 'reveal'], color: 'var(--viz-cat-2)' },
+  { key: 'assist', label: 'Hints', kinds: ['hint-request', 'hint', 'reveal'], color: 'var(--viz-cat-4)' },
   { key: 'session', label: 'Pause · other', kinds: ['pause', 'resume', 'setting', 'complete', 'abandon'], color: 'var(--fg-3)' },
 ];
 
@@ -154,7 +154,7 @@ export function SessionTimeline({
         <ChartTooltip x={M.left + x(a.t)} y={M.top + (laneOf.get(a.kind) ?? 0) * LANE_H + LANE_H / 2} containerWidth={width}>
           <TipRow value={KIND_TEXT[a.kind]} label={a.cell !== undefined ? cellLabel(a.cell) : ''} />
           {a.value ? <TipRow value={a.value} label="digit" /> : null}
-          <div className="mt-1 font-mono text-[10px] text-fg-3">
+          <div className="mt-1 text-[11px] text-fg-3 num-tabular">
             #{a.seq} · {fmtMs(a.t)} · click to {cursorT !== undefined ? 'jump here' : 'review'}
           </div>
         </ChartTooltip>
@@ -169,6 +169,9 @@ function Mark({ item, cx, cy, color, active }: { item: TimelineItem; cx: number;
   if (k === 'note-add') return <line x1={cx} x2={cx} y1={cy - 7} y2={cy} stroke={color} strokeWidth={w} />;
   if (k === 'note-remove') return <line x1={cx} x2={cx} y1={cy} y2={cy + 7} stroke={color} strokeWidth={w} />;
   if (k === 'mistake' || k === 'reveal') return <path d={`M${cx - 4},${cy - 4}L${cx + 4},${cy + 4}M${cx + 4},${cy - 4}L${cx - 4},${cy + 4}`} stroke={color} strokeWidth={active ? 3 : 2} />;
-  if (k === 'hint-request' || k === 'pause' || k === 'setting') return <circle cx={cx} cy={cy} r={active ? 4.5 : 3.5} fill="var(--panel)" stroke={color} strokeWidth={1.5} />;
-  return <line x1={cx} x2={cx} y1={cy - 7} y2={cy + 7} stroke={color} strokeWidth={w} strokeLinecap="round" />;
+  if (k === 'hint-request' || k === 'pause' || k === 'setting') {
+    const s = active ? 4 : 3;
+    return <rect x={cx - s} y={cy - s} width={2 * s} height={2 * s} fill="var(--panel)" stroke={color} strokeWidth={1.5} />;
+  }
+  return <line x1={cx} x2={cx} y1={cy - 7} y2={cy + 7} stroke={color} strokeWidth={w} strokeLinecap="square" />;
 }

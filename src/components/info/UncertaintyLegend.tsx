@@ -21,10 +21,10 @@ export function UncertaintyLegend({ caption = 'Local uncertainty h = log₂ k (b
           </div>
         </div>
         <span className="flex items-center gap-1.5" aria-hidden>
-          <span className="h-3 w-4 rounded-[2px] border border-line bg-panel" /> resolved (0 bits)
+          <span className="h-3 w-4 border border-line bg-panel" /> resolved (0 bits)
         </span>
         <span className="flex items-center gap-1.5" aria-hidden>
-          <span className="h-3 w-4 rounded-[2px]" style={{ background: HATCH_CSS }} /> no candidate (contradiction)
+          <span className="h-3 w-4" style={{ background: HATCH_CSS }} /> no candidate (contradiction)
         </span>
       </div>
     </figure>

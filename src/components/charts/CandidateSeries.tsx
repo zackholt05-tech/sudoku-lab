@@ -13,7 +13,7 @@ import { AxisBottom, AxisLeft, ChartTooltip, TipRow, durationTicks, fmtMs, useWi
 type Pt = { t: number; legal: number; notes: number };
 const M = { top: 12, right: 92, bottom: 40, left: 44 };
 const LEGAL = 'var(--viz-cat-1)';
-const NOTES = 'var(--viz-cat-2)';
+const NOTES = 'var(--viz-cat-4)';
 
 export function CandidateSeries({ series, activeMs, height = 180 }: { series: Pt[]; activeMs: number; height?: number }) {
   const [ref, width] = useWidth<HTMLDivElement>();
@@ -37,8 +37,8 @@ export function CandidateSeries({ series, activeMs, height = 180 }: { series: Pt
           <g transform={`translate(${M.left},${M.top})`}>
             <AxisLeft scale={y} width={iw} ticks={4} format={(v) => String(v)} />
             <AxisBottom scale={x} height={ih} tickValues={xTicks} format={(v) => fmtMs(v)} label="active time" />
-            <path d={step('legal')} fill="none" stroke={LEGAL} strokeWidth={2} strokeLinejoin="round" />
-            <path d={step('notes')} fill="none" stroke={NOTES} strokeWidth={2} strokeLinejoin="round" />
+            <path d={step('legal')} fill="none" stroke={LEGAL} strokeWidth={2} strokeLinejoin="miter" />
+            <path d={step('notes')} fill="none" stroke={NOTES} strokeWidth={2} strokeLinejoin="miter" />
             {last ? (
               <>
                 <EndLabel x={x(last.t)} y={y(last.legal)} other={y(last.notes)} upper text={`legal ${last.legal}`} color={LEGAL} />
@@ -80,7 +80,7 @@ function EndLabel({ x, y, other, upper, text, color }: { x: number; y: number; o
   const dy = close ? (y < other || (y === other && upper) ? -7 : 7) - (y - (y + other) / 2) : 0;
   return (
     <g transform={`translate(${x},${y})`}>
-      <circle r={4} fill={color} stroke="var(--panel)" strokeWidth={2} />
+      <rect x={-3.5} y={-3.5} width={7} height={7} fill={color} stroke="var(--panel)" strokeWidth={2} />
       <text x={8} y={dy} dy="0.32em" className="fill-fg-2 font-mono text-[10px]">
         {text}
       </text>

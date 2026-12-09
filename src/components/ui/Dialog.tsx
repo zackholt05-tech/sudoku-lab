@@ -44,7 +44,7 @@ export function Dialog({
       }}
       aria-labelledby="dialog-title"
       className={cx(
-        'm-auto max-h-[min(90vh,820px)] w-[calc(100vw-24px)] overflow-hidden rounded-lg border border-line-strong bg-panel p-0 text-fg backdrop:bg-black/55',
+        'm-auto max-h-[min(90vh,820px)] w-[calc(100vw-24px)] overflow-hidden border border-line-strong bg-panel p-0 text-fg backdrop:bg-black/55',
         wide ? 'max-w-3xl' : 'max-w-lg',
       )}
     >
@@ -54,7 +54,7 @@ export function Dialog({
             <h2 id="dialog-title" className="text-base font-medium">
               {title}
             </h2>
-            <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1.5 text-fg-3 hover:bg-elevated hover:text-fg">
+            <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 text-fg-3 hover:bg-elevated hover:text-fg">
               <IconClose />
             </button>
           </header>
@@ -91,15 +91,15 @@ export function ConfirmDialog({
       title={title}
       footer={
         <>
-          <button type="button" onClick={onCancel} className="h-10 rounded-md border border-line px-3.5 text-sm text-fg-2 hover:text-fg">
+          <button type="button" onClick={onCancel} className="h-10 border border-line px-3.5 text-sm text-fg-2 hover:text-fg">
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
             className={cx(
-              'h-10 rounded-md border px-3.5 text-sm font-medium',
-              danger ? 'border-err/50 bg-err-surface text-err' : 'border-accent bg-accent text-accent-ink',
+              'h-10 border px-3.5 text-sm font-medium',
+              danger ? 'border-err/50 bg-err-surface text-err' : 'metal-polished',
             )}
           >
             {confirmLabel}

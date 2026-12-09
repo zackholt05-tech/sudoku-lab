@@ -20,8 +20,9 @@ import { Button, Panel } from '@/components/ui/primitives';
 import { BenchmarkResults, type Finished } from './BenchmarkResults';
 import { BudgetEditor, LaneList } from './ConfigEditor';
 import { type Budgets, type LaneConfig, budgetProblem, laneLabel, laneProblem, toSolverConfig } from './experiment';
+import { GameOfLife } from '@/components/fx/GameOfLife';
 
-const field = 'h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg';
+const field = 'h-8 border border-line bg-panel px-2 text-[13px] text-fg';
 const DEFAULT_SUITE = ['rated-easy', 'rated-medium', 'rated-hard', 'rated-expert', 'requires-search', 'minimal'];
 const intOf = (s: string) => (/^\s*\d+\s*$/.test(s) ? Number(s) : NaN);
 
@@ -256,9 +257,10 @@ export function BenchmarkTab({
             ) : null}
           </div>
           {progress ? (
-            <div role="status" className="space-y-1">
-              <div role="progressbar" aria-label="Benchmark progress" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done} className="h-1.5 w-full overflow-hidden rounded-full bg-elevated">
-                <div className="h-full rounded-full bg-accent transition-[width] duration-150" style={{ width: `${progress.total ? (100 * progress.done) / progress.total : 0}%` }} />
+            <div role="status" className="relative isolate space-y-1 overflow-hidden border border-line p-3">
+              <GameOfLife aria-hidden className="absolute inset-0 -z-10 text-accent" cellSize={10} gap={2} density={0.2} maxOpacity={0.16} stepInterval={360} />
+              <div role="progressbar" aria-label="Benchmark progress" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done} className="h-1.5 w-full overflow-hidden bg-elevated">
+                <div className="metal-brushed h-full transition-[width] duration-150" style={{ width: `${progress.total ? (100 * progress.done) / progress.total : 0}%` }} />
               </div>
               <p className="text-[12px] text-fg-3">
                 {progress.done.toLocaleString('en-US')} of {progress.total.toLocaleString('en-US')} · {progress.label}

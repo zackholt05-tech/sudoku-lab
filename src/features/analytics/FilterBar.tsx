@@ -10,7 +10,7 @@ import { cx } from '@/components/ui/primitives';
 import { LABEL_COLOR } from '@/components/charts/frame';
 import { type AnalyticsFilter, DEFAULT_FILTER, type RangePreset } from './derive';
 
-export const selectClass = 'h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg focus-visible:outline-1 focus-visible:outline-accent';
+export const selectClass = 'h-8 border border-line bg-panel px-2 text-[13px] text-fg focus-visible:outline-1 focus-visible:outline-accent';
 
 const RANGES: { value: RangePreset; label: string }[] = [
   { value: 'all', label: 'All time' },
@@ -39,7 +39,7 @@ export function FilterBar({
     set('labels', value.labels.includes(l) ? value.labels.filter((x) => x !== l) : [...value.labels, l]);
   const dirty = JSON.stringify(value) !== JSON.stringify(DEFAULT_FILTER);
   return (
-    <div role="group" aria-label="Filters" className="flex flex-wrap items-end gap-x-4 gap-y-3 rounded-lg border border-line bg-panel px-4 py-3">
+    <div role="group" aria-label="Filters" className="flex flex-wrap items-end gap-x-4 gap-y-3 border border-line bg-panel px-4 py-3">
       <Field label="Date">
         <select aria-label="Date range" className={selectClass} value={value.range} onChange={(e) => set('range', e.target.value as RangePreset)}>
           {RANGES.map((r) => (
@@ -60,11 +60,11 @@ export function FilterBar({
                 aria-pressed={on}
                 onClick={() => toggleLabel(l)}
                 className={cx(
-                  'flex h-8 items-center gap-1.5 rounded-md border px-2 text-[13px]',
+                  'flex h-8 items-center gap-1.5 border px-2 text-[13px]',
                   on ? 'border-line-strong bg-elevated text-fg' : 'border-line text-fg-2 hover:text-fg',
                 )}
               >
-                {l !== 'unrated' ? <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: LABEL_COLOR[l] }} /> : null}
+                {l !== 'unrated' ? <span aria-hidden className="h-2 w-2" style={{ background: LABEL_COLOR[l] }} /> : null}
                 {l === 'unrated' ? 'Unrated' : DIFFICULTY_NAME[l]}
               </button>
             );
@@ -123,7 +123,7 @@ export function FilterBar({
         </select>
       </Field>
       <div className="ml-auto flex items-center gap-3 self-center">
-        <span className="font-mono text-[12px] text-fg-2 num-tabular" aria-live="polite">
+        <span className="text-[12px] text-fg-2 num-tabular" aria-live="polite">
           {shown} of {total} sessions
         </span>
         {dirty ? (

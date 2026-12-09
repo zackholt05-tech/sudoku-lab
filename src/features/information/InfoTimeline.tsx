@@ -76,9 +76,9 @@ function Chart({
             {bands.map(([a, b]) => (
               <rect key={a} x={x(a)} width={Math.max(2, x(Math.min(b, n - 1)) - x(a) || 2)} y={0} height={ih} fill={`url(#${hatchId})`} />
             ))}
-            <path d={path} fill="none" stroke="var(--viz-cat-1)" strokeWidth={2} strokeLinejoin="round" />
+            <path d={path} fill="none" stroke="var(--viz-line)" strokeWidth={2} strokeLinejoin="miter" />
             <line x1={x(index)} x2={x(index)} y1={0} y2={ih} stroke="var(--accent)" strokeWidth={1.5} />
-            {ok(series[index]) ? <circle cx={x(index)} cy={y(value(series[index]))} r={4} fill="var(--accent)" stroke="var(--panel)" strokeWidth={2} /> : null}
+            {ok(series[index]) ? <rect x={x(index) - 3.5} y={y(value(series[index])) - 3.5} width={7} height={7} fill="var(--accent)" stroke="var(--panel)" strokeWidth={2} /> : null}
             {axis ? <AxisBottom scale={x} height={ih} ticks={Math.min(6, n - 1 || 1)} format={(v) => (Number.isInteger(v) ? String(v) : '')} label="step" /> : null}
             <rect
               width={iw}

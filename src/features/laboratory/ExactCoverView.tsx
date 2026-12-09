@@ -61,7 +61,7 @@ export function ExactCoverView({ values, display, chosen }: { values: Uint8Array
         {PANELS.map((p) => (
           <figure key={p.title} className="min-w-0">
             <figcaption className="mb-1 text-[11px] text-fg-3">{p.title}</figcaption>
-            <div className="grid grid-cols-9 gap-px rounded-sm border border-line bg-line" role="img" aria-label={`${p.title} columns`}>
+            <div className="grid grid-cols-9 gap-px border border-line bg-line" role="img" aria-label={`${p.title} columns`}>
               {Array.from({ length: 81 }, (_, k) => {
                 const col = p.offset + k;
                 const cov = s.covered[col] === 1;

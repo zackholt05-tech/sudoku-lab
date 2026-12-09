@@ -119,7 +119,7 @@ const Cell = memo(function Cell(p: CellProps) {
         p.onSelect(p.index);
         (e.currentTarget as HTMLElement).focus({ preventScroll: true });
       }}
-      className="relative flex items-center justify-center outline-none select-none focus-visible:z-10 focus-visible:shadow-[inset_0_0_0_2px_var(--accent)]"
+      className="cell-focus relative flex items-center justify-center outline-none select-none focus-visible:z-10"
       style={{
         background: bg,
         borderRight: c === 8 ? undefined : `${thickR ? 2 : 1}px solid ${thickR ? 'var(--line-strong)' : 'var(--line)'}`,
@@ -197,7 +197,7 @@ export function SudokuBoard(props: BoardProps) {
       aria-colcount={9}
       aria-readonly={props.readOnly || undefined}
       onKeyDown={props.onKeyDown}
-      className="relative aspect-square w-full rounded-md border-2 border-line-strong bg-panel [container-type:inline-size]"
+      className="relative aspect-square w-full border-2 border-line-strong bg-panel [container-type:inline-size]"
     >
       <div className="flex h-full w-full flex-col">
         {Array.from({ length: 9 }, (_, r) => (

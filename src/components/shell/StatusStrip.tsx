@@ -9,10 +9,10 @@ export function StatusStrip() {
   const persist =
     storage.status !== 'ready' ? 'opening storage' : storage.backend?.kind === 'indexeddb' ? 'saved locally (IndexedDB)' : 'not persisted (memory)';
   return (
-    <footer className="hidden h-7 items-center gap-5 border-t border-line px-4 font-mono text-[11px] text-fg-3 md:flex" aria-label="Status">
+    <footer className="hidden h-7 items-center gap-5 border-t border-line px-4 text-[12px] text-fg-3 num-tabular md:flex" aria-label="Status">
       <span className="flex items-center gap-1.5">
         <span
-          className={`h-1.5 w-1.5 rounded-full ${storage.backend?.kind === 'indexeddb' ? 'bg-ok' : storage.status === 'ready' ? 'bg-warn' : 'bg-fg-3'}`}
+          className={`h-1.5 w-1.5 shrink-0 ${storage.backend?.kind === 'indexeddb' ? 'bg-ok' : storage.status === 'ready' ? 'bg-warn' : 'bg-fg-3'}`}
           aria-hidden
         />
         {persist}

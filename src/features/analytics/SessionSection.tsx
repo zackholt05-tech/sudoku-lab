@@ -45,7 +45,7 @@ export function SessionSection({ entries, stallMs, onOpen }: { entries: HistoryE
           Open in Review
         </button>
       </div>
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg border border-line bg-panel px-4 py-3 text-[12px] sm:grid-cols-4 lg:grid-cols-8">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border border-line bg-panel px-4 py-3 text-[12px] sm:grid-cols-4 lg:grid-cols-8">
         <Fact k="Puzzle" v={<span className="font-mono">{r.puzzle.id.slice(0, 12)}</span>} />
         <Fact k="Difficulty" v={label ? `${DIFFICULTY_NAME[label]} (${r.puzzle.rating?.version})` : 'Unrated'} />
         <Fact k="Active time" v={fmtMs(m.activeMs)} />

@@ -266,7 +266,7 @@ function ReplayReady({
       <div className="grid gap-5 lg:grid-cols-[minmax(0,min(560px,calc(100dvh-260px)))_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
           {highlighted ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-md border border-accent/60 px-3 py-1.5 text-[12px] text-fg-2" role="status">
+            <div className="flex flex-wrap items-center gap-2 border border-accent/60 px-3 py-1.5 text-[12px] text-fg-2" role="status">
               <span className="flex-1">
                 Board before #{frame.event.seq} with local legal candidates, showing {TECHNIQUE_BY_ID[highlighted.technique]?.name ?? highlighted.technique}.
               </span>
@@ -295,7 +295,7 @@ function ReplayReady({
                 : `Board after event ${frame.event.seq}: ${EVENT_TEXT[frame.event.kind]}${eventCell !== undefined ? ` at ${cellLabel(eventCell)}` : ''}`
             }
           />
-          <div role="group" aria-label="Playback" className="rounded-lg border border-line bg-panel px-3 py-2.5">
+          <div role="group" aria-label="Playback" className="border border-line bg-panel px-3 py-2.5">
             <div className="flex flex-wrap items-center gap-1">
               <IconButton label="Previous notable event ([)" onClick={() => jump(-1)} disabled={!notable.some((n) => n.index < index)}>
                 <IconJumpBack />
@@ -394,7 +394,7 @@ function ReplayReady({
                           setPlaying(false);
                           setIndex(n.index);
                         }}
-                        className="rounded-md border border-line px-2 py-1 text-[12px] text-fg-2 hover:text-fg aria-[current=step]:border-accent aria-[current=step]:text-fg"
+                        className="border border-line px-2 py-1 text-[12px] text-fg-2 hover:text-fg aria-[current=step]:border-accent aria-[current=step]:text-fg"
                       >
                         {NOTABLE_TEXT[n.kind]} {c} <span className="font-mono text-fg-3">{fmtMs(f.event.elapsedActiveMs)}</span>
                       </button>

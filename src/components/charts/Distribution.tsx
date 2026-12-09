@@ -65,10 +65,10 @@ export function Distribution({ rows }: { rows: DistributionRow[] }) {
                   <line x1={x(wl)} x2={x(wh)} y1={cy} y2={cy} stroke="var(--fg-3)" />
                   <line x1={x(wl)} x2={x(wl)} y1={cy - 5} y2={cy + 5} stroke="var(--fg-3)" />
                   <line x1={x(wh)} x2={x(wh)} y1={cy - 5} y2={cy + 5} stroke="var(--fg-3)" />
-                  <rect x={x(s.q1)} y={cy - 9} width={Math.max(2, x(s.q3) - x(s.q1))} height={18} rx={3} fill={r.color} fillOpacity={0.22} stroke={r.color} strokeWidth={1} />
+                  <rect x={x(s.q1)} y={cy - 9} width={Math.max(2, x(s.q3) - x(s.q1))} height={18} fill={r.color} fillOpacity={0.22} stroke={r.color} strokeWidth={1} />
                   <line x1={x(s.median)} x2={x(s.median)} y1={cy - 9} y2={cy + 9} stroke="var(--fg)" strokeWidth={2} />
                   {r.values.map((v, j) => (
-                    <circle key={j} cx={x(v)} cy={cy + 16 + ((j * 7) % 9) - 4} r={2.5} fill={r.color} fillOpacity={0.8} />
+                    <rect key={j} x={x(v) - 2.25} y={cy + 16 + ((j * 7) % 9) - 4 - 2.25} width={4.5} height={4.5} fill={r.color} fillOpacity={0.8} />
                   ))}
                 </g>
               );

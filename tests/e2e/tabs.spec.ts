@@ -5,7 +5,7 @@ const readOnlyBanner = (p: Page) => p.getByText('This game is open in another ta
 
 test('only one tab writes to a session; ownership moves on request', async ({ context }) => {
   const a = await context.newPage();
-  await a.goto('/');
+  await a.goto('/play/');
   const gridA = a.getByRole('grid', { name: /Sudoku board/ });
   await expect(gridA).toBeVisible({ timeout: 15_000 });
   await gridA.getByRole('gridcell', { name: /, empty$/ }).first().click();
@@ -13,7 +13,7 @@ test('only one tab writes to a session; ownership moves on request', async ({ co
   await a.keyboard.press('4');
 
   const b = await context.newPage();
-  await b.goto('/');
+  await b.goto('/play/');
   await expect(readOnlyBanner(b)).toBeVisible({ timeout: 15_000 });
   await expect(readOnlyBanner(a)).toHaveCount(0);
   const before = await storedEvents(b);

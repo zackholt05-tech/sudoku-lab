@@ -16,7 +16,7 @@ import { Button, SegmentedControl, Switch } from '@/components/ui/primitives';
 
 const REL = [
   { bit: REL_ROW, name: 'row', label: 'Row', color: 'var(--viz-cat-1)', dash: undefined },
-  { bit: REL_COL, name: 'col', label: 'Column', color: 'var(--viz-cat-2)', dash: '5 3' },
+  { bit: REL_COL, name: 'col', label: 'Column', color: 'var(--viz-cat-4)', dash: '5 3' },
   { bit: REL_BOX, name: 'box', label: 'Box', color: 'var(--viz-cat-3)', dash: '1.5 2.5' },
 ] as const;
 
@@ -105,7 +105,7 @@ export function ConstraintGraph({ cells, selected, onSelect }: { cells: CellInfo
             height={size}
             role="img"
             aria-label={`Constraint graph, ${mode === 'neighbourhood' ? `the ${PEERS[selected].length} neighbours of ${cellLabel(selected)}` : 'all nodes'}, ${edges.length} edges shown. The lists below give the same information.`}
-            className="touch-none rounded-md border border-line bg-panel"
+            className="touch-none border border-line bg-panel"
             onPointerDown={(e) => {
               if (view.k === 1) return;
               drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
@@ -132,7 +132,7 @@ export function ConstraintGraph({ cells, selected, onSelect }: { cells: CellInfo
                   <line y1={i * 3 * cs} y2={i * 3 * cs} x1={0} x2={size} />
                 </g>
               ))}
-              <g fill="none" strokeLinecap="round" opacity={mode === 'full' ? 0.55 : 1}>
+              <g fill="none" strokeLinecap="square" opacity={mode === 'full' ? 0.55 : 1}>
                 {edges.map((e) => {
                   const rels = REL.filter((r) => e.relations & r.bit & mask);
                   return rels.map((r, j) => (
@@ -157,10 +157,11 @@ export function ConstraintGraph({ cells, selected, onSelect }: { cells: CellInfo
                 const text = coords ? `${rowOf(c.cell) + 1}${colOf(c.cell) + 1}` : c.value ? String(c.value) : open ? String(c.k) : '0';
                 return (
                   <g key={c.cell} onClick={() => onSelect(c.cell)} style={{ cursor: 'pointer' }}>
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={cs * 0.3}
+                    <rect
+                      x={x - cs * 0.27}
+                      y={y - cs * 0.27}
+                      width={cs * 0.54}
+                      height={cs * 0.54}
                       fill={fill}
                       stroke={isSel ? 'var(--accent)' : c.status === 'conflict' ? 'var(--err)' : near ? 'var(--fg)' : 'var(--line-strong)'}
                       strokeWidth={(isSel ? 3 : near ? 1.5 : 1) / view.k}
@@ -188,7 +189,7 @@ export function ConstraintGraph({ cells, selected, onSelect }: { cells: CellInfo
         {REL.map((r) => (
           <span key={r.name} className="flex items-center gap-1.5">
             <svg width={22} height={6}>
-              <line x1={1} x2={21} y1={3} y2={3} stroke={r.color} strokeWidth={2} strokeDasharray={r.dash} strokeLinecap="round" />
+              <line x1={1} x2={21} y1={3} y2={3} stroke={r.color} strokeWidth={2} strokeDasharray={r.dash} strokeLinecap="square" />
             </svg>
             {r.label}
           </span>

@@ -12,12 +12,12 @@ export function HistoryNotices({ unreadable, legacy }: Pick<HistoryLoad, 'unread
   return (
     <div className="space-y-2">
       {unreadable.length ? (
-        <details className="rounded-lg border border-warn/40 bg-warn-surface px-4 py-2.5 text-[13px]">
+        <details className="border border-warn/40 bg-warn-surface px-4 py-2.5 text-[13px]">
           <summary className="cursor-pointer text-fg">
             <span aria-hidden className="mr-1.5 text-warn">▲</span>
             {unreadable.length} stored {unreadable.length === 1 ? 'session' : 'sessions'} could not be read and {unreadable.length === 1 ? 'is' : 'are'} left out
           </summary>
-          <ul className="mt-2 space-y-1 font-mono text-[11px] text-fg-2">
+          <ul className="mt-2 space-y-1 text-[12px] text-fg-2">
             {unreadable.map((u) => (
               <li key={u.id}>
                 {u.id}: {u.reason}
@@ -27,7 +27,7 @@ export function HistoryNotices({ unreadable, legacy }: Pick<HistoryLoad, 'unread
         </details>
       ) : null}
       {legacy ? (
-        <details className="rounded-lg border border-line bg-panel px-4 py-2.5 text-[13px]">
+        <details className="border border-line bg-panel px-4 py-2.5 text-[13px]">
           <summary className="cursor-pointer text-fg-2">Summary imported from Sudoku Space (not used in comparisons)</summary>
           <p className="mt-2 text-[12px] text-fg-3">{legacy.note}</p>
           <table className="mt-2 text-[12px]">

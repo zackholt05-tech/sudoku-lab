@@ -72,9 +72,9 @@ export function SearchTreeView({ tree, position, onSeek, label }: { tree: Search
                   {st === 'failed' ? (
                     <rect x={x(i) - 2} y={y(tree.depth[i]) - 2} width={4} height={4} fill={COLOR[st]} opacity={past ? 0.9 : 0.25} />
                   ) : (
-                    <circle cx={x(i)} cy={y(tree.depth[i])} r={st === 'solution' ? 3 : 2.5} fill={COLOR[st]} opacity={past ? 1 : 0.25} />
+                    <rect x={x(i) - (st === 'solution' ? 2.75 : 2.25)} y={y(tree.depth[i]) - (st === 'solution' ? 2.75 : 2.25)} width={st === 'solution' ? 5.5 : 4.5} height={st === 'solution' ? 5.5 : 4.5} fill={COLOR[st]} opacity={past ? 1 : 0.25} />
                   )}
-                  {isCur ? <circle cx={x(i)} cy={y(tree.depth[i])} r={6} fill="none" stroke="var(--accent)" strokeWidth={2} /> : null}
+                  {isCur ? <rect x={x(i) - 5.5} y={y(tree.depth[i]) - 5.5} width={11} height={11} fill="none" stroke="var(--accent)" strokeWidth={2} /> : null}
                 </g>
               );
             })}
@@ -83,7 +83,7 @@ export function SearchTreeView({ tree, position, onSeek, label }: { tree: Search
       </div>
       <p className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-3">
         <span>
-          <span className="mr-1 inline-block h-2 w-2 rounded-full bg-[var(--ok)] align-middle" />
+          <span className="mr-1 inline-block h-2 w-2 bg-[var(--ok)] align-middle" />
           solution path
         </span>
         <span>
@@ -91,7 +91,7 @@ export function SearchTreeView({ tree, position, onSeek, label }: { tree: Search
           abandoned
         </span>
         <span>
-          <span className="mr-1 inline-block h-2 w-2 rounded-full bg-[var(--accent)] align-middle" />
+          <span className="mr-1 inline-block h-2 w-2 bg-[var(--accent)] align-middle" />
           open at the end of the trace
         </span>
         <span>

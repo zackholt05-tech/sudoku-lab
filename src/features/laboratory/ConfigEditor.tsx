@@ -12,7 +12,7 @@ import { Button, IconButton } from '@/components/ui/primitives';
 import { IconClose } from '@/components/ui/icons';
 import { BUDGET_LIMITS, BUDGET_TEXT, type Budgets, type LaneConfig, MAX_LANES, laneProblem, newLane } from './experiment';
 
-const field = 'h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg';
+const field = 'h-8 border border-line bg-panel px-2 text-[13px] text-fg';
 
 export const FAMILY_TEXT: Record<Family, string> = {
   csp: 'Constraint search',
@@ -24,7 +24,8 @@ export const FAMILY_TEXT: Record<Family, string> = {
 
 const FAMILY_ORDER: Family[] = ['csp', 'exact-cover', 'sat', 'logic', 'hybrid'];
 
-export const LANE_COLOR = ['var(--viz-cat-1)', 'var(--viz-cat-2)', 'var(--viz-cat-3)', 'var(--viz-cat-4)'];
+/** Run colours: three hues that stay apart under colour-vision deficiency, then neutral platinum (no orange). */
+export const LANE_COLOR = ['var(--viz-cat-1)', 'var(--viz-cat-5)', 'var(--viz-cat-4)', 'var(--accent)'];
 
 function parseIntField(s: string): number {
   return /^\s*\d+\s*$/.test(s) ? Number(s) : NaN;
@@ -35,9 +36,9 @@ export function LaneEditor({ lane, index, onChange, onRemove, disabled }: { lane
   const a = ALGORITHM_BY_ID[lane.algorithmId];
   const problem = laneProblem(lane);
   return (
-    <fieldset className="min-w-0 space-y-2 rounded-md border border-line p-3" disabled={disabled}>
+    <fieldset className="min-w-0 space-y-2 border border-line p-3" disabled={disabled}>
       <legend className="flex items-center gap-2 px-1 text-[12px] text-fg-2">
-        <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: LANE_COLOR[index] }} />
+        <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: LANE_COLOR[index] }} />
         Run {index + 1}
       </legend>
       <div className="flex items-start gap-2">

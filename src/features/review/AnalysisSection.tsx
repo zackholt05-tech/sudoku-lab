@@ -95,7 +95,7 @@ export function AnalysisSection({ point, result, running, highlighted, onHighlig
         <p className="text-fg-3">No deductions are listed for a board without a valid completion.</p>
       )}
       {result.stall ? (
-        <div className="rounded-md border border-line px-3 py-2">
+        <div className="border border-line px-3 py-2">
           <div className="label-instrument mb-1">Long gap</div>
           <p className="text-fg-2">
             {fmtMs(result.stall.gapMs)} of active time before this action ({fmtMs(result.stall.excessMs)} beyond the threshold).{' '}
@@ -123,7 +123,7 @@ function DeductionItem({ d, active, onToggle, label }: { d: RankedDeduction; act
         type="button"
         aria-pressed={active}
         onClick={() => onToggle(active ? null : d)}
-        className="shrink-0 rounded-md border border-line px-2 py-0.5 text-[12px] text-fg-2 hover:text-fg aria-pressed:border-accent aria-pressed:text-fg"
+        className="shrink-0 border border-line px-2 py-0.5 text-[12px] text-fg-2 hover:text-fg aria-pressed:border-accent aria-pressed:text-fg"
       >
         {active ? 'Hide' : label}
       </button>

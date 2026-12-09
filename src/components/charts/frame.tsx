@@ -114,7 +114,7 @@ export function ChartTooltip({ x, y, containerWidth, children }: { x: number; y:
   return (
     <div
       role="status"
-      className="pointer-events-none absolute z-10 min-w-36 rounded-md border border-line bg-elevated px-2.5 py-2 text-[12px] shadow-lg"
+      className="pointer-events-none absolute z-10 min-w-36 border border-line bg-elevated px-2.5 py-2 text-[12px] shadow-lg"
       style={{ left, top: y, transform: `translate(${x > containerWidth - 180 ? '-100%' : '0'}, -50%)` }}
     >
       {children}
@@ -126,7 +126,7 @@ export function ChartTooltip({ x, y, containerWidth, children }: { x: number; y:
 export function TipRow({ value, label, color }: { value: ReactNode; label: ReactNode; color?: string }) {
   return (
     <div className="flex items-center gap-2 leading-5">
-      {color ? <span aria-hidden className="inline-block h-0.5 w-3 rounded" style={{ background: color }} /> : null}
+      {color ? <span aria-hidden className="inline-block h-0.5 w-3" style={{ background: color }} /> : null}
       <span className="font-medium text-fg num-tabular">{value}</span>
       <span className="text-fg-3">{label}</span>
     </div>
@@ -142,7 +142,7 @@ export interface Column<R> {
 
 export function DataTable<R>({ columns, rows, caption, rowKey, onRow }: { columns: Column<R>[]; rows: R[]; caption: string; rowKey: (r: R) => string; onRow?: (r: R) => void }) {
   return (
-    <div className="relative max-h-80 overflow-auto rounded-md border border-line">
+    <div className="relative max-h-80 overflow-auto border border-line">
       <table className="w-full border-collapse text-[12px]">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 bg-elevated">
@@ -194,14 +194,14 @@ export function ChartCard({
 }) {
   const [showTable, setShowTable] = useState(false);
   return (
-    <section aria-label={title} className={cx('min-w-0 rounded-lg border border-line bg-panel', className)}>
+    <section aria-label={title} className={cx('min-w-0 border border-line bg-panel', className)}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-4 py-2.5">
         <h3 className="label-instrument">{title}</h3>
-        {meta ? <span className="font-mono text-[11px] text-fg-3">{meta}</span> : null}
+        {meta ? <span className="text-[12px] text-fg-3 num-tabular">{meta}</span> : null}
         <span className="flex-1" />
         {controls}
         {table ? (
-          <button type="button" onClick={() => setShowTable((v) => !v)} aria-pressed={showTable} className="rounded px-1.5 py-0.5 text-[11px] text-fg-3 hover:text-fg">
+          <button type="button" onClick={() => setShowTable((v) => !v)} aria-pressed={showTable} className="px-1.5 py-0.5 text-[11px] text-fg-3 hover:text-fg">
             {showTable ? 'Chart' : 'Table'}
           </button>
         ) : null}
@@ -241,8 +241,8 @@ export const LABEL_COLOR: Record<string, string> = {
   expert: 'var(--viz-ord-4)',
 };
 /** Secondary encoding for difficulty in scatter plots. */
-export const LABEL_SHAPE: Record<string, 'circle' | 'square' | 'triangle' | 'diamond'> = {
-  easy: 'circle',
+export const LABEL_SHAPE: Record<string, 'plus' | 'square' | 'triangle' | 'diamond'> = {
+  easy: 'plus',
   medium: 'square',
   hard: 'triangle',
   expert: 'diamond',
@@ -252,7 +252,11 @@ export function Marker({ shape, x, y, r = 4.5, fill }: { shape: keyof typeof SHA
   return <path d={SHAPES[shape](r)} transform={`translate(${x},${y})`} fill={fill} stroke="var(--panel)" strokeWidth={2} paintOrder="stroke" />;
 }
 const SHAPES = {
-  circle: (r: number) => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`,
+  plus: (r: number) => {
+    const a = r * 1.05;
+    const b = r * 0.38;
+    return `M${-b},${-a}h${2 * b}v${a - b}h${a - b}v${2 * b}h${b - a}v${a - b}h${-2 * b}v${b - a}h${b - a}v${-2 * b}h${a - b}z`;
+  },
   square: (r: number) => `M${-r * 0.9},${-r * 0.9}h${r * 1.8}v${r * 1.8}h${-r * 1.8}z`,
   triangle: (r: number) => `M0,${-r * 1.1}L${r * 1.05},${r * 0.75}H${-r * 1.05}z`,
   diamond: (r: number) => `M0,${-r * 1.2}L${r * 1.05},0L0,${r * 1.2}L${-r * 1.05},0z`,

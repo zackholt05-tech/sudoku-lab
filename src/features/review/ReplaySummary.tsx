@@ -33,7 +33,7 @@ export function ReplaySummary({ record, metrics, history, stallMs }: { record: S
     <div className="space-y-3 text-[13px]">
       <div>
         <div className="label-instrument mb-1.5">Time by progression</div>
-        <div className="flex h-2 overflow-hidden rounded-sm" aria-hidden>
+        <div className="flex h-2 overflow-hidden" aria-hidden>
           <span style={{ width: `${(100 * seg.openingMs) / total}%`, background: 'var(--viz-seq-2)' }} />
           <span className="border-l-2 border-panel" style={{ width: `${(100 * seg.middleMs) / total}%`, background: 'var(--viz-seq-4)' }} />
           <span className="border-l-2 border-panel" style={{ width: `${(100 * seg.endMs) / total}%`, background: 'var(--viz-seq-6)' }} />

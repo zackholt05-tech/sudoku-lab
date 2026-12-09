@@ -84,7 +84,7 @@ export function SessionExplorer({ entries, onOpen, onDelete }: { entries: Histor
   );
 
   return (
-    <section aria-labelledby="explorer-h" className="rounded-lg border border-line bg-panel">
+    <section aria-labelledby="explorer-h" className="border border-line bg-panel">
       <header className="flex flex-wrap items-end gap-3 border-b border-line px-4 py-3">
         <h2 id="explorer-h" className="label-instrument mr-auto self-center">
           Sessions
@@ -120,7 +120,7 @@ export function SessionExplorer({ entries, onOpen, onDelete }: { entries: Histor
             <option value="unrated">Unrated</option>
           </select>
         </label>
-        <span className="self-center font-mono text-[12px] text-fg-3 num-tabular" aria-live="polite">
+        <span className="self-center text-[12px] text-fg-3 num-tabular" aria-live="polite">
           {rows.length} of {entries.length}
         </span>
       </header>
@@ -161,12 +161,12 @@ export function SessionExplorer({ entries, onOpen, onDelete }: { entries: Histor
                     <td className="px-3 py-2 whitespace-nowrap">
                       {STATUS[r.status]}
                       {r.attempt > 1 ? <span className="ml-1.5 text-[11px] text-fg-3">attempt {r.attempt}</span> : null}
-                      {r.legacy ? <span className="ml-1.5 rounded-sm border border-line px-1 text-[10px] text-fg-3" title={r.legacy.note}>migrated</span> : null}
+                      {r.legacy ? <span className="ml-1.5 border border-line px-1 text-[10px] text-fg-3" title={r.legacy.note}>migrated</span> : null}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
                       {l ? (
                         <span className="flex items-center gap-1.5">
-                          <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: LABEL_COLOR[l] }} />
+                          <span aria-hidden className="h-2 w-2" style={{ background: LABEL_COLOR[l] }} />
                           {DIFFICULTY_NAME[l]}
                         </span>
                       ) : (
@@ -180,7 +180,7 @@ export function SessionExplorer({ entries, onOpen, onDelete }: { entries: Histor
                     <td className="px-3 py-2 font-mono text-[12px] text-fg-3">{r.puzzle.id.slice(0, 12)}</td>
                     <td className="px-3 py-2 text-right whitespace-nowrap">
                       {r.id === latestActive ? (
-                        <Link href="/" className="mr-3 text-[12px] text-accent underline-offset-2 hover:underline">
+                        <Link href="/play/" className="mr-3 text-[12px] text-accent underline-offset-2 hover:underline">
                           Resume
                         </Link>
                       ) : null}

@@ -48,7 +48,7 @@ export function LabBoard({
   for (const e of evidence?.eliminations ?? []) removes.set(e.cell, (removes.get(e.cell) ?? 0) | digitBit(e.digit));
   for (const p of evidence?.placements ?? []) places.set(p.cell, digitBit(p.digit));
   return (
-    <div role="grid" aria-label={label} aria-readonly className="aspect-square w-full rounded-md border-2 border-line-strong bg-panel [container-type:inline-size]">
+    <div role="grid" aria-label={label} aria-readonly className="aspect-square w-full border-2 border-line-strong bg-panel [container-type:inline-size]">
       <div className="flex h-full w-full flex-col">
         {Array.from({ length: 9 }, (_, r) => (
           <div role="row" key={r} className="grid min-h-0 flex-1 grid-cols-9">
@@ -99,7 +99,7 @@ export function LabBoard({
                         return (
                           <span
                             key={d}
-                            className={`flex items-center justify-center font-mono leading-none ${struck ? 'text-err line-through' : placed ? 'rounded-sm font-semibold text-ok outline outline-1 outline-[var(--ok)]' : 'text-fg-3'}`}
+                            className={`flex items-center justify-center font-mono leading-none ${struck ? 'text-err line-through' : placed ? 'font-semibold text-ok outline outline-1 outline-[var(--ok)]' : 'text-fg-3'}`}
                             style={{ fontSize: 'max(7px, 2.6cqi)', opacity: mask & bit ? 1 : 0 }}
                           >
                             {d}
@@ -108,7 +108,7 @@ export function LabBoard({
                       })}
                     </span>
                   )}
-                  {player ? <span aria-hidden className="absolute bottom-[8%] left-1/2 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[var(--entered)]" /> : null}
+                  {player ? <span aria-hidden className="absolute bottom-[8%] left-1/2 h-[3px] w-[3px] -translate-x-1/2 bg-[var(--entered)]" /> : null}
                 </div>
               );
             })}

@@ -40,10 +40,10 @@ export function HintPanel({
   revealCell: number | null;
 }) {
   return (
-    <section aria-label="Hint" className="rounded-lg border border-line bg-panel">
+    <section aria-label="Hint" className="border border-line bg-panel">
       <header className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <h2 className="label-instrument">Hint</h2>
-        <button type="button" onClick={onClose} aria-label="Close hint (Esc)" className="rounded p-1 text-fg-3 hover:text-fg">
+        <button type="button" onClick={onClose} aria-label="Close hint (Esc)" className="p-1 text-fg-3 hover:text-fg">
           <IconClose size={16} />
         </button>
       </header>
@@ -84,7 +84,7 @@ function HintBody({
       <div className="space-y-2">
         <p className="font-medium text-err">No hint while the board is inconsistent.</p>
         <p className="text-fg-2">{r.reason}</p>
-        {r.cells.length ? <p className="font-mono text-xs text-fg-3">Involved: {r.cells.map(cellLabel).join(', ')}</p> : null}
+        {r.cells.length ? <p className="text-xs text-fg-3">Involved: {r.cells.map(cellLabel).join(', ')}</p> : null}
         <p className="text-fg-3">Fix or undo the conflicting digits, then ask again.</p>
       </div>
     );
@@ -94,7 +94,7 @@ function HintBody({
       <div className="space-y-3">
         <p className="text-fg">No supported technique finds the next placement from here.</p>
         <p className="text-fg-3">{r.reason} This is a limit of the current rule set, not proof that no logical step exists.</p>
-        <div className="rounded-md border border-warn/40 bg-warn-surface p-3">
+        <div className="border border-warn/40 bg-warn-surface p-3">
           <p className="text-[13px] text-fg-2">
             Revealing a digit uses the stored solution, not a deduction, and marks this game as assisted.
           </p>
@@ -121,7 +121,7 @@ function HintBody({
                 onClick={() => onStep(i)}
                 aria-current={active ? 'step' : undefined}
                 className={cx(
-                  'w-full rounded-md border px-3 py-2 text-left transition-colors',
+                  'w-full border px-3 py-2 text-left transition-colors',
                   active ? 'border-accent/60 bg-accent-surface' : 'border-line hover:border-line-strong',
                 )}
               >
@@ -130,7 +130,7 @@ function HintBody({
                     <span className="mr-2 font-mono text-xs text-fg-3">{String(i + 1).padStart(2, '0')}</span>
                     {info.name}
                   </span>
-                  <span className="font-mono text-[11px] text-fg-3">tier {info.tier}</span>
+                  <span className="text-[12px] text-fg-3">tier {info.tier}</span>
                 </span>
                 <span className="mt-1 block text-[13px] text-fg-2">{d.explanation}</span>
               </button>

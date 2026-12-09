@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PlayScreen } from '@/features/play/PlayScreen';
+import { LandingScreen } from '@/features/landing/LandingScreen';
 
-export const metadata: Metadata = { title: 'Play' };
+export const metadata: Metadata = { title: { absolute: 'Sudoku Lab' } };
 
-export default function PlayPage() {
-  return <PlayScreen />;
+export default function LandingPage() {
+  return <LandingScreen />;
 }

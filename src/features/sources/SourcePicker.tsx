@@ -15,7 +15,7 @@ import { FIXTURE_NAMES, FIXTURE_TITLES, type FixtureName } from './fixtures';
 import type { SourceSpec } from './spec';
 
 type Tab = 'session' | 'current' | 'fixture' | 'golden' | 'seed' | 'import';
-const field = 'h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg';
+const field = 'h-8 border border-line bg-panel px-2 text-[13px] text-fg';
 
 export function SourcePicker({
   spec,

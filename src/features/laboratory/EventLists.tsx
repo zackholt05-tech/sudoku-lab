@@ -32,7 +32,7 @@ export function EventWindow({ trace, position, family, onSeek }: { trace: Trace;
         <button
           type="button"
           onClick={() => onSeek(i + 1)}
-          className={cx('flex w-full gap-2 rounded px-1.5 py-0.5 text-left text-[12px] hover:bg-elevated', !done && 'opacity-45', i === position - 1 && 'bg-elevated')}
+          className={cx('flex w-full gap-2 px-1.5 py-0.5 text-left text-[12px] hover:bg-elevated', !done && 'opacity-45', i === position - 1 && 'bg-elevated')}
         >
           <span className="w-14 shrink-0 text-right font-mono text-fg-3 num-tabular">{i + 1}</span>
           <span className={cx('shrink-0 font-mono', TONE_CLASS[eventTone(e.kind)])}>{'·'.repeat(Math.min(e.depth, 1))}</span>
@@ -68,7 +68,7 @@ export function DeductionList({ trace, index, position, onSeek }: { trace: Trace
             <button
               type="button"
               onClick={() => onSeek(ev + 1)}
-              className={cx('flex w-full gap-2 rounded px-1.5 py-0.5 text-left text-[12px] hover:bg-elevated', k === current && 'bg-elevated', ev >= position && 'opacity-45')}
+              className={cx('flex w-full gap-2 px-1.5 py-0.5 text-left text-[12px] hover:bg-elevated', k === current && 'bg-elevated', ev >= position && 'opacity-45')}
             >
               <span className="w-8 shrink-0 text-right font-mono text-fg-3 num-tabular">{k + 1}</span>
               <span className="min-w-0 text-fg-2">{describeEvent(trace, e, 'logic')}</span>

@@ -31,7 +31,7 @@ export function InformationScreen() {
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-4 px-4 py-5 sm:px-6">
       <div>
-        <h1 className="font-display text-xl font-light text-fg">Information</h1>
+        <h1 className="font-display text-[22px] font-medium tracking-[-0.01em] text-fg">Information</h1>
         <p className="text-[13px] text-fg-3">Candidates and local uncertainty for any board state.</p>
       </div>
       <Suspense fallback={<LoadingState label="Loading…" />}>
@@ -172,7 +172,7 @@ function Workbench({ source }: { source: LoadedSource }) {
         <div className="min-w-0 space-y-3">
           <label className="flex items-center gap-2 text-[13px] text-fg-2">
             Layer
-            <select className="h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg" value={layer} onChange={(e) => setLayer(e.target.value as Layer)}>
+            <select className="h-8 border border-line bg-panel px-2 text-[13px] text-fg" value={layer} onChange={(e) => setLayer(e.target.value as Layer)}>
               {layers.map((l) => (
                 <option key={l} value={l}>
                   {LAYER_TEXT[l]}

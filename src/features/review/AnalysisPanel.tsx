@@ -85,7 +85,7 @@ export function AnalysisPanel({ a }: { a: SessionAnalysis }) {
                   </th>
                   <td className="py-0.5">
                     <span className="flex items-center gap-2">
-                      <span className="h-2 rounded-r-[3px]" style={{ width: `${(70 * n) / maxN}%`, background: 'var(--viz-cat-1)' }} aria-hidden />
+                      <span className="h-2" style={{ width: `${(70 * n) / maxN}%`, background: 'var(--viz-line)' }} aria-hidden />
                       <span className="font-mono text-fg num-tabular">{n}</span>
                     </span>
                   </td>

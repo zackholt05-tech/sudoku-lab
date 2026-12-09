@@ -194,7 +194,7 @@ export function SettingsDialog() {
                   const v = Number(e.target.value);
                   if (Number.isFinite(v) && v >= 3 && v <= 600) setPrefs({ stallThresholdSec: Math.round(v) });
                 }}
-                className="h-9 w-20 rounded-md border border-line bg-canvas px-2 text-right font-mono text-sm"
+                className="h-9 w-20 border border-line bg-canvas px-2 text-right font-mono text-sm"
               />
               <span className="font-mono text-xs text-fg-3">s</span>
             </span>

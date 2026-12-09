@@ -22,7 +22,7 @@ test('music and input sounds are opt-in, start from a gesture, and switch tracks
   });
   const contexts = () => page.evaluate(() => (window as unknown as { __contexts: AudioContext[] }).__contexts.map((c) => c.state));
 
-  await page.goto('/');
+  await page.goto('/play/');
   await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
   // Silent by default: Tone is not even loaded.
   expect(await contexts()).toEqual([]);

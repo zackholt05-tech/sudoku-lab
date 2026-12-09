@@ -62,7 +62,7 @@ test.describe('Information', () => {
 
   test('reading the current game leaves Play untouched', async ({ context }) => {
     const play = await context.newPage();
-    await play.goto('/');
+    await play.goto('/play/');
     const grid = play.getByRole('grid', { name: /Sudoku board/ });
     await expect(grid).toBeVisible({ timeout: 15_000 });
     await grid.getByRole('gridcell', { name: /, empty$/ }).first().click();

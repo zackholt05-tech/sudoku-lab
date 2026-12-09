@@ -106,7 +106,7 @@ export function InfoBoard({ view, layer, selected, onSelect, highlight, label }:
       aria-label={label}
       aria-readonly
       onKeyDown={onKey}
-      className="aspect-square w-full rounded-md border-2 border-line-strong bg-panel [container-type:inline-size]"
+      className="aspect-square w-full border-2 border-line-strong bg-panel [container-type:inline-size]"
     >
       <div className="flex h-full w-full flex-col">
         {Array.from({ length: 9 }, (_, r) => (

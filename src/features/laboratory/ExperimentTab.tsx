@@ -129,7 +129,7 @@ export function ExperimentTab({
             <ol aria-label="Run status" className="space-y-1">
               {exp.states.map((s, i) => (
                 <li key={exp.lanes[i].key} className="flex flex-wrap items-center gap-2 text-[12px]">
-                  <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: LANE_COLOR[i] }} />
+                  <span aria-hidden className="inline-block h-2 w-2" style={{ background: LANE_COLOR[i] }} />
                   <span className="text-fg-2">
                     Run {i + 1} · {laneLabel(exp.lanes[i])}:
                   </span>

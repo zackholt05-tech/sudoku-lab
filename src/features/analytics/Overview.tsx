@@ -17,7 +17,7 @@ export type WindowN = (typeof WINDOWS)[number];
 
 export function Overview({ totals: t, rows, window, onWindow }: { totals: Totals; rows: CohortRow[]; window: WindowN; onWindow: (n: WindowN) => void }) {
   return (
-    <section aria-labelledby="overview-h" className="rounded-lg border border-line bg-panel">
+    <section aria-labelledby="overview-h" className="border border-line bg-panel">
       <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-2.5">
         <h2 id="overview-h" className="label-instrument">
           Overview
@@ -69,10 +69,10 @@ export function Overview({ totals: t, rows, window, onWindow }: { totals: Totals
                 <tr key={r.cohort} className="border-t border-line">
                   <th scope="row" className="px-4 py-2 text-left font-normal">
                     <span className="flex items-center gap-2">
-                      <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: LABEL_COLOR[r.label] }} />
+                      <span aria-hidden className="h-2.5 w-2.5" style={{ background: LABEL_COLOR[r.label] }} />
                       <span className="text-fg">{DIFFICULTY_NAME[r.label]}</span>
                       <span className="font-mono text-[11px] text-fg-3">{r.ratingVersion}</span>
-                      {r.stats.n < SMALL_N ? <span className="rounded-sm border border-line px-1 text-[10px] text-fg-3">exploratory</span> : null}
+                      {r.stats.n < SMALL_N ? <span className="border border-line px-1 text-[10px] text-fg-3">exploratory</span> : null}
                     </span>
                   </th>
                   <Td>{r.stats.n}</Td>

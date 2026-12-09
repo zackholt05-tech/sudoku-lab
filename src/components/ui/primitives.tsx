@@ -1,11 +1,14 @@
 /**
  * Small shared UI primitives: Button, IconButton, SegmentedControl, Switch,
  * Kbd, Metric and the empty/loading/error states. Styling follows the
- * instrument aesthetic: flat surfaces, thin borders, 4–8px radii.
+ * instrument aesthetic: flat surfaces, thin borders, square corners. The
+ * primary action wears the polished-silver finish; selected controls the
+ * brushed finish.
  */
 'use client';
 
 import { type ButtonHTMLAttributes, type ReactNode, forwardRef, useId } from 'react';
+import { DotLoader } from '@/components/fx/DotLoader';
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 export { cx };
@@ -13,7 +16,7 @@ export { cx };
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink border-accent hover:brightness-110',
+  primary: 'metal-polished',
   secondary: 'bg-panel text-fg border-line hover:border-line-strong',
   ghost: 'bg-transparent text-fg-2 border-transparent hover:text-fg hover:bg-elevated',
   danger: 'bg-err-surface text-err border-err/40 hover:border-err',
@@ -26,7 +29,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
         ref={ref}
         type={type}
         className={cx(
-          'inline-flex items-center justify-center gap-2 rounded-md border font-medium transition-colors disabled:opacity-45',
+          'inline-flex items-center justify-center gap-2 border font-medium transition-colors disabled:opacity-45',
           size === 'sm' ? 'h-8 px-2.5 text-[13px]' : 'h-10 px-3.5 text-sm',
           VARIANT[variant],
           className,
@@ -47,8 +50,8 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
         title={label}
         aria-pressed={pressed}
         className={cx(
-          'inline-flex h-10 min-w-10 items-center justify-center rounded-md border border-transparent text-fg-2 transition-colors hover:bg-elevated hover:text-fg disabled:opacity-40',
-          pressed && 'border-accent/50 bg-accent-surface text-accent',
+          'inline-flex h-10 min-w-10 items-center justify-center border border-transparent text-fg-2 transition-colors hover:bg-elevated hover:text-fg disabled:opacity-40',
+          pressed && 'border-line-strong bg-accent-surface text-accent',
           className,
         )}
         {...rest}
@@ -73,7 +76,7 @@ export function SegmentedControl<T extends string>({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md border border-line bg-panel p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex border border-line bg-panel p-0.5">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -85,9 +88,9 @@ export function SegmentedControl<T extends string>({
             disabled={o.disabled}
             onClick={() => onChange(o.value)}
             className={cx(
-              'rounded-[4px] px-3 transition-colors disabled:opacity-40',
+              'px-3 transition-colors disabled:opacity-40',
               size === 'sm' ? 'h-7 text-[13px]' : 'h-9 text-sm',
-              active ? 'bg-elevated text-fg shadow-[inset_0_0_0_1px_var(--line-strong)]' : 'text-fg-2 hover:text-fg',
+              active ? 'metal-control font-medium' : 'text-fg-2 hover:bg-elevated hover:text-fg',
             )}
           >
             {o.label}
@@ -126,14 +129,14 @@ export function Switch({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cx(
-          'relative mt-0.5 h-6 w-10 shrink-0 rounded-full border transition-colors disabled:opacity-40',
-          checked ? 'border-accent bg-accent' : 'border-line-strong bg-elevated',
+          'relative mt-0.5 h-6 w-10 shrink-0 border transition-colors disabled:opacity-40',
+          checked ? 'metal-control border-[var(--metal-edge)]' : 'border-line-strong bg-elevated',
         )}
       >
         <span
           className={cx(
-            'absolute top-[3px] h-4 w-4 rounded-full transition-transform',
-            checked ? 'translate-x-[19px] bg-accent-ink' : 'translate-x-[3px] bg-fg-2',
+            'absolute top-[3px] h-4 w-4 transition-transform',
+            checked ? 'translate-x-[19px] bg-[var(--metal-control-ink)]' : 'translate-x-[3px] bg-fg-2',
           )}
         />
       </button>
@@ -142,7 +145,7 @@ export function Switch({
 }
 
 export const Kbd = ({ children }: { children: ReactNode }) => (
-  <kbd className="inline-flex min-w-[1.6em] items-center justify-center rounded-sm border border-line bg-elevated px-1 font-mono text-[11px] text-fg-2">
+  <kbd className="inline-flex min-w-[1.6em] items-center justify-center border border-line bg-elevated px-1 font-mono text-[11px] text-fg-2">
     {children}
   </kbd>
 );
@@ -163,7 +166,7 @@ export function Metric({ label, value, unit, hint }: { label: string; value: Rea
 
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-start gap-2 rounded-lg border border-dashed border-line p-6">
+    <div className="flex flex-col items-start gap-2 border border-dashed border-line p-6">
       <div className="text-sm font-medium text-fg">{title}</div>
       {children ? <div className="max-w-prose text-sm text-fg-3">{children}</div> : null}
       {action}
@@ -174,7 +177,7 @@ export function EmptyState({ title, children, action }: { title: string; childre
 export function LoadingState({ label }: { label: string }) {
   return (
     <div role="status" className="flex items-center gap-3 text-sm text-fg-3">
-      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden />
+      <DotLoader />
       {label}
     </div>
   );
@@ -182,7 +185,7 @@ export function LoadingState({ label }: { label: string }) {
 
 export function ErrorState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div role="alert" className="rounded-lg border border-err/40 bg-err-surface p-4">
+    <div role="alert" className="border border-err/40 bg-err-surface p-4">
       <div className="text-sm font-medium text-err">{title}</div>
       {children ? <div className="mt-1 text-sm text-fg-2">{children}</div> : null}
       {action ? <div className="mt-3">{action}</div> : null}
@@ -194,7 +197,7 @@ export function ErrorState({ title, children, action }: { title: string; childre
 export function Panel({ title, actions, children, className }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
   const id = useId();
   return (
-    <section aria-labelledby={title ? id : undefined} className={cx('rounded-lg border border-line bg-panel', className)}>
+    <section aria-labelledby={title ? id : undefined} className={cx('border border-line bg-panel', className)}>
       {title || actions ? (
         <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
           <h2 id={id} className="label-instrument">

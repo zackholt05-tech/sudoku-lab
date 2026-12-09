@@ -78,7 +78,7 @@ export function BoardHeatmap({
                 y={rowOf(i) * cs + 1}
                 width={cs - 2}
                 height={cs - 2}
-                rx={2}
+                rx={0}
                 fill={c.value === null ? 'url(#heat-mask)' : q(c.value)}
                 stroke={i === active ? 'var(--accent)' : 'none'}
                 strokeWidth={2}
@@ -123,7 +123,7 @@ function Legend({ lo, hi, q, format, label, empty }: { lo: number; hi: number; q
       <ul className="space-y-1">
         {bins.map((b) => (
           <li key={b.color} className="flex items-center gap-2">
-            <span aria-hidden className="inline-block h-3 w-5 rounded-sm" style={{ background: b.color }} />
+            <span aria-hidden className="inline-block h-3 w-5" style={{ background: b.color }} />
             <span className="font-mono text-fg-2 num-tabular">
               {format(Math.max(lo, b.extent[0]))}–{format(Math.min(hi, b.extent[1]))}
             </span>
@@ -131,7 +131,7 @@ function Legend({ lo, hi, q, format, label, empty }: { lo: number; hi: number; q
         ))}
         <li className="flex items-center gap-2">
           <svg width={20} height={12} aria-hidden>
-            <rect width={20} height={12} rx={2} fill="url(#heat-mask)" />
+            <rect width={20} height={12} fill="url(#heat-mask)" />
           </svg>
           <span className="text-fg-3">never eligible / no data</span>
         </li>

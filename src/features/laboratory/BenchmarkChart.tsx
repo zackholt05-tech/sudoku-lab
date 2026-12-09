@@ -81,11 +81,12 @@ export function BenchmarkChart({ records, pooled, labels, budgetMs, resolutionMs
                   const cx = x(done ? Math.max(lo, r.elapsedComputeMs) : budgetMs);
                   const cy = y + 6 + jitter(r.sequence) * 7;
                   return done ? (
-                    <circle
+                    <rect
                       key={r.sequence}
-                      cx={cx}
-                      cy={cy}
-                      r={3}
+                      x={cx - 2.75}
+                      y={cy - 2.75}
+                      width={5.5}
+                      height={5.5}
                       fill={LANE_COLOR[ci]}
                       fillOpacity={0.75}
                       stroke="var(--panel)"
@@ -112,7 +113,7 @@ export function BenchmarkChart({ records, pooled, labels, budgetMs, resolutionMs
         </svg>
       ) : null}
       {hover ? (
-        <div role="status" className="pointer-events-none absolute top-0 right-0 rounded-md border border-line bg-elevated px-2.5 py-1.5 text-[11px] text-fg-2 shadow">
+        <div role="status" className="pointer-events-none absolute top-0 right-0 border border-line bg-elevated px-2.5 py-1.5 text-[11px] text-fg-2 shadow">
           <div className="font-mono text-fg">{fmtTime(hover.elapsedComputeMs)} ms</div>
           <div>
             {labels[hover.configIndex]} · {hover.puzzleLabel}

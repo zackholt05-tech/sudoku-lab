@@ -23,7 +23,7 @@ export function Comparison({ runs }: { runs: LaneResult[] }) {
   const anyIncomparable = rows.some((r) => r.cells.some((c) => c.value !== null && !c.comparable && r.cells.some((o) => o.comparable && o.value !== null)));
   return (
     <div className="space-y-2">
-      <div className="max-w-full overflow-x-auto rounded-md border border-line">
+      <div className="max-w-full overflow-x-auto border border-line">
         <table className="w-full border-collapse text-[12px]">
           <caption className="sr-only">Results of each run</caption>
           <thead className="bg-elevated">
@@ -33,7 +33,7 @@ export function Comparison({ runs }: { runs: LaneResult[] }) {
               </th>
               {runs.map((r, i) => (
                 <th key={r.lane.key} scope="col" className="px-2.5 py-1.5 text-right font-medium whitespace-nowrap text-fg-2">
-                  <span aria-hidden className="mr-1.5 inline-block h-2 w-2 rounded-full align-middle" style={{ background: LANE_COLOR[i] }} />
+                  <span aria-hidden className="mr-1.5 inline-block h-2 w-2 align-middle" style={{ background: LANE_COLOR[i] }} />
                   Run {i + 1} · {ALGORITHM_BY_ID[r.lane.algorithmId]?.name ?? r.lane.algorithmId}
                 </th>
               ))}

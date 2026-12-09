@@ -52,9 +52,9 @@ export function TrendSection({ rows, window, onOpen }: { rows: CohortRow[]; wind
           {series.map(({ row, points }) => (
             <figure key={row.cohort}>
               <figcaption className="mb-1 flex items-center gap-2 text-[12px] text-fg-2">
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: LABEL_COLOR[row.label] }} />
+                <span aria-hidden className="h-2.5 w-2.5" style={{ background: LABEL_COLOR[row.label] }} />
                 {DIFFICULTY_NAME[row.label]}
-                <span className="font-mono text-[11px] text-fg-3">
+                <span className="text-[12px] text-fg-3 num-tabular">
                   {row.ratingVersion} · n={points.length}
                 </span>
               </figcaption>

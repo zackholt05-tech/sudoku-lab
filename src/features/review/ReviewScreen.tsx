@@ -18,7 +18,7 @@ export function ReviewScreen() {
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-4 px-4 py-5 sm:px-6">
       <div>
-        <h1 className="font-display text-xl font-light text-fg">Review</h1>
+        <h1 className="font-display text-[22px] font-medium tracking-[-0.01em] text-fg">Review</h1>
         <p className="text-[13px] text-fg-3">Replay any stored game event by event.</p>
       </div>
       <Suspense fallback={<LoadingState label="Loading…" />}>
@@ -66,7 +66,7 @@ function ReviewBody() {
           }}
         />
       ) : (
-        <EmptyState title="No sessions stored yet" action={<Link href="/" className="text-sm text-accent underline-offset-2 hover:underline">Play a puzzle</Link>}>
+        <EmptyState title="No sessions stored yet" action={<Link href="/play/" className="text-sm text-accent underline-offset-2 hover:underline">Play a puzzle</Link>}>
           Every game you play is recorded on this device as a sequence of events. Once you have played, each session can be replayed here move by move.
           {legacy ? ' Sudoku Space kept only summary statistics, so games from before the migration cannot be replayed.' : ''}
         </EmptyState>

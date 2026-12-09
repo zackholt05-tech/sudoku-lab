@@ -18,7 +18,7 @@ import { BenchmarkChart, fmtTime } from './BenchmarkChart';
 import { LANE_COLOR } from './ConfigEditor';
 import { comparisonRows } from './experiment';
 
-const field = 'h-8 rounded-md border border-line bg-panel px-2 text-[13px] text-fg';
+const field = 'h-8 border border-line bg-panel px-2 text-[13px] text-fg';
 
 export interface Finished {
   spec: BenchmarkSpec;
@@ -115,7 +115,7 @@ export function BenchmarkResults({ result }: { result: Finished }) {
                 header: 'Configuration',
                 cell: (x) => (
                   <span className="flex items-center gap-1.5">
-                    <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: LANE_COLOR[x.configIndex] }} />
+                    <span aria-hidden className="inline-block h-2 w-2" style={{ background: LANE_COLOR[x.configIndex] }} />
                     {labels[x.configIndex]}
                   </span>
                 ),

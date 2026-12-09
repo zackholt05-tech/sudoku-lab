@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { storedEvents } from './helpers';
 
 const SOLUTION = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 const NEAR_COMPLETE = '.' + SOLUTION.slice(1, 80) + '.';
 
 test.describe('Play', () => {
   test('generates a puzzle, records moves, and resumes after reload', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
     const grid = page.getByRole('grid', { name: /Sudoku board/ });
     await expect(grid).toBeVisible({ timeout: 15_000 });
     const empty = grid.getByRole('gridcell', { name: /, empty$/ }).first();
@@ -15,6 +16,9 @@ test.describe('Play', () => {
     await page.keyboard.press('3');
     await page.keyboard.press('5');
     await expect(grid.getByRole('gridcell', { name: `${label}, notes 3 5` })).toBeVisible();
+    // Writes are asynchronous: reload only once both note toggles are stored, as a reload a few
+    // milliseconds after a keystroke can legitimately cut off that last write.
+    await expect.poll(async () => (await storedEvents(page)).events.filter((e) => e.kind === 'note_toggle').length).toBeGreaterThanOrEqual(2);
 
     await page.reload();
     await expect(page.getByRole('grid', { name: /Sudoku board/ }).getByRole('gridcell', { name: `${label}, notes 3 5` })).toBeVisible({
@@ -23,7 +27,7 @@ test.describe('Play', () => {
   });
 
   test('explains a hint before applying it', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
     await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /^Hint/ }).click();
     const panel = page.getByRole('region', { name: 'Hint' });
@@ -36,7 +40,7 @@ test.describe('Play', () => {
   });
 
   test('imports a puzzle and completes it', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/play/');
     await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'New game' }).first().click();
     const dialog = page.getByRole('dialog', { name: 'New game' });

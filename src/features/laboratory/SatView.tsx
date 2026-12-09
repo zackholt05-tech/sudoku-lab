@@ -38,7 +38,7 @@ export function SatView({ values, display, fixed, level, clauses }: { values: Ui
           </div>
         ))}
       </dl>
-      <div className="grid aspect-square w-full max-w-[420px] grid-cols-9 gap-px rounded-sm border border-line-strong bg-line" role="img" aria-label={`SAT variables: ${trues} true, ${falses} false in open cells, ${open} unassigned`}>
+      <div className="grid aspect-square w-full max-w-[420px] grid-cols-9 gap-px border border-line-strong bg-line" role="img" aria-label={`SAT variables: ${trues} true, ${falses} false in open cells, ${open} unassigned`}>
         {Array.from({ length: 81 }, (_, i) => (
           <div key={i} className="grid grid-cols-3 grid-rows-3 gap-[1px] bg-panel p-[6%]" title={values[i] ? `${cellLabel(i)} = ${values[i]}` : `${cellLabel(i)}: unassigned ${maskDigits(display[i]).join(' ') || 'none'}`}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
@@ -48,7 +48,7 @@ export function SatView({ values, display, fixed, level, clauses }: { values: Ui
               return (
                 <span
                   key={d}
-                  className="rounded-[1px]"
+                  
                   style={{
                     background: isTrue ? (fixed[i] ? 'var(--given)' : 'var(--ok)') : undefined,
                     border: unassigned ? '1px solid var(--line-strong)' : undefined,

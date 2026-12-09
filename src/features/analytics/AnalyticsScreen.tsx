@@ -14,6 +14,7 @@ import { Button, EmptyState, ErrorState, LoadingState } from '@/components/ui/pr
 import { downloadText, toCsv } from '@/lib/download';
 import { useHistory } from '@/features/history/useHistory';
 import { HistoryNotices } from '@/features/history/HistoryNotices';
+import { ActivitySection } from './ActivitySection';
 import { CharacteristicsSection } from './CharacteristicsSection';
 import { type AnalyticsFilter, DEFAULT_FILTER, cohortRows, exportRows, toHistoryFilter, totals } from './derive';
 import { FilterBar } from './FilterBar';
@@ -79,7 +80,7 @@ export function AnalyticsScreen() {
     return (
       <Shell>
         <HistoryNotices unreadable={unreadable} legacy={legacy} />
-        <EmptyState title="No solve history yet" action={<Link href="/" className="text-sm text-accent underline-offset-2 hover:underline">Play a puzzle</Link>}>
+        <EmptyState title="No solve history yet" action={<Link href="/play/" className="text-sm text-accent underline-offset-2 hover:underline">Play a puzzle</Link>}>
           Analytics is built from the games you play on this device. After your first completion you will see solve time, accuracy, move latency, stalls and where
           on the board you spent your time. Personal bests and trends appear once you have completed unassisted, first-attempt games.
         </EmptyState>
@@ -105,11 +106,12 @@ export function AnalyticsScreen() {
         {entries.length ? (
           <div className="space-y-6">
             <Overview totals={t} rows={rows} window={window} onWindow={setWindow} />
+            <ActivitySection entries={entries} />
             <TrendSection rows={rows} window={window} onOpen={(id) => open(id)} />
             <SpatialSection entries={entries} />
             <SessionSection entries={entries} stallMs={history.stallMs} onOpen={open} />
             <CharacteristicsSection entries={entries} onOpen={(id) => open(id)} />
-            <p className="font-mono text-[11px] text-fg-3">
+            <p className="text-[12px] text-fg-3 num-tabular">
               Metric definitions: {METRICS_VERSION}, stall threshold {history.stallMs / 1000} s (change it in Settings). Dates are UTC.
             </p>
           </div>
@@ -126,7 +128,7 @@ function Shell({ children, actions }: { children: React.ReactNode; actions?: Rea
     <div className="mx-auto w-full max-w-[1400px] space-y-4 px-4 py-5 sm:px-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-light text-fg">Analytics</h1>
+          <h1 className="font-display text-[22px] font-medium tracking-[-0.01em] text-fg">Analytics</h1>
           <p className="text-[13px] text-fg-3">Measured from the games stored on this device.</p>
         </div>
         {actions}

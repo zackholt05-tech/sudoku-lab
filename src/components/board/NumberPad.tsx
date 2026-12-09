@@ -34,7 +34,7 @@ export function NumberPad({
             onClick={() => onDigit(d)}
             aria-label={`${notesMode ? 'Note' : 'Digit'} ${d}${showRemaining ? `, ${remaining} remaining` : ''}`}
             className={cx(
-              'relative flex h-12 flex-col items-center justify-center rounded-md border transition-colors sm:h-14',
+              'relative flex h-12 flex-col items-center justify-center border transition-colors sm:h-14',
               notesMode ? 'border-accent/40 bg-accent-surface/50' : 'border-line bg-panel',
               'hover:border-line-strong active:bg-elevated disabled:opacity-40',
               remaining === 0 && 'opacity-45',
@@ -73,7 +73,7 @@ export function ToolButton({
       aria-keyshortcuts={shortcut}
       title={shortcut ? `${label} (${shortcut})` : label}
       className={cx(
-        'flex h-12 min-w-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-md border text-[11px] transition-colors disabled:opacity-40',
+        'flex h-12 min-w-12 flex-1 flex-col items-center justify-center gap-0.5 border text-[11px] transition-colors disabled:opacity-40',
         pressed ? 'border-accent/60 bg-accent-surface text-accent' : 'border-line bg-panel text-fg-2 hover:border-line-strong hover:text-fg',
       )}
     >

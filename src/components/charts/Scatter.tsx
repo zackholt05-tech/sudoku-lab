@@ -56,7 +56,7 @@ export function Scatter({ points, xLabel, height = 240, onOpen }: { points: Scat
             <AxisLeft scale={y} width={iw} tickValues={yTicks.ticks} format={(v) => fmtMs(v)} />
             <AxisBottom scale={x} height={ih} ticks={6} format={(v) => (Number.isInteger(v) ? String(v) : v.toFixed(1))} label={xLabel} />
             {points.map((pt, i) => (
-              <Marker key={pt.id} shape={LABEL_SHAPE[pt.label] ?? 'circle'} x={x(pt.x)} y={y(pt.y)} r={i === active ? 6 : 4.5} fill={LABEL_COLOR[pt.label] ?? 'var(--fg-3)'} />
+              <Marker key={pt.id} shape={LABEL_SHAPE[pt.label] ?? 'square'} x={x(pt.x)} y={y(pt.y)} r={i === active ? 6 : 4.5} fill={LABEL_COLOR[pt.label] ?? 'var(--fg-3)'} />
             ))}
             <rect
               width={iw}
@@ -87,7 +87,7 @@ export function Scatter({ points, xLabel, height = 240, onOpen }: { points: Scat
         <ChartTooltip x={M.left + x(p.x)} y={M.top + y(p.y)} containerWidth={width}>
           <TipRow value={fmtMs(p.y)} label="active time" />
           <TipRow value={p.x} label={xLabel} />
-          <div className="mt-1 font-mono text-[10px] text-fg-3">
+          <div className="mt-1 text-[11px] text-fg-3 num-tabular">
             {p.labelName} · {p.date}
           </div>
         </ChartTooltip>
