@@ -23,9 +23,6 @@
 # production
 /build
 
-# generated runtime assets (copied from node_modules at build time)
-/public/ort/
-
 # research pipeline outputs
 /research/.venv*/
 /research/runs/

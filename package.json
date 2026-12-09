@@ -6,9 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "predev": "node scripts/copy-ort-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-ort-assets.mjs",
     "build": "next build",
     "start": "node scripts/serve-static.mjs out",
     "lint": "eslint",
