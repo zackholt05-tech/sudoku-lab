@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated or local-only, never committed:
     "public/ort/**", // ONNX Runtime assets copied from node_modules
+    "research/.venv*/**", // Python environment for the research pipeline
+    "research/dist/**",
     "test-results/**",
     "playwright-report/**",
   ]),

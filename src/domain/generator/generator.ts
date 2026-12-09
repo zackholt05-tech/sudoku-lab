@@ -11,7 +11,7 @@
  * and callers fall back to the rated bank instead of mislabeling.
  */
 
-import { CELLS, type MutableBoard, countFilled } from '../sudoku/core';
+import { type Board, CELLS, type MutableBoard, countFilled } from '../sudoku/core';
 import { mulberry32, shuffle } from '../sudoku/rng';
 import { countSolutions, randomCompleteGrid } from '../sudoku/solve';
 import { type DifficultyLabel, type PuzzleRecord, makePuzzleRecord } from '../sudoku/puzzle';
@@ -44,7 +44,12 @@ export interface GenerateResult {
   attempts: number;
 }
 
-function dig(solution: MutableBoard, order: number[], floor: number, symmetric: boolean): MutableBoard {
+/**
+ * Remove clues from a complete grid in `order`, keeping each removal only if
+ * the puzzle still has exactly one solution, until `floor` clues remain or the
+ * order is exhausted. With `symmetric`, clues go in 180°-rotational pairs.
+ */
+export function digPuzzle(solution: Board, order: readonly number[], floor: number, symmetric: boolean): MutableBoard {
   const puzzle = solution.slice();
   let clues = CELLS;
   for (const i of order) {
@@ -79,7 +84,7 @@ export function generatePuzzle(opts: GenerateOptions): GenerateResult | null {
       Array.from({ length: CELLS }, (_, i) => i),
       rng,
     );
-    const puzzle = dig(solution, order, CLUE_TARGET[opts.target], opts.symmetric ?? false);
+    const puzzle = digPuzzle(solution, order, CLUE_TARGET[opts.target], opts.symmetric ?? false);
     const rating = ratePuzzle(puzzle);
     opts.onAttempt?.(rating, attempt);
     if (rating.label !== opts.target) continue;

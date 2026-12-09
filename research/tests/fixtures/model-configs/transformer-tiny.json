@@ -1,0 +1,7 @@
+{
+  "id": "transformer-tiny",
+  "version": "0.0.1",
+  "description": "Test fixture: a tiny transformer for pipeline and browser tests. Never released.",
+  "arch": { "family": "transformer", "features": "cells-onehot-cand-v1", "width": 16, "layers": 2, "heads": 2, "ff": 32 },
+  "train": { "batch": 32, "maxEpochs": 2, "patience": 5 }
+}

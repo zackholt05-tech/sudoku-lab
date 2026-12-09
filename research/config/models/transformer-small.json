@@ -1,0 +1,7 @@
+{
+  "id": "transformer-small",
+  "version": "0.1.0",
+  "description": "81 cell tokens, learned positions, 3 pre-norm layers of width 96 with 4 heads and feed-forward 384.",
+  "arch": { "family": "transformer", "features": "cells-onehot-cand-v1", "width": 96, "layers": 3, "heads": 4, "ff": 384, "dropout": 0.1 },
+  "train": { "lr": 0.0005 }
+}

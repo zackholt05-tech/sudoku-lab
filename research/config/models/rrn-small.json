@@ -1,0 +1,7 @@
+{
+  "id": "rrn-small",
+  "version": "0.1.0",
+  "description": "Recurrent relational network, width 64, 8 rounds with one shared message function and GRU update, deep supervision.",
+  "arch": { "family": "rrn", "features": "cells-onehot-cand-v1", "width": 64, "rounds": 8 },
+  "train": { "lr": 0.001 }
+}

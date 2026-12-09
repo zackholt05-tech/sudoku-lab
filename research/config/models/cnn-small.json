@@ -1,0 +1,7 @@
+{
+  "id": "cnn-small",
+  "version": "0.1.0",
+  "description": "Four 3x3 convolutions of 64 channels (BatchNorm, ReLU), 1x1 readout per cell. Receptive field 9x9.",
+  "arch": { "family": "cnn", "features": "cells-onehot-cand-v1", "channels": 64, "layers": 4 },
+  "train": { "lr": 0.001 }
+}

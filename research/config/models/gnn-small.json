@@ -1,0 +1,7 @@
+{
+  "id": "gnn-small",
+  "version": "0.1.0",
+  "description": "Constraint-graph network, width 64, 4 message-passing rounds with separate weights, mean aggregation over 20 peers, deep supervision.",
+  "arch": { "family": "gnn", "features": "cells-onehot-cand-v1", "width": 64, "rounds": 4 },
+  "train": { "lr": 0.001 }
+}

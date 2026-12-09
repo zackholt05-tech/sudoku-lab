@@ -1,0 +1,7 @@
+{
+  "id": "gnn-small-onehot",
+  "version": "0.1.0",
+  "description": "Ablation of gnn-small without candidate-mask input features (one-hot values only).",
+  "arch": { "family": "gnn", "features": "cells-onehot-v1", "width": 64, "rounds": 4 },
+  "train": { "lr": 0.001 }
+}

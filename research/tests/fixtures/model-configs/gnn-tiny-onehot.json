@@ -1,0 +1,7 @@
+{
+  "id": "gnn-tiny-onehot",
+  "version": "0.0.1",
+  "description": "Test fixture: a tiny gnn for pipeline and browser tests. Never released.",
+  "arch": { "family": "gnn", "features": "cells-onehot-v1", "width": 16, "rounds": 3 },
+  "train": { "batch": 32, "maxEpochs": 2, "patience": 5 }
+}

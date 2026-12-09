@@ -1,0 +1,14 @@
+{
+  "id": "tiny",
+  "corpus": "tiny",
+  "corpusManifest": "tests/fixtures/tiny/tiny.json",
+  "corpusData": "tests/fixtures/tiny",
+  "modelDir": "tests/fixtures/model-configs",
+  "checkModel": "gnn-tiny",
+  "models": ["mlp-tiny", "cnn-tiny", "gnn-tiny", "rrn-tiny", "transformer-tiny"],
+  "seeds": [0, 1],
+  "ablations": { "models": ["gnn-tiny-onehot"], "seeds": [0] },
+  "policy": { "model": "policy-tiny", "seeds": [0] },
+  "evaluation": { "bootstrap": 50, "eceBins": 15, "transformSeed": 7, "sampleSeed": 0 },
+  "release": "For each model, the seed with the highest validation masked cell accuracy."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "policy-small",
+  "version": "0.1.0",
+  "description": "Masked placement policy for the RL experiment: GNN trunk (width 48, 4 rounds) with action and value heads, trained with PPO.",
+  "arch": { "family": "policy", "features": "cells-onehot-cand-v1", "width": 48, "rounds": 4 },
+  "rl": { "iterations": 400, "episodes": 256 }
+}

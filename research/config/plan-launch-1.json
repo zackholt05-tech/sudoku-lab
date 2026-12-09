@@ -1,0 +1,10 @@
+{
+  "id": "launch-1",
+  "corpus": "launch-1",
+  "models": ["mlp-small", "cnn-small", "gnn-small", "rrn-small", "transformer-small"],
+  "seeds": [0, 1, 2],
+  "ablations": { "models": ["gnn-small-onehot"], "seeds": [0] },
+  "policy": { "model": "policy-small", "seeds": [0] },
+  "evaluation": { "bootstrap": 1000, "eceBins": 15, "transformSeed": 7, "sampleSeed": 0 },
+  "release": "For each model, the seed with the highest validation masked cell accuracy."
+}

@@ -27,9 +27,13 @@
 /public/ort/
 
 # research pipeline outputs
-/research/.venv/
+/research/.venv*/
 /research/runs/
 /research/data/
+/research/dist/
+/research/outputs/
+.pytest_cache/
+*.egg-info/
 __pycache__/
 *.pyc
 

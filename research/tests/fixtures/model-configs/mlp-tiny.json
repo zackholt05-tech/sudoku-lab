@@ -1,0 +1,7 @@
+{
+  "id": "mlp-tiny",
+  "version": "0.0.1",
+  "description": "Test fixture: a tiny mlp for pipeline and browser tests. Never released.",
+  "arch": { "family": "mlp", "features": "cells-onehot-cand-v1", "hidden": 32, "layers": 2 },
+  "train": { "batch": 32, "maxEpochs": 2, "patience": 5 }
+}

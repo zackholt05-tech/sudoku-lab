@@ -1,0 +1,7 @@
+{
+  "id": "rrn-tiny",
+  "version": "0.0.1",
+  "description": "Test fixture: a tiny rrn for pipeline and browser tests. Never released.",
+  "arch": { "family": "rrn", "features": "cells-onehot-cand-v1", "width": 16, "rounds": 4 },
+  "train": { "batch": 32, "maxEpochs": 2, "patience": 5 }
+}

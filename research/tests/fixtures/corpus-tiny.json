@@ -1,0 +1,9 @@
+{
+  "id": "tiny",
+  "seed": 11,
+  "main": { "attempts": 160, "floorMin": 17, "floorMax": 36 },
+  "seedShift": { "seed": 12, "count": 10, "maxAttempts": 60 },
+  "split": { "train": 0.8, "val": 0.1, "test": 0.1 },
+  "oodSearchCap": 12,
+  "clueBands": [[17, 25], [26, 29], [30, 33], [34, 81]]
+}

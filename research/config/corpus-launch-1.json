@@ -1,0 +1,9 @@
+{
+  "id": "launch-1",
+  "seed": 20261209,
+  "main": { "attempts": 40000, "floorMin": 17, "floorMax": 36 },
+  "seedShift": { "seed": 90621021, "count": 3000, "maxAttempts": 8000 },
+  "split": { "train": 0.8, "val": 0.1, "test": 0.1 },
+  "oodSearchCap": 3000,
+  "clueBands": [[17, 25], [26, 29], [30, 33], [34, 81]]
+}

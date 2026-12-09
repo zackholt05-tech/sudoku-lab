@@ -1,0 +1,153 @@
+{
+  "id": "launch-1",
+  "versions": {
+    "format": "corpus-1",
+    "generator": "gen-2 dig",
+    "rating": "rating-1"
+  },
+  "config": {
+    "id": "launch-1",
+    "seed": 20261209,
+    "main": {
+      "attempts": 40000,
+      "floorMin": 17,
+      "floorMax": 36
+    },
+    "seedShift": {
+      "seed": 90621021,
+      "count": 3000,
+      "maxAttempts": 8000
+    },
+    "split": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    },
+    "oodSearchCap": 3000,
+    "clueBands": [
+      [
+        17,
+        25
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        34,
+        81
+      ]
+    ]
+  },
+  "file": "corpus.jsonl",
+  "records": 37799,
+  "sha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+  "splitHash": "7480ddfaba2fa10364e0f824702ed80871b12baaf3aacd98dd4c91c77ec3b1b9",
+  "stats": {
+    "attempts": {
+      "main": 40000,
+      "seedShift": 3744
+    },
+    "duplicateGivensDropped": 0,
+    "requiresSearchUnused": 5201,
+    "bySplit": {
+      "train": 25438,
+      "val": 3180,
+      "test": 3181,
+      "ood-search": 3000,
+      "seed-shift": 3000
+    },
+    "byLabel": {
+      "train": {
+        "easy": 20957,
+        "medium": 3409,
+        "expert": 978,
+        "hard": 94
+      },
+      "val": {
+        "easy": 2620,
+        "medium": 425,
+        "expert": 122,
+        "hard": 13
+      },
+      "test": {
+        "easy": 2620,
+        "medium": 427,
+        "expert": 123,
+        "hard": 11
+      },
+      "ood-search": {
+        "requires-search": 3000
+      },
+      "seed-shift": {
+        "easy": 2494,
+        "medium": 388,
+        "expert": 110,
+        "hard": 8
+      }
+    },
+    "byClueBand": {
+      "train": {
+        "30-33": 6020,
+        "34-81": 4701,
+        "26-29": 6385,
+        "17-25": 8332
+      },
+      "val": {
+        "30-33": 754,
+        "17-25": 1041,
+        "26-29": 799,
+        "34-81": 586
+      },
+      "test": {
+        "30-33": 752,
+        "34-81": 589,
+        "26-29": 798,
+        "17-25": 1042
+      },
+      "ood-search": {
+        "17-25": 1848,
+        "26-29": 974,
+        "30-33": 153,
+        "34-81": 25
+      },
+      "seed-shift": {
+        "26-29": 740,
+        "34-81": 583,
+        "17-25": 938,
+        "30-33": 739
+      }
+    },
+    "clues": {
+      "train": {
+        "min": 21,
+        "max": 36,
+        "mean": 28.71
+      },
+      "val": {
+        "min": 21,
+        "max": 36,
+        "mean": 28.68
+      },
+      "test": {
+        "min": 21,
+        "max": 36,
+        "mean": 28.7
+      },
+      "ood-search": {
+        "min": 22,
+        "max": 36,
+        "mean": 25.51
+      },
+      "seed-shift": {
+        "min": 20,
+        "max": 36,
+        "mean": 28.87
+      }
+    }
+  }
+}

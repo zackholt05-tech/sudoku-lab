@@ -1,0 +1,7 @@
+{
+  "id": "mlp-small",
+  "version": "0.1.0",
+  "description": "Flattened board, 3 hidden layers of 256 (LayerNorm, GELU, dropout 0.1).",
+  "arch": { "family": "mlp", "features": "cells-onehot-cand-v1", "hidden": 256, "layers": 3, "dropout": 0.1 },
+  "train": { "lr": 0.001 }
+}

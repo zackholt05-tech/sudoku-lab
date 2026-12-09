@@ -1,0 +1,8 @@
+{
+  "id": "policy-tiny",
+  "version": "0.0.1",
+  "description": "Test fixture: a tiny policy for pipeline and browser tests. Never released.",
+  "arch": { "family": "policy", "features": "cells-onehot-cand-v1", "width": 16, "rounds": 2 },
+  "train": { "batch": 32, "maxEpochs": 2, "patience": 5 },
+  "rl": { "iterations": 2, "episodes": 16, "evalEvery": 1, "evalPuzzles": 8, "minibatch": 128 }
+}

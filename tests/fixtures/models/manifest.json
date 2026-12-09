@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "plan": "tiny",
+  "models": [
+    {
+      "id": "mlp-tiny",
+      "family": "mlp",
+      "title": "MLP",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny mlp for pipeline and browser tests. Never released.",
+      "artifact": "/models/mlp-tiny-0.0.1.onnx",
+      "sha256": "51ebf0c517a81f683e86097bee786c059ae38b497c4970099994a6749825b7f9",
+      "bytes": 300928,
+      "compressedBytes": 275475,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 74521,
+      "architecture": {
+        "family": "mlp",
+        "features": "cells-onehot-cand-v1",
+        "hidden": 32,
+        "layers": 2
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/mlp-tiny.json@77ba658dd3",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.35062894225120544
+        },
+        "trainSeconds": 0.01872870814986527,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#mlp-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    },
+    {
+      "id": "cnn-tiny",
+      "family": "cnn",
+      "title": "CNN",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny cnn for pipeline and browser tests. Never released.",
+      "artifact": "/models/cnn-tiny-0.0.1.onnx",
+      "sha256": "624c7c9aaac196c40c25db69947722c23fc3705c7f7e46a9999bc55775d49ea3",
+      "bytes": 10092,
+      "compressedBytes": 8426,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 2073,
+      "architecture": {
+        "family": "cnn",
+        "features": "cells-onehot-cand-v1",
+        "channels": 8,
+        "layers": 2
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/cnn-tiny.json@d3f7bcc619",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.3254716992378235
+        },
+        "trainSeconds": 0.0633074581855908,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#cnn-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    },
+    {
+      "id": "gnn-tiny",
+      "family": "gnn",
+      "title": "Graph neural network",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny gnn for pipeline and browser tests. Never released.",
+      "artifact": "/models/gnn-tiny-0.0.1.onnx",
+      "sha256": "80260cf53e80258dba746389faf5cf419501e3a0405c673d96528cfbb6adcfcb",
+      "bytes": 74858,
+      "compressedBytes": 30497,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "round_logits",
+          "schema": "rounds-81x9-logits-v1",
+          "shape": [
+            1,
+            3,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 6697,
+      "architecture": {
+        "family": "gnn",
+        "features": "cells-onehot-cand-v1",
+        "width": 16,
+        "rounds": 3
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/gnn-tiny.json@7ba6a6fa39",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.33805030584335327
+        },
+        "trainSeconds": 0.15978066704701632,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#gnn-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    },
+    {
+      "id": "rrn-tiny",
+      "family": "rrn",
+      "title": "Recurrent relational network",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny rrn for pipeline and browser tests. Never released.",
+      "artifact": "/models/rrn-tiny-0.0.1.onnx",
+      "sha256": "1240ba60e4f62162b44634f1c1b1cef896a48bd4a71f2036d8308cffe6224a6c",
+      "bytes": 78625,
+      "compressedBytes": 23350,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "round_logits",
+          "schema": "rounds-81x9-logits-v1",
+          "shape": [
+            1,
+            4,
+            81,
+            9
+          ]
+        }
+      ],
+      "parameters": 4025,
+      "architecture": {
+        "family": "rrn",
+        "features": "cells-onehot-cand-v1",
+        "width": 16,
+        "rounds": 4
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/rrn-tiny.json@e4e1a33626",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.3333333432674408
+        },
+        "trainSeconds": 0.2406784170307219,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#rrn-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    },
+    {
+      "id": "transformer-tiny",
+      "family": "transformer",
+      "title": "Transformer",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny transformer for pipeline and browser tests. Never released.",
+      "artifact": "/models/transformer-tiny-0.0.1.onnx",
+      "sha256": "25e24c7f84d63097775d140b952dba36c7be0993eea458014bb67c86f087f06b",
+      "bytes": 35078,
+      "compressedBytes": 26361,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "schema": "81x9-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "attention",
+          "schema": "layers-heads-81x81-attention-v1",
+          "shape": [
+            1,
+            2,
+            2,
+            81,
+            81
+          ]
+        }
+      ],
+      "parameters": 6249,
+      "architecture": {
+        "family": "transformer",
+        "features": "cells-onehot-cand-v1",
+        "width": 16,
+        "layers": 2,
+        "heads": 2,
+        "ff": 32
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/transformer-tiny.json@b92ab7a702",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 1,
+        "seedsTrained": [
+          0,
+          1
+        ],
+        "selection": {
+          "metric": "val masked cell accuracy",
+          "value": 0.33805030584335327
+        },
+        "trainSeconds": 0.11133250000420958,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#transformer-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    },
+    {
+      "id": "policy-tiny",
+      "family": "policy",
+      "title": "RL placement policy",
+      "version": "0.0.1",
+      "status": "test-fixture",
+      "description": "Test fixture: a tiny policy for pipeline and browser tests. Never released.",
+      "artifact": "/models/policy-tiny-0.0.1.onnx",
+      "sha256": "1ace2579e1351f79027572ad4165ce7c36aaccfa67062fbe35af4816caf48106",
+      "bytes": 64213,
+      "compressedBytes": 23479,
+      "inputSchema": "cells-onehot-cand-v1",
+      "inputShape": [
+        1,
+        81,
+        19
+      ],
+      "outputs": [
+        {
+          "name": "action_logits",
+          "schema": "81x9-action-logits-v1",
+          "shape": [
+            1,
+            81,
+            9
+          ]
+        },
+        {
+          "name": "value",
+          "schema": "scalar-value-v1",
+          "shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "parameters": 5002,
+      "architecture": {
+        "family": "policy",
+        "features": "cells-onehot-cand-v1",
+        "width": 16,
+        "rounds": 2
+      },
+      "architectureConfig": "research/tests/fixtures/model-configs/policy-tiny.json@88aa7f4ff5",
+      "datasetVersion": "tiny",
+      "datasetSha256": "ff39fa4058f8bf7e6ba095940257ea75a79d466c0c43981eedee4536b2dd2f67",
+      "splitHash": "da0dd25ccfa2c85293c0bbeb41c764a6c7bffe3a064a1f0fc62cdf519eb00590",
+      "trainPuzzles": 96,
+      "training": {
+        "plan": "tiny",
+        "seed": 0,
+        "seedsTrained": [
+          0
+        ],
+        "selection": {
+          "metric": "val success, argmax policy",
+          "value": 0.0,
+          "puzzles": 8
+        },
+        "trainSeconds": 0.4789954990847036,
+        "environment": {
+          "python": "3.13.15",
+          "torch": "2.15.0",
+          "numpy": "2.5.5",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "processor": "arm",
+          "device": "cpu",
+          "cpuThreads": 8
+        }
+      },
+      "evaluation": "/models/results/tiny.json#policy-tiny",
+      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "provenance": {
+        "revision": "8431d9d with uncommitted research changes",
+        "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
+        "trainedAt": "2026-12-09T07:05:46+00:00"
+      }
+    }
+  ]
+}

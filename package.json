@@ -17,7 +17,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "bank": "tsx scripts/generate-bank.ts",
-    "bench": "tsx scripts/benchmark.ts"
+    "bench": "tsx scripts/benchmark.ts",
+    "research:corpus": "tsx scripts/generate-corpus.ts research/config/corpus-launch-1.json",
+    "research:fixtures": "tsx scripts/research-fixtures.ts",
+    "research:test": "research/.venv/bin/python -m pytest research/tests -q",
+    "research:bundle": "research/.venv/bin/python -m sudoku_research.bundle",
+    "models:import": "research/.venv/bin/python -m sudoku_research.import_outputs",
+    "models:verify": "tsx scripts/verify-models.ts",
+    "models:fixtures": "research/.venv/bin/python -m sudoku_research.fixtures"
   },
   "dependencies": {
     "d3-array": "3.2.5",
