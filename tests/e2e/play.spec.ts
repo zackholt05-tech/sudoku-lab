@@ -26,6 +26,32 @@ test.describe('Play', () => {
     });
   });
 
+  test('Backspace and Delete clear a typed digit and notes', async ({ page }) => {
+    await page.goto('/play/');
+    const grid = page.getByRole('grid', { name: /Sudoku board/ });
+    await expect(grid).toBeVisible({ timeout: 15_000 });
+    const empty = grid.getByRole('gridcell', { name: /, empty$/ }).first();
+    const label = (await empty.getAttribute('aria-label'))!.split(',')[0];
+    const cell = (state: string | RegExp) => grid.getByRole('gridcell', { name: typeof state === 'string' ? `${label}, ${state}` : state });
+    await empty.click();
+
+    await page.keyboard.press('7');
+    await expect(cell(new RegExp(`^${label}, 7`))).toBeVisible();
+    await page.keyboard.press('Backspace');
+    await expect(cell('empty')).toBeVisible();
+
+    await page.keyboard.press('6');
+    await expect(cell(new RegExp(`^${label}, 6`))).toBeVisible();
+    await page.keyboard.press('Delete');
+    await expect(cell('empty')).toBeVisible();
+
+    await page.keyboard.press('n');
+    await page.keyboard.press('2');
+    await expect(cell('notes 2')).toBeVisible();
+    await page.keyboard.press('Backspace');
+    await expect(cell('empty')).toBeVisible();
+  });
+
   test('explains a hint before applying it', async ({ page }) => {
     await page.goto('/play/');
     await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
