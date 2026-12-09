@@ -4,7 +4,7 @@
  */
 'use client';
 
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { IconClose } from './icons';
 import { cx } from './primitives';
 
@@ -24,6 +24,8 @@ export function Dialog({
   wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Unique per dialog: a confirm dialog can open on top of another one.
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -42,7 +44,7 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      aria-labelledby="dialog-title"
+      aria-labelledby={titleId}
       className={cx(
         'm-auto max-h-[min(90vh,820px)] w-[calc(100vw-24px)] overflow-hidden border border-line-strong bg-panel p-0 text-fg backdrop:bg-black/55',
         wide ? 'max-w-3xl' : 'max-w-lg',
@@ -51,7 +53,7 @@ export function Dialog({
       {open ? (
         <div className="flex max-h-[inherit] flex-col">
           <header className="flex items-center justify-between border-b border-line px-5 py-3">
-            <h2 id="dialog-title" className="text-base font-medium">
+            <h2 id={titleId} className="text-base font-medium">
               {title}
             </h2>
             <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 text-fg-3 hover:bg-elevated hover:text-fg">
