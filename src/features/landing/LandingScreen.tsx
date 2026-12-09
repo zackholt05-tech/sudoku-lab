@@ -1,8 +1,7 @@
 /**
  * The Sudoku Lab landing page. Everything it shows is real: the hero replays
  * a solver run computed in the visitor's browser, and the figures under it
- * are read from that run. Module cards link into the workstation; the Neural
- * Lab is marked as in training until its models ship. The heavier effects
+ * are read from that run. Module cards link into the workstation. The heavier effects
  * (the 3D grid and the chrome lettering) load only as the closing section
  * comes into view.
  */
@@ -15,9 +14,10 @@ import { ChromeType } from '@/components/fx/ChromeType';
 import { GlowingCard } from '@/components/fx/GlowingCard';
 import { MetallicLink } from '@/components/fx/MetallicButton';
 import { PixelField } from '@/components/fx/PixelField';
+import { Reveal } from '@/components/fx/Reveal';
 import { TiltCard } from '@/components/fx/TiltCard';
 import { IconMoon, IconSun } from '@/components/ui/icons';
-import { IconButton, cx } from '@/components/ui/primitives';
+import { IconButton } from '@/components/ui/primitives';
 import { ABOUT, MODULES } from '@/components/shell/modules';
 import { Wordmark } from '@/components/shell/Wordmark';
 import { resolveTheme, useApp } from '@/state/app-store';
@@ -31,7 +31,7 @@ const MODULE_COPY: Record<string, { lead: string; detail: string; cta?: string; 
   laboratory: { lead: 'Race the classical solvers', detail: 'Backtracking, constraint propagation, exact cover and SAT on the same puzzle, traced event by event and benchmarked.' },
   information: { lead: 'Measure what each move reveals', detail: 'Candidate entropy per cell and unit, and how many bits each placement removes from the puzzle.' },
   analytics: { lead: 'See how you solve', detail: 'Solve times, accuracy, stalls and where on the board your attention goes, across every stored session.' },
-  neural: { lead: 'Neural models in the browser', detail: 'Graph, recurrent and transformer models trained on a fixed corpus, run locally and compared with the classical solvers.', status: 'In training' },
+  neural: { lead: 'Neural models in the browser', detail: 'Five small networks trained on a fixed corpus, run in this browser, with every board they complete checked by the validator.' },
 };
 
 const PRINCIPLES = [
@@ -316,30 +316,5 @@ function CountUp({ value, decimals }: { value: number; decimals: number }) {
     <span ref={ref}>
       {decimals ? shown.toFixed(decimals) : fmt(Math.round(shown))}
     </span>
-  );
-}
-
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={cx('reveal', shown && 'reveal-in', className)} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
   );
 }

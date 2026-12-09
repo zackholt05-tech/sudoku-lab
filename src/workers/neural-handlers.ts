@@ -29,6 +29,15 @@ export interface LoadInfo {
   initMs: number;
   runtime: string;
   backend: string;
+  /** The runtime binary's download as this worker's resource timing saw it (null if not exposed). */
+  runtimeTransfer: { encodedBytes: number; decodedBytes: number; fromCache: boolean } | null;
+}
+
+/** Resource timing for the ONNX Runtime .wasm (sizes are 0 where the browser does not expose them). */
+function runtimeTransfer(): LoadInfo['runtimeTransfer'] {
+  const e = performance.getEntriesByType('resource').find((r) => /ort-wasm[^/]*\.wasm/.test(r.name)) as PerformanceResourceTiming | undefined;
+  if (!e || !e.decodedBodySize) return null;
+  return { encodedBytes: e.encodedBodySize, decodedBytes: e.decodedBodySize, fromCache: e.transferSize === 0 };
 }
 
 function loaded(id: string): LoadedModel {
@@ -48,7 +57,8 @@ export const neuralHandlers = {
   async load(payload: { entry: ModelEntry }, ctx: HandlerContext): Promise<LoadInfo> {
     const entry = ModelEntrySchema.parse(payload.entry);
     const have = sessions.get(entry.id);
-    if (have && have.entry.sha256 === entry.sha256) return { id: entry.id, fetchMs: 0, initMs: have.initMs, runtime: runtimeVersion(), backend: RUNTIME_BACKEND };
+    if (have && have.entry.sha256 === entry.sha256)
+      return { id: entry.id, fetchMs: 0, initMs: have.initMs, runtime: runtimeVersion(), backend: RUNTIME_BACKEND, runtimeTransfer: runtimeTransfer() };
     const t0 = performance.now();
     const bytes = await fetchModel(entry, (done, total) => ctx.progress({ done, total, label: 'download' }));
     const fetchMs = performance.now() - t0;
@@ -56,7 +66,7 @@ export const neuralHandlers = {
     const model = await createSession(entry, bytes);
     await have?.session.release();
     sessions.set(entry.id, model);
-    return { id: entry.id, fetchMs, initMs: model.initMs, runtime: runtimeVersion(), backend: RUNTIME_BACKEND };
+    return { id: entry.id, fetchMs, initMs: model.initMs, runtime: runtimeVersion(), backend: RUNTIME_BACKEND, runtimeTransfer: runtimeTransfer() };
   },
 
   async infer(payload: { id: string; givens: string }): Promise<{ outputs: Record<string, OutputTensor>; ms: number }> {

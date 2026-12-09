@@ -10,10 +10,10 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { type ReactNode, Suspense, useEffect, useMemo, useState } from 'react';
-import { isCancelled } from '@/workers/client';
+import { Suspense, useMemo, useState } from 'react';
 import { ErrorState, LoadingState, Panel, SegmentedControl } from '@/components/ui/primitives';
-import { SourceError, type PuzzleSource, loadSource } from '../sources/load';
+import type { PuzzleSource } from '../sources/load';
+import { SourceLoader } from '../sources/SourceLoader';
 import { SourcePicker } from '../sources/SourcePicker';
 import { type SourceSpec, parseSource, sourceKey, sourceParams } from '../sources/spec';
 import { BenchmarkTab } from './BenchmarkTab';
@@ -37,8 +37,6 @@ export function LaboratoryScreen() {
     </div>
   );
 }
-
-type Load = { status: 'loading' } | { status: 'failed'; title: string; message: string } | { status: 'ready'; source: PuzzleSource };
 
 function LabBody() {
   const params = useSearchParams();
@@ -103,24 +101,6 @@ function LabBody() {
       </SourceLoader>
     </div>
   );
-}
-
-/** Loads one source (remounted per source) and renders its children with the load state. */
-function SourceLoader({ spec, children }: { spec: SourceSpec; children: (load: Load) => ReactNode }) {
-  const [initial] = useState(spec);
-  const [load, setLoad] = useState<Load>({ status: 'loading' });
-  useEffect(() => {
-    const ctrl = new AbortController();
-    loadSource(initial, ctrl.signal)
-      .then((source) => setLoad({ status: 'ready', source }))
-      .catch((err: unknown) => {
-        if (isCancelled(err) || ctrl.signal.aborted) return;
-        if (err instanceof SourceError) setLoad({ status: 'failed', title: err.title, message: err.message });
-        else setLoad({ status: 'failed', title: 'This source could not be opened', message: err instanceof Error ? err.message : String(err) });
-      });
-    return () => ctrl.abort();
-  }, [initial]);
-  return <>{children(load)}</>;
 }
 
 function ExperimentSource({

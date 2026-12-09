@@ -14,7 +14,7 @@ Everything runs and is stored in your browser: no accounts, no backend, no track
 | **Analytics** | Solve times, accuracy, stalls and where on the board your attention goes, across every stored session, with a 53-week activity grid. |
 | **Information** | Candidate entropy per cell and unit, and how many bits each placement removes from the puzzle. |
 | **Laboratory** | Backtracking, constraint propagation, exact cover and SAT on the same puzzle, traced event by event and benchmarked. |
-| **Neural Lab** | In training. Graph, recurrent and transformer models that will run in the browser and be compared with the classical solvers. |
+| **Neural Lab** | Five small networks (MLP, CNN, graph, recurrent, transformer) and an experimental placement policy, run in the browser: watch the recurrent model converge, inspect any model's probabilities on any board, and compare exact search with and without a model's value order. |
 | **Review** | Replay a finished session move by move, with each action classified and the evidence behind it. |
 
 ## Keyboard
