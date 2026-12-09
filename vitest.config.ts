@@ -1,9 +1,15 @@
 import { defineConfig } from 'vitest/config';
+import { fileURLToPath } from 'node:url';
 
-// Pure-logic tests for the Sudoku engine — no DOM, fast node environment.
+// Unit, property and integration tests run in Node. Browser flows are covered
+// by Playwright (tests/e2e), which Vitest ignores.
 export default defineConfig({
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
   test: {
     environment: 'node',
-    include: ['{sudoku,lib}/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'tests/{unit,property,integration}/**/*.test.ts'],
+    testTimeout: 60_000,
   },
 });

@@ -1,0 +1,3061 @@
+{
+  "kind": "sudoku-lab-benchmark",
+  "version": "bench-1",
+  "environment": {
+    "software": "Sudoku Lab 0.1.0",
+    "backend": "TypeScript in Node",
+    "runtime": "Node v24.18.0",
+    "platform": "darwin 25.6.0 arm64",
+    "hardwareConcurrency": 10,
+    "timerResolutionMs": 0.00004099999998175008,
+    "crossOriginIsolated": null,
+    "startedAt": "2026-12-09T06:09:03.587Z",
+    "cpu": "Apple M1 Pro",
+    "memory": "16 GiB",
+    "revision": "7dcdf9c with uncommitted changes"
+  },
+  "spec": {
+    "puzzles": [
+      {
+        "id": "rated-easy",
+        "label": "Easy",
+        "givens": "000500403000019768009070000604105300230700900005043186000600504400801609506920800",
+        "rating": "easy",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "rated-medium",
+        "label": "Medium",
+        "givens": "001302040703500000020097000006040000870030405459000600060200000040000378030000206",
+        "rating": "medium",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "rated-hard",
+        "label": "Hard",
+        "givens": "060000470000000002000680300006003710090060005002045800750000100300209000020008000",
+        "rating": "hard",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "rated-expert",
+        "label": "Expert",
+        "givens": "000003026060008300100020000090260104010009000500000032900040008000090005800012000",
+        "rating": "expert",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "requires-search",
+        "label": "Requires search",
+        "givens": "600000490702000000008000032400200008007390010000005000081960000050010000000008100",
+        "rating": null,
+        "source": "suite golden-1"
+      },
+      {
+        "id": "minimal",
+        "label": "Minimal",
+        "givens": "000600290027000000000100500000050000001004000004900003280001006000006021009008000",
+        "rating": "easy",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "anti-naive",
+        "label": "Anti-naive",
+        "givens": "000000000002090006000000059070000010040062000000140000890020100100008070704500290",
+        "rating": "medium",
+        "source": "suite golden-1"
+      },
+      {
+        "id": "unsatisfiable",
+        "label": "Unsatisfiable",
+        "givens": "160000470000000002000680300006003710090060005002045800750000100300209000020008000",
+        "rating": null,
+        "source": "suite golden-1"
+      }
+    ],
+    "configs": [
+      {
+        "algorithmId": "naive",
+        "options": {
+          "varOrder": "row-major",
+          "valueOrder": "ascending",
+          "propagation": "none",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "mrv",
+        "options": {
+          "varOrder": "mrv",
+          "valueOrder": "ascending",
+          "propagation": "none",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "mrv-lcv",
+        "options": {
+          "varOrder": "mrv",
+          "valueOrder": "lcv",
+          "propagation": "none",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "fc",
+        "options": {
+          "varOrder": "mrv",
+          "valueOrder": "ascending",
+          "propagation": "fc",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "mac",
+        "options": {
+          "varOrder": "mrv",
+          "valueOrder": "ascending",
+          "propagation": "mac",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "algorithm-x",
+        "options": {
+          "column": "min",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "dlx",
+        "options": {
+          "column": "min",
+          "tieBreak": "stable",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "sat",
+        "options": {
+          "decision": "shortest-alo",
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "logic",
+        "options": {
+          "maxTier": 4
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      },
+      {
+        "algorithmId": "hybrid",
+        "options": {
+          "maxTier": 4,
+          "stopAfter": 1
+        },
+        "seed": 1,
+        "budget": {
+          "maxMs": 5000
+        }
+      }
+    ],
+    "warmups": 3,
+    "repeats": 10,
+    "seed": 1,
+    "batch": 1
+  },
+  "configurationLabels": [
+    "Naive backtracking",
+    "MRV backtracking",
+    "MRV + LCV",
+    "Forward checking",
+    "MAC (AC-3)",
+    "Algorithm X",
+    "Dancing Links (DLX)",
+    "SAT (DPLL)",
+    "Human-style logic",
+    "Logic + search"
+  ],
+  "recordsFile": "2026-12-09-node-24-darwin-arm64.csv",
+  "summary": [
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.04606300000000374,
+      "q1Ms": 0.044791499999973894,
+      "q3Ms": 0.04927074999991987,
+      "iqrMs": 0.004479249999945978,
+      "p90Ms": 0.05126730000004045,
+      "medianMetrics": {
+        "nodes": 147,
+        "valueTrials": 1142,
+        "consistencyChecks": 1142,
+        "backtracks": 104,
+        "contradictions": 995,
+        "maxDepth": 43,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 21331.376535064126,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.2405209999998874,
+      "q1Ms": 0.22854174999997667,
+      "q3Ms": 0.2477920000001177,
+      "iqrMs": 0.019250250000141023,
+      "p90Ms": 0.25147890000002915,
+      "medianMetrics": {
+        "nodes": 999,
+        "valueTrials": 8792,
+        "consistencyChecks": 8792,
+        "backtracks": 948,
+        "contradictions": 7793,
+        "maxDepth": 51,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 4155.555749481434,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 10.212458499999968,
+      "q1Ms": 10.107656249999934,
+      "q3Ms": 10.268302000000006,
+      "iqrMs": 0.16064575000007153,
+      "p90Ms": 10.363271400000201,
+      "medianMetrics": {
+        "nodes": 46924,
+        "valueTrials": 422097,
+        "consistencyChecks": 422097,
+        "backtracks": 46869,
+        "contradictions": 375173,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 98.03244664194418,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 6.658833499999957,
+      "q1Ms": 6.625093249999992,
+      "q3Ms": 6.6873542499999985,
+      "iqrMs": 0.06226100000000656,
+      "p90Ms": 6.702195800000117,
+      "medianMetrics": {
+        "nodes": 29609,
+        "valueTrials": 266272,
+        "consistencyChecks": 266272,
+        "backtracks": 29554,
+        "contradictions": 236663,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 150.35813654184815,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.356145999999967,
+      "q1Ms": 0.349979249999933,
+      "q3Ms": 0.36695874999992384,
+      "iqrMs": 0.01697949999999082,
+      "p90Ms": 0.3921164000000544,
+      "medianMetrics": {
+        "nodes": 1571,
+        "valueTrials": 13912,
+        "consistencyChecks": 13912,
+        "backtracks": 1514,
+        "contradictions": 12341,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2640.5826392783224,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 10.38458300000002,
+      "q1Ms": 10.302937499999956,
+      "q3Ms": 10.606083249999983,
+      "iqrMs": 0.3031457500000272,
+      "p90Ms": 10.689137200000028,
+      "medianMetrics": {
+        "nodes": 45741,
+        "valueTrials": 411442,
+        "consistencyChecks": 411442,
+        "backtracks": 45682,
+        "contradictions": 365701,
+        "maxDepth": 59,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 95.46793839125536,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 79.32960450000002,
+      "q1Ms": 79.19115624999995,
+      "q3Ms": 80.03435425000004,
+      "iqrMs": 0.8431980000000863,
+      "p90Ms": 80.30855420000003,
+      "medianMetrics": {
+        "nodes": 358841,
+        "valueTrials": 3229342,
+        "consistencyChecks": 3229342,
+        "backtracks": 358784,
+        "contradictions": 2870501,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 12.56751766908782,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 2.8594580000000747,
+      "q1Ms": 2.828958000000057,
+      "q3Ms": 2.9541042500000003,
+      "iqrMs": 0.1251462499999434,
+      "p90Ms": 2.984145499999977,
+      "medianMetrics": {
+        "nodes": 13064,
+        "valueTrials": 117585,
+        "consistencyChecks": 117585,
+        "backtracks": 13065,
+        "contradictions": 104521,
+        "maxDepth": 31,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 346.4743549210491,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 0,
+      "algorithmId": "naive",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 4.752416500000038,
+      "q1Ms": 0.32522925000006353,
+      "q3Ms": 10.281937249999999,
+      "iqrMs": 9.956707999999935,
+      "p90Ms": 79.05423719999999,
+      "medianMetrics": {
+        "nodes": 21336.5,
+        "valueTrials": 191928.5,
+        "consistencyChecks": 191928.5,
+        "backtracks": 21309.5,
+        "contradictions": 170592,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 72.43171006413633,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.03275000000002137,
+      "q1Ms": 0.027510500000062166,
+      "q3Ms": 0.03599999999997294,
+      "iqrMs": 0.008489499999910777,
+      "p90Ms": 0.0389499999999316,
+      "medianMetrics": {
+        "nodes": 43,
+        "valueTrials": 206,
+        "consistencyChecks": 206,
+        "backtracks": 0,
+        "contradictions": 163,
+        "maxDepth": 43,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 29917.636746018274,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05256299999996372,
+      "q1Ms": 0.050333000000023276,
+      "q3Ms": 0.05421900000001756,
+      "iqrMs": 0.003885999999994283,
+      "p90Ms": 0.05865799999999126,
+      "medianMetrics": {
+        "nodes": 85,
+        "valueTrials": 566,
+        "consistencyChecks": 566,
+        "backtracks": 34,
+        "contradictions": 481,
+        "maxDepth": 51,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 18937.88751653047,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.046499999999980446,
+      "q1Ms": 0.04321874999996567,
+      "q3Ms": 0.04854149999997048,
+      "iqrMs": 0.005322750000004817,
+      "p90Ms": 0.05210769999994227,
+      "medianMetrics": {
+        "nodes": 66,
+        "valueTrials": 375,
+        "consistencyChecks": 375,
+        "backtracks": 11,
+        "contradictions": 309,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 21289.91326491516,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.15270799999996143,
+      "q1Ms": 0.1523022499999911,
+      "q3Ms": 0.16077050000012605,
+      "iqrMs": 0.008468250000134958,
+      "p90Ms": 0.1678547000001231,
+      "medianMetrics": {
+        "nodes": 301,
+        "valueTrials": 2500,
+        "consistencyChecks": 2500,
+        "backtracks": 246,
+        "contradictions": 2199,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 6340.824383259185,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.052207999999950516,
+      "q1Ms": 0.046489249999979165,
+      "q3Ms": 0.055385249999972075,
+      "iqrMs": 0.00889599999999291,
+      "p90Ms": 0.05816279999993412,
+      "medianMetrics": {
+        "nodes": 77,
+        "valueTrials": 466,
+        "consistencyChecks": 466,
+        "backtracks": 20,
+        "contradictions": 389,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 19383.037903545315,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.16474999999996953,
+      "q1Ms": 0.15985449999999446,
+      "q3Ms": 0.17641650000001619,
+      "iqrMs": 0.016562000000021726,
+      "p90Ms": 0.1930672999999615,
+      "medianMetrics": {
+        "nodes": 310,
+        "valueTrials": 2563,
+        "consistencyChecks": 2563,
+        "backtracks": 251,
+        "contradictions": 2253,
+        "maxDepth": 59,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 5907.54340124552,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05037500000003092,
+      "q1Ms": 0.04633274999991954,
+      "q3Ms": 0.052020499999855474,
+      "iqrMs": 0.0056877499999359316,
+      "p90Ms": 0.05388310000000729,
+      "medianMetrics": {
+        "nodes": 79,
+        "valueTrials": 484,
+        "consistencyChecks": 484,
+        "backtracks": 22,
+        "contradictions": 405,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 20030.125308478982,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.01220849999992879,
+      "q1Ms": 0.008645999999998821,
+      "q3Ms": 0.015520750000064254,
+      "iqrMs": 0.006874750000065433,
+      "p90Ms": 0.018083600000022668,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 9,
+        "consistencyChecks": 9,
+        "backtracks": 1,
+        "contradictions": 9,
+        "maxDepth": 1,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 78150.6431799108,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 1,
+      "algorithmId": "mrv",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10,
+        "solved": 70
+      },
+      "medianMs": 0.05120799999997416,
+      "q1Ms": 0.03985399999993433,
+      "q3Ms": 0.0838019999999915,
+      "iqrMs": 0.043948000000057164,
+      "p90Ms": 0.1623372000001723,
+      "medianMetrics": {
+        "nodes": 78,
+        "valueTrials": 475,
+        "consistencyChecks": 475,
+        "backtracks": 21,
+        "contradictions": 397,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 13925.266229335912,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.04204150000003892,
+      "q1Ms": 0.03923900000000913,
+      "q3Ms": 0.04532274999996844,
+      "iqrMs": 0.006083749999959309,
+      "p90Ms": 0.04570030000008955,
+      "medianMetrics": {
+        "nodes": 43,
+        "valueTrials": 43,
+        "consistencyChecks": 43,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 43,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 23767.13907815486,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.09806250000002592,
+      "q1Ms": 0.09710400000000163,
+      "q3Ms": 0.10205224999998563,
+      "iqrMs": 0.004948249999984,
+      "p90Ms": 0.11531689999998207,
+      "medianMetrics": {
+        "nodes": 119,
+        "valueTrials": 666,
+        "consistencyChecks": 666,
+        "backtracks": 68,
+        "contradictions": 547,
+        "maxDepth": 51,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 9822.787097965223,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.0558334999999488,
+      "q1Ms": 0.049645750000081534,
+      "q3Ms": 0.05792749999989155,
+      "iqrMs": 0.008281749999810017,
+      "p90Ms": 0.05942050000007839,
+      "medianMetrics": {
+        "nodes": 55,
+        "valueTrials": 55,
+        "consistencyChecks": 55,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 18132.333395582948,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.20181250000001683,
+      "q1Ms": 0.19308325000002924,
+      "q3Ms": 0.20343724999997903,
+      "iqrMs": 0.010353999999949792,
+      "p90Ms": 0.2210878000000548,
+      "medianMetrics": {
+        "nodes": 273,
+        "valueTrials": 2018,
+        "consistencyChecks": 2018,
+        "backtracks": 218,
+        "contradictions": 1745,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 4901.660437473493,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.3424164999998993,
+      "q1Ms": 0.3367709999998283,
+      "q3Ms": 0.34482349999990447,
+      "iqrMs": 0.00805250000007618,
+      "p90Ms": 0.3751753000000349,
+      "medianMetrics": {
+        "nodes": 469,
+        "valueTrials": 3768,
+        "consistencyChecks": 3768,
+        "backtracks": 412,
+        "contradictions": 3299,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2878.836121102676,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.14177050000006375,
+      "q1Ms": 0.13496875000004138,
+      "q3Ms": 0.14530200000012883,
+      "iqrMs": 0.010333250000087446,
+      "p90Ms": 0.15332530000006273,
+      "medianMetrics": {
+        "nodes": 193,
+        "valueTrials": 1267,
+        "consistencyChecks": 1267,
+        "backtracks": 134,
+        "contradictions": 1074,
+        "maxDepth": 59,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 6978.776145982726,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.21689549999996416,
+      "q1Ms": 0.21070824999995352,
+      "q3Ms": 0.2300520000000006,
+      "iqrMs": 0.019343750000047066,
+      "p90Ms": 0.23574969999997392,
+      "medianMetrics": {
+        "nodes": 260,
+        "valueTrials": 1888,
+        "consistencyChecks": 1888,
+        "backtracks": 203,
+        "contradictions": 1628,
+        "maxDepth": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 4483.55298259467,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.013666000000057466,
+      "q1Ms": 0.012552000000027874,
+      "q3Ms": 0.015760499999998956,
+      "iqrMs": 0.0032084999999710817,
+      "p90Ms": 0.021504499999900867,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 9,
+        "consistencyChecks": 9,
+        "backtracks": 1,
+        "contradictions": 9,
+        "maxDepth": 1,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 63475.942617685956,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 2,
+      "algorithmId": "mrv-lcv",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.12633299999993142,
+      "q1Ms": 0.047281750000138345,
+      "q3Ms": 0.21043749999989814,
+      "iqrMs": 0.1631557499997598,
+      "p90Ms": 0.33512890000013157,
+      "medianMetrics": {
+        "nodes": 156,
+        "valueTrials": 966.5,
+        "consistencyChecks": 966.5,
+        "backtracks": 101,
+        "contradictions": 810.5,
+        "maxDepth": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7064.097501499337,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.03383350000001428,
+      "q1Ms": 0.03138524999991432,
+      "q3Ms": 0.040510500000038974,
+      "iqrMs": 0.009125250000124652,
+      "p90Ms": 0.05372950000001993,
+      "medianMetrics": {
+        "nodes": 43,
+        "valueTrials": 43,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 43,
+        "candidateRemovals": 72,
+        "candidateRestorations": 0,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 26696.353011213025,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05218750000005912,
+      "q1Ms": 0.050135500000038746,
+      "q3Ms": 0.05532349999998587,
+      "iqrMs": 0.005187999999947124,
+      "p90Ms": 0.06279619999996838,
+      "medianMetrics": {
+        "nodes": 85,
+        "valueTrials": 85,
+        "backtracks": 31,
+        "contradictions": 3,
+        "maxDepth": 51,
+        "candidateRemovals": 227,
+        "candidateRestorations": 112,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 17444.304696180585,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05064549999985957,
+      "q1Ms": 0.047708750000083455,
+      "q3Ms": 0.054187500000040245,
+      "iqrMs": 0.00647874999995679,
+      "p90Ms": 0.06805439999989175,
+      "medianMetrics": {
+        "nodes": 66,
+        "valueTrials": 66,
+        "backtracks": 10,
+        "contradictions": 1,
+        "maxDepth": 55,
+        "candidateRemovals": 179,
+        "candidateRestorations": 46,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 18914.03194201937,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.13204200000001265,
+      "q1Ms": 0.12775000000004866,
+      "q3Ms": 0.1382607500000006,
+      "iqrMs": 0.01051074999995194,
+      "p90Ms": 0.14179610000001047,
+      "medianMetrics": {
+        "nodes": 301,
+        "valueTrials": 301,
+        "backtracks": 230,
+        "contradictions": 16,
+        "maxDepth": 55,
+        "candidateRemovals": 868,
+        "candidateRestorations": 712,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7463.14883683086,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.047313000000031025,
+      "q1Ms": 0.04554174999995553,
+      "q3Ms": 0.04909375000002569,
+      "iqrMs": 0.0035520000000701657,
+      "p90Ms": 0.04976659999990716,
+      "medianMetrics": {
+        "nodes": 77,
+        "valueTrials": 77,
+        "backtracks": 17,
+        "contradictions": 3,
+        "maxDepth": 57,
+        "candidateRemovals": 213,
+        "candidateRestorations": 61,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 21289.822613204557,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.12020800000004783,
+      "q1Ms": 0.1175417500000151,
+      "q3Ms": 0.12690575000002013,
+      "iqrMs": 0.009364000000005035,
+      "p90Ms": 0.13822530000014693,
+      "medianMetrics": {
+        "nodes": 310,
+        "valueTrials": 310,
+        "backtracks": 209,
+        "contradictions": 42,
+        "maxDepth": 59,
+        "candidateRemovals": 1184,
+        "candidateRestorations": 1010,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 8062.6175126498065,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05020799999999781,
+      "q1Ms": 0.0472187499998995,
+      "q3Ms": 0.05476000000001591,
+      "iqrMs": 0.007541250000116406,
+      "p90Ms": 0.05918310000013206,
+      "medianMetrics": {
+        "nodes": 79,
+        "valueTrials": 79,
+        "backtracks": 18,
+        "contradictions": 4,
+        "maxDepth": 57,
+        "candidateRemovals": 259,
+        "candidateRestorations": 90,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 18833.916870863733,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.01091699999994944,
+      "q1Ms": 0.010322500000029322,
+      "q3Ms": 0.011646000000041568,
+      "iqrMs": 0.0013235000000122454,
+      "p90Ms": 0.012075599999911901,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 1,
+        "contradictions": 0,
+        "maxDepth": 1,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 94450.11145126277,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 3,
+      "algorithmId": "fc",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.04989549999999099,
+      "q1Ms": 0.04371850000001132,
+      "q3Ms": 0.10860474999992675,
+      "iqrMs": 0.06488624999991544,
+      "p90Ms": 0.1311583999998902,
+      "medianMetrics": {
+        "nodes": 78,
+        "valueTrials": 78,
+        "backtracks": 17.5,
+        "contradictions": 3,
+        "maxDepth": 55,
+        "candidateRemovals": 220,
+        "candidateRestorations": 75.5,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 15493.985041333313,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.04245850000000928,
+      "q1Ms": 0.04009349999992651,
+      "q3Ms": 0.0475417499999935,
+      "iqrMs": 0.0074482500000669916,
+      "p90Ms": 0.056837500000165166,
+      "medianMetrics": {
+        "nodes": 43,
+        "valueTrials": 43,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 43,
+        "candidateRemovals": 72,
+        "candidateRestorations": 0,
+        "arcRevisions": 460,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 22365.06040803825,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.060208499999873766,
+      "q1Ms": 0.05887475000002951,
+      "q3Ms": 0.06745800000010149,
+      "iqrMs": 0.008583250000071985,
+      "p90Ms": 0.07412140000003546,
+      "medianMetrics": {
+        "nodes": 68,
+        "valueTrials": 68,
+        "backtracks": 14,
+        "contradictions": 3,
+        "maxDepth": 51,
+        "candidateRemovals": 228,
+        "candidateRestorations": 113,
+        "arcRevisions": 792,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 15563.184974680275,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05179149999992205,
+      "q1Ms": 0.050156249999957936,
+      "q3Ms": 0.05441650000003051,
+      "iqrMs": 0.004260250000072574,
+      "p90Ms": 0.05577050000006238,
+      "medianMetrics": {
+        "nodes": 56,
+        "valueTrials": 56,
+        "backtracks": 0,
+        "contradictions": 1,
+        "maxDepth": 55,
+        "candidateRemovals": 182,
+        "candidateRestorations": 49,
+        "arcRevisions": 678,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 19160.171368575688,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.10106200000006993,
+      "q1Ms": 0.09698900000000776,
+      "q3Ms": 0.1135312500001362,
+      "iqrMs": 0.016542250000128433,
+      "p90Ms": 0.12002089999996314,
+      "medianMetrics": {
+        "nodes": 119,
+        "valueTrials": 119,
+        "backtracks": 48,
+        "contradictions": 16,
+        "maxDepth": 55,
+        "candidateRemovals": 831,
+        "candidateRestorations": 675,
+        "arcRevisions": 2264,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 9538.216773143075,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05360450000006267,
+      "q1Ms": 0.05089525000008166,
+      "q3Ms": 0.057489750000030426,
+      "iqrMs": 0.006594499999948766,
+      "p90Ms": 0.06272020000001248,
+      "medianMetrics": {
+        "nodes": 60,
+        "valueTrials": 60,
+        "backtracks": 0,
+        "contradictions": 3,
+        "maxDepth": 57,
+        "candidateRemovals": 216,
+        "candidateRestorations": 64,
+        "arcRevisions": 700,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 17950.710937898108,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.10675000000003365,
+      "q1Ms": 0.10326024999989158,
+      "q3Ms": 0.11321900000001506,
+      "iqrMs": 0.009958750000123473,
+      "p90Ms": 0.11908810000002176,
+      "medianMetrics": {
+        "nodes": 188,
+        "valueTrials": 188,
+        "backtracks": 87,
+        "contradictions": 42,
+        "maxDepth": 59,
+        "candidateRemovals": 1184,
+        "candidateRestorations": 1010,
+        "arcRevisions": 1872,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 9191.8692401454,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.05477050000001782,
+      "q1Ms": 0.05205175000003237,
+      "q3Ms": 0.05710425000000896,
+      "iqrMs": 0.00505249999997659,
+      "p90Ms": 0.05881670000004533,
+      "medianMetrics": {
+        "nodes": 61,
+        "valueTrials": 61,
+        "backtracks": 0,
+        "contradictions": 4,
+        "maxDepth": 57,
+        "candidateRemovals": 241,
+        "candidateRestorations": 72,
+        "arcRevisions": 606,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 18263.505862573125,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.015187500000024556,
+      "q1Ms": 0.012083249999932377,
+      "q3Ms": 0.019604500000042435,
+      "iqrMs": 0.007521250000110058,
+      "p90Ms": 0.02151609999989432,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 1,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "arcRevisions": 0,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 59879.52240100191,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 4,
+      "algorithmId": "mac",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.05568700000003446,
+      "q1Ms": 0.04896825000002991,
+      "q3Ms": 0.08707249999986288,
+      "iqrMs": 0.03810424999983297,
+      "p90Ms": 0.10575000000001185,
+      "medianMetrics": {
+        "nodes": 60.5,
+        "valueTrials": 60.5,
+        "backtracks": 0,
+        "contradictions": 3,
+        "maxDepth": 55,
+        "candidateRemovals": 222,
+        "candidateRestorations": 68,
+        "arcRevisions": 689,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 15937.718583319353,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.30779150000000755,
+      "q1Ms": 0.2941980000001081,
+      "q3Ms": 0.3208640000000287,
+      "iqrMs": 0.026665999999920587,
+      "p90Ms": 0.3350826999999299,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 43,
+        "rowSelections": 43,
+        "emptyColumns": 0,
+        "covers": 172,
+        "uncovers": 0,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 3194.294223885639,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.3867915000000721,
+      "q1Ms": 0.3765619999999785,
+      "q3Ms": 0.45058300000013674,
+      "iqrMs": 0.07402100000015821,
+      "p90Ms": 0.6353538000001208,
+      "medianMetrics": {
+        "backtracks": 24,
+        "maxDepth": 51,
+        "rowSelections": 75,
+        "emptyColumns": 2,
+        "covers": 300,
+        "uncovers": 96,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2241.0440037950707,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.37410399999998845,
+      "q1Ms": 0.3511147499999083,
+      "q3Ms": 0.4115002499999605,
+      "iqrMs": 0.06038550000005216,
+      "p90Ms": 0.43181670000008127,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 55,
+        "rowSelections": 64,
+        "emptyColumns": 1,
+        "covers": 256,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2617.057720516528,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.34389600000008613,
+      "q1Ms": 0.33318724999992355,
+      "q3Ms": 0.3528647500000375,
+      "iqrMs": 0.019677500000113923,
+      "p90Ms": 0.3833881000000019,
+      "medianMetrics": {
+        "backtracks": 12,
+        "maxDepth": 55,
+        "rowSelections": 67,
+        "emptyColumns": 1,
+        "covers": 268,
+        "uncovers": 48,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2796.3869561969163,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.37610399999994115,
+      "q1Ms": 0.3586877500000014,
+      "q3Ms": 0.41825025000005667,
+      "iqrMs": 0.05956250000005525,
+      "p90Ms": 0.4624082999998563,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 57,
+        "rowSelections": 66,
+        "emptyColumns": 1,
+        "covers": 264,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2476.320188200436,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.3399584999999661,
+      "q1Ms": 0.32301074999998036,
+      "q3Ms": 0.3555310000000418,
+      "iqrMs": 0.032520250000061424,
+      "p90Ms": 0.37054129999987706,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 59,
+        "rowSelections": 59,
+        "emptyColumns": 0,
+        "covers": 236,
+        "uncovers": 0,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2911.632817479381,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.45762500000012096,
+      "q1Ms": 0.43880175000003874,
+      "q3Ms": 0.49058374999992793,
+      "iqrMs": 0.051781999999889194,
+      "p90Ms": 0.5489166999998359,
+      "medianMetrics": {
+        "backtracks": 36,
+        "maxDepth": 57,
+        "rowSelections": 93,
+        "emptyColumns": 2,
+        "covers": 372,
+        "uncovers": 144,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2031.5223192183857,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.2199375000000714,
+      "q1Ms": 0.20826025000002346,
+      "q3Ms": 0.2235937500000773,
+      "iqrMs": 0.015333500000053846,
+      "p90Ms": 0.2293752999999242,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 1,
+        "rowSelections": 0,
+        "emptyColumns": 1,
+        "covers": 0,
+        "uncovers": 0,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 4574.042309891185,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 5,
+      "algorithmId": "algorithm-x",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.3560420000000022,
+      "q1Ms": 0.32194800000002033,
+      "q3Ms": 0.41082275000013624,
+      "iqrMs": 0.08887475000011591,
+      "p90Ms": 0.4698452000000545,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 55,
+        "rowSelections": 65,
+        "emptyColumns": 1,
+        "covers": 260,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2705.3228444358842,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.10462500000005548,
+      "q1Ms": 0.09525000000002137,
+      "q3Ms": 0.11065649999994775,
+      "iqrMs": 0.015406499999926382,
+      "p90Ms": 0.11202920000007452,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 43,
+        "rowSelections": 43,
+        "emptyColumns": 0,
+        "covers": 172,
+        "uncovers": 0,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 9702.059456157533,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.14583350000009432,
+      "q1Ms": 0.1438752500000362,
+      "q3Ms": 0.1500620000000481,
+      "iqrMs": 0.006186750000011898,
+      "p90Ms": 0.15997979999991685,
+      "medianMetrics": {
+        "backtracks": 24,
+        "maxDepth": 51,
+        "rowSelections": 75,
+        "emptyColumns": 2,
+        "covers": 300,
+        "uncovers": 96,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 6642.6733305957105,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.12966700000009723,
+      "q1Ms": 0.12742699999995466,
+      "q3Ms": 0.13439600000009477,
+      "iqrMs": 0.006969000000140113,
+      "p90Ms": 0.13989609999985078,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 55,
+        "rowSelections": 64,
+        "emptyColumns": 1,
+        "covers": 256,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7652.081289588072,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.13877100000001974,
+      "q1Ms": 0.13348974999993857,
+      "q3Ms": 0.15027099999994675,
+      "iqrMs": 0.016781250000008185,
+      "p90Ms": 0.1592837000000145,
+      "medianMetrics": {
+        "backtracks": 12,
+        "maxDepth": 55,
+        "rowSelections": 67,
+        "emptyColumns": 1,
+        "covers": 268,
+        "uncovers": 48,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7008.926568878854,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.12931250000008276,
+      "q1Ms": 0.12477075000006721,
+      "q3Ms": 0.13238599999993994,
+      "iqrMs": 0.007615249999872731,
+      "p90Ms": 0.1339457999999695,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 57,
+        "rowSelections": 66,
+        "emptyColumns": 1,
+        "covers": 264,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7799.800949078065,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.11983300000008512,
+      "q1Ms": 0.11326025000005302,
+      "q3Ms": 0.12889549999999872,
+      "iqrMs": 0.0156352499999457,
+      "p90Ms": 0.13342920000003458,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 59,
+        "rowSelections": 59,
+        "emptyColumns": 0,
+        "covers": 236,
+        "uncovers": 0,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 8223.413703494916,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.18372899999997117,
+      "q1Ms": 0.1763542500000881,
+      "q3Ms": 0.19088549999997895,
+      "iqrMs": 0.01453124999989086,
+      "p90Ms": 0.2103877999998872,
+      "medianMetrics": {
+        "backtracks": 36,
+        "maxDepth": 57,
+        "rowSelections": 93,
+        "emptyColumns": 2,
+        "covers": 372,
+        "uncovers": 144,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 5349.020941952175,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.04022950000006631,
+      "q1Ms": 0.03919750000000022,
+      "q3Ms": 0.04307324999999196,
+      "iqrMs": 0.00387574999999174,
+      "p90Ms": 0.047129500000073675,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 1,
+        "rowSelections": 0,
+        "emptyColumns": 1,
+        "covers": 0,
+        "uncovers": 0,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 23951.981068340367,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 6,
+      "algorithmId": "dlx",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.13022900000004256,
+      "q1Ms": 0.11191675000003443,
+      "q3Ms": 0.14504150000001914,
+      "iqrMs": 0.033124749999984715,
+      "p90Ms": 0.1753167000000986,
+      "medianMetrics": {
+        "backtracks": 9,
+        "maxDepth": 55,
+        "rowSelections": 65,
+        "emptyColumns": 1,
+        "covers": 260,
+        "uncovers": 36,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 7956.367281825374,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.5974585000000161,
+      "q1Ms": 0.5847712500000171,
+      "q3Ms": 0.7455622500001482,
+      "iqrMs": 0.16079100000013113,
+      "p90Ms": 0.8845583999998665,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 0,
+        "decisions": 0,
+        "propagations": 729,
+        "conflicts": 0,
+        "variables": 729,
+        "clauses": 12026,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1422.2303131324506,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.612333499999977,
+      "q1Ms": 0.5749690000000669,
+      "q3Ms": 0.7336457500000506,
+      "iqrMs": 0.1586767499999837,
+      "p90Ms": 0.9772834000000442,
+      "medianMetrics": {
+        "backtracks": 2,
+        "maxDepth": 2,
+        "decisions": 2,
+        "propagations": 817,
+        "conflicts": 2,
+        "variables": 729,
+        "clauses": 12018,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1367.7626548819885,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.6588754999999082,
+      "q1Ms": 0.6064064999999914,
+      "q3Ms": 0.8146667499999865,
+      "iqrMs": 0.20826024999999504,
+      "p90Ms": 0.9242744000001948,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 2,
+        "decisions": 2,
+        "propagations": 791,
+        "conflicts": 1,
+        "variables": 729,
+        "clauses": 12014,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1377.5290572534695,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.6031455000000392,
+      "q1Ms": 0.5606249999999591,
+      "q3Ms": 0.6611872500000686,
+      "iqrMs": 0.10056225000010954,
+      "p90Ms": 0.7496951999999282,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 1,
+        "decisions": 1,
+        "propagations": 766,
+        "conflicts": 1,
+        "variables": 729,
+        "clauses": 12014,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1580.7052790814278,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.5997914999999239,
+      "q1Ms": 0.5621982500000513,
+      "q3Ms": 0.7590317500000197,
+      "iqrMs": 0.19683349999996835,
+      "p90Ms": 0.8745045000001027,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 1,
+        "decisions": 1,
+        "propagations": 781,
+        "conflicts": 1,
+        "variables": 729,
+        "clauses": 12012,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1476.7499745629889,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.5898125000001073,
+      "q1Ms": 0.5374684999999317,
+      "q3Ms": 0.7519999999999243,
+      "iqrMs": 0.21453149999999255,
+      "p90Ms": 1.0281543999999592,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 0,
+        "decisions": 0,
+        "propagations": 729,
+        "conflicts": 0,
+        "variables": 729,
+        "clauses": 12010,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1206.7031879408944,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.6609789999999975,
+      "q1Ms": 0.6040212499999029,
+      "q3Ms": 0.7499375000000157,
+      "iqrMs": 0.14591625000011277,
+      "p90Ms": 0.7969711000000188,
+      "medianMetrics": {
+        "backtracks": 2,
+        "maxDepth": 2,
+        "decisions": 3,
+        "propagations": 881,
+        "conflicts": 2,
+        "variables": 729,
+        "clauses": 12012,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1438.89198410547,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.7061669999999935,
+      "q1Ms": 0.5476877500000796,
+      "q3Ms": 0.8426044999999363,
+      "iqrMs": 0.2949167499998566,
+      "p90Ms": 1.079691400000115,
+      "medianMetrics": {
+        "backtracks": 0,
+        "maxDepth": 0,
+        "decisions": 0,
+        "propagations": 558,
+        "conflicts": 1,
+        "variables": 729,
+        "clauses": 12015,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 1272.0417809754745,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 7,
+      "algorithmId": "sat",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 70,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.6219580000000065,
+      "q1Ms": 0.5740107500000704,
+      "q3Ms": 0.7641667500000437,
+      "iqrMs": 0.19015599999997335,
+      "p90Ms": 0.9292333000000558,
+      "medianMetrics": {
+        "backtracks": 1,
+        "maxDepth": 1,
+        "decisions": 1,
+        "propagations": 773.5,
+        "conflicts": 1,
+        "variables": 729,
+        "clauses": 12014,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1384.1327827645166,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.16010349999999107,
+      "q1Ms": 0.1543645000001561,
+      "q3Ms": 0.16786400000012236,
+      "iqrMs": 0.013499499999966247,
+      "p90Ms": 0.17784590000001116,
+      "medianMetrics": {
+        "deductions": 43,
+        "deductionEliminations": 0,
+        "deductionPlacements": 43
+      },
+      "throughputPerS": 6116.365068703065,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.3528125000000273,
+      "q1Ms": 0.31126000000006115,
+      "q3Ms": 0.3967607499999417,
+      "iqrMs": 0.08550074999988055,
+      "p90Ms": 0.5182749999999601,
+      "medianMetrics": {
+        "deductions": 57,
+        "deductionEliminations": 10,
+        "deductionPlacements": 51
+      },
+      "throughputPerS": 2664.623788428859,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.4438749999999345,
+      "q1Ms": 0.4173232500000381,
+      "q3Ms": 0.5358124999998495,
+      "iqrMs": 0.11848924999981136,
+      "p90Ms": 0.595170499999972,
+      "medianMetrics": {
+        "deductions": 59,
+        "deductionEliminations": 11,
+        "deductionPlacements": 55
+      },
+      "throughputPerS": 2048.4637853112554,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.5714169999999967,
+      "q1Ms": 0.5452809999999886,
+      "q3Ms": 0.5875937499999964,
+      "iqrMs": 0.04231275000000778,
+      "p90Ms": 0.6740162999999597,
+      "medianMetrics": {
+        "deductions": 57,
+        "deductionEliminations": 3,
+        "deductionPlacements": 55
+      },
+      "throughputPerS": 1692.4892573475945,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "stalled": 10
+      },
+      "medianMs": 0.6097495000000208,
+      "q1Ms": 0.5977397499999597,
+      "q3Ms": 0.6611669999999776,
+      "iqrMs": 0.06342725000001792,
+      "p90Ms": 0.8796497000000499,
+      "medianMetrics": {
+        "deductions": 33,
+        "deductionEliminations": 6,
+        "deductionPlacements": 30
+      },
+      "throughputPerS": 1501.9241149836969,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.2840414999999439,
+      "q1Ms": 0.2721874999999727,
+      "q3Ms": 0.30968775000002324,
+      "iqrMs": 0.03750025000005053,
+      "p90Ms": 0.3498790999999755,
+      "medianMetrics": {
+        "deductions": 59,
+        "deductionEliminations": 0,
+        "deductionPlacements": 59
+      },
+      "throughputPerS": 3359.8391040251663,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.34047899999995934,
+      "q1Ms": 0.3167607499999576,
+      "q3Ms": 0.37735424999991096,
+      "iqrMs": 0.06059349999995334,
+      "p90Ms": 0.39963299999999435,
+      "medianMetrics": {
+        "deductions": 61,
+        "deductionEliminations": 10,
+        "deductionPlacements": 57
+      },
+      "throughputPerS": 2848.9354810128348,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.018333499999982905,
+      "q1Ms": 0.017302499999971133,
+      "q3Ms": 0.023000000000024556,
+      "iqrMs": 0.005697500000053424,
+      "p90Ms": 0.028616400000123568,
+      "medianMetrics": {
+        "deductions": 0,
+        "deductionEliminations": 0,
+        "deductionPlacements": 0
+      },
+      "throughputPerS": 43596.54017861426,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 8,
+      "algorithmId": "logic",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 60,
+        "stalled": 10,
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.3587915000000521,
+      "q1Ms": 0.23677099999997608,
+      "q3Ms": 0.5415832499998601,
+      "iqrMs": 0.304812249999884,
+      "p90Ms": 0.6048162999998795,
+      "medianMetrics": {
+        "deductions": 57,
+        "deductionEliminations": 4.5,
+        "deductionPlacements": 53
+      },
+      "throughputPerS": 2707.1003689608706,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "rated-easy",
+      "puzzleLabel": "Easy",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.1647499999999127,
+      "q1Ms": 0.1572085000000527,
+      "q3Ms": 0.17431250000007026,
+      "iqrMs": 0.01710400000001755,
+      "p90Ms": 0.17962090000005446,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 43,
+        "deductionEliminations": 0,
+        "deductionPlacements": 43,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 5991.460969825839,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "rated-medium",
+      "puzzleLabel": "Medium",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.3230624999999918,
+      "q1Ms": 0.31354124999995747,
+      "q3Ms": 0.39736425000003806,
+      "iqrMs": 0.08382300000008058,
+      "p90Ms": 0.4256042000000093,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 57,
+        "deductionEliminations": 10,
+        "deductionPlacements": 51,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2811.819539671479,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "rated-hard",
+      "puzzleLabel": "Hard",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.4565830000000233,
+      "q1Ms": 0.43698925000001054,
+      "q3Ms": 0.5139374999999688,
+      "iqrMs": 0.07694824999995831,
+      "p90Ms": 0.6887417000000028,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 59,
+        "deductionEliminations": 11,
+        "deductionPlacements": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2001.2179412391029,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "rated-expert",
+      "puzzleLabel": "Expert",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.5902289999999653,
+      "q1Ms": 0.546801500000015,
+      "q3Ms": 0.6418340000000171,
+      "iqrMs": 0.09503250000000207,
+      "p90Ms": 0.707583099999897,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 57,
+        "deductionEliminations": 3,
+        "deductionPlacements": 55,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1658.3632419144067,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "requires-search",
+      "puzzleLabel": "Requires search",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.7039794999999458,
+      "q1Ms": 0.6428129999999896,
+      "q3Ms": 0.7997609999999327,
+      "iqrMs": 0.15694799999994302,
+      "p90Ms": 0.828008000000193,
+      "medianMetrics": {
+        "nodes": 36,
+        "valueTrials": 36,
+        "backtracks": 8,
+        "contradictions": 1,
+        "maxDepth": 27,
+        "candidateRemovals": 52,
+        "candidateRestorations": 17,
+        "deductions": 33,
+        "deductionEliminations": 6,
+        "deductionPlacements": 30,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 1394.861803369376,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "minimal",
+      "puzzleLabel": "Minimal",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.26404150000007576,
+      "q1Ms": 0.2609062500000334,
+      "q3Ms": 0.2772914999999898,
+      "iqrMs": 0.016385249999956386,
+      "p90Ms": 0.2948916999999824,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 59,
+        "deductionEliminations": 0,
+        "deductionPlacements": 59,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 3657.0880217195554,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "anti-naive",
+      "puzzleLabel": "Anti-naive",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "solved": 10
+      },
+      "medianMs": 0.355833500000017,
+      "q1Ms": 0.3330832499999019,
+      "q3Ms": 0.4077809999999431,
+      "iqrMs": 0.0746977500000412,
+      "p90Ms": 0.42404159999999813,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 61,
+        "deductionEliminations": 10,
+        "deductionPlacements": 57,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2648.510596823555,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": "unsatisfiable",
+      "puzzleLabel": "Unsatisfiable",
+      "n": 10,
+      "completed": 10,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10
+      },
+      "medianMs": 0.019854500000008102,
+      "q1Ms": 0.016885499999887088,
+      "q3Ms": 0.02683350000000928,
+      "iqrMs": 0.009948000000122192,
+      "p90Ms": 0.02992499999991196,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 0,
+        "deductionEliminations": 0,
+        "deductionPlacements": 0,
+        "solutionsFound": 0
+      },
+      "throughputPerS": 45368.75725909473,
+      "belowResolution": false
+    },
+    {
+      "configIndex": 9,
+      "algorithmId": "hybrid",
+      "puzzleId": null,
+      "puzzleLabel": "All puzzles",
+      "n": 80,
+      "completed": 80,
+      "timeouts": 0,
+      "errors": 0,
+      "completionRate": 1,
+      "timeoutRate": 0,
+      "statuses": {
+        "unsatisfiable": 10,
+        "solved": 70
+      },
+      "medianMs": 0.34791649999999663,
+      "q1Ms": 0.24089575000010655,
+      "q3Ms": 0.546801500000015,
+      "iqrMs": 0.3059057499999085,
+      "p90Ms": 0.6881582999999866,
+      "medianMetrics": {
+        "nodes": 0,
+        "valueTrials": 0,
+        "backtracks": 0,
+        "contradictions": 0,
+        "maxDepth": 0,
+        "candidateRemovals": 0,
+        "candidateRestorations": 0,
+        "deductions": 57,
+        "deductionEliminations": 4.5,
+        "deductionPlacements": 53,
+        "solutionsFound": 1
+      },
+      "throughputPerS": 2653.209147668212,
+      "belowResolution": false
+    }
+  ]
+}

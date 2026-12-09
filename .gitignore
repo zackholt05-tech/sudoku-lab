@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/blob-report/
 
 # next.js
 /.next/
@@ -19,6 +22,16 @@
 
 # production
 /build
+
+# generated runtime assets (copied from node_modules at build time)
+/public/ort/
+
+# research pipeline outputs
+/research/.venv/
+/research/runs/
+/research/data/
+__pycache__/
+*.pyc
 
 # misc
 .DS_Store
@@ -36,13 +49,7 @@ yarn-error.log*
 # vercel
 .vercel
 
-# session memory
-.remember/
-
-# claude code local preview config
-.claude/
-
-# design source material (optimized runtime copies ship in public/)
+# local design source material (not part of the app)
 /karg-expansion/
 /matrix-expansion/
 /severance-expansion/

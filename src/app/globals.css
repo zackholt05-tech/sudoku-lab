@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/*
+ * Sudoku Lab design tokens.
+ *
+ * Mineral-graphite base with an oxidized-copper interaction accent. Components
+ * use semantic tokens only, so changing the accent means editing this file.
+ * Visualization colors are separate from UI semantics: a perceptual
+ * sequential ramp (viridis-derived) and the Okabe-Ito categorical set, always
+ * paired with a redundant encoding (label, dash, symbol) in charts.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #101112;
+  --panel: #181a1c;
+  --elevated: #212326;
+  --line: #303337;
+  --line-strong: #575c61;
+  --fg: #f0f1f0;
+  --fg-2: #b5b9bc;
+  --fg-3: #92999f;
+  --accent: #e0a07a;
+  --accent-surface: #34261f;
+  --accent-ink: #1b1209;
+  --given: #f0f1f0;
+  --entered: #e0a07a;
+  --ok: #80c8a2;
+  --warn: #e8c47c;
+  --err: #f19092;
+  --err-surface: #3a1f21;
+  --ok-surface: #1d2e25;
+  --warn-surface: #352d1b;
+
+  /* board overlays (layered under digits, never over focus) */
+  --peer: rgb(240 241 240 / 0.045);
+  --same: rgb(224 160 122 / 0.16);
+  --selected: rgb(224 160 122 / 0.28);
+  --hint-src: rgb(232 196 124 / 0.2);
+  --hint-dst: rgb(128 200 162 / 0.26);
+
+  /* Visualization ramps (validated; see docs/metrics.md § Charts).
+     Sequential: one hue (blue), low → high; dark mode anchors low values at the surface.
+     Ordinal (difficulty): one hue (teal), Easy → Expert.
+     Categorical: fixed slot order, never cycled. */
+  --viz-seq-0: #0e3d7e;
+  --viz-seq-1: #1757ac;
+  --viz-seq-2: #2370cd;
+  --viz-seq-3: #338ced;
+  --viz-seq-4: #6aabf1;
+  --viz-seq-5: #9dc8f7;
+  --viz-seq-6: #cce3fd;
+  /* Ink on each sequential step (WCAG ≥ 4.9:1 for candidate digits). */
+  --viz-seq-ink-0: #ffffff;
+  --viz-seq-ink-1: #ffffff;
+  --viz-seq-ink-2: #ffffff;
+  --viz-seq-ink-3: #181a1c;
+  --viz-seq-ink-4: #181a1c;
+  --viz-seq-ink-5: #181a1c;
+  --viz-seq-ink-6: #181a1c;
+  --viz-ord-1: #1d7a66;
+  --viz-ord-2: #2aa489;
+  --viz-ord-3: #62c7ae;
+  --viz-ord-4: #a6e3d2;
+  --viz-cat-1: #338ced;
+  --viz-cat-2: #e76624;
+  --viz-cat-3: #00a888;
+  --viz-cat-4: #d28e05;
+  --viz-cat-5: #e24d8b;
+  --viz-cat-6: #0aac23;
+  --viz-cat-7: #9887ef;
+  --viz-cat-8: #eb6263;
+  --viz-grid: #2a2d30;
+  --viz-axis: #474b50;
+  --viz-mask: #1f2123;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f3f3f1;
+  --panel: #ffffff;
+  --elevated: #e8e9e7;
+  --line: #d9dbd9;
+  --line-strong: #848a8d;
+  --fg: #1b1d1f;
+  --fg-2: #50575b;
+  --fg-3: #636a6d;
+  --accent: #9b4d29;
+  --accent-surface: #f5e5da;
+  --accent-ink: #ffffff;
+  --given: #25282b;
+  --entered: #9b4d29;
+  --ok: #246e47;
+  --warn: #8a5b08;
+  --err: #a82e38;
+  --err-surface: #f8e1e2;
+  --ok-surface: #dcefe4;
+  --warn-surface: #f6ecd6;
+
+  --peer: rgb(27 29 31 / 0.045);
+  --same: rgb(155 77 41 / 0.12);
+  --selected: rgb(155 77 41 / 0.22);
+  --hint-src: rgb(138 91 8 / 0.16);
+  --hint-dst: rgb(36 110 71 / 0.18);
+
+  --viz-seq-0: #cce3fd;
+  --viz-seq-1: #9dc8f7;
+  --viz-seq-2: #6aabf1;
+  --viz-seq-3: #338ced;
+  --viz-seq-4: #2370cd;
+  --viz-seq-5: #1757ac;
+  --viz-seq-6: #0e3d7e;
+  --viz-seq-ink-0: #1b1d1f;
+  --viz-seq-ink-1: #1b1d1f;
+  --viz-seq-ink-2: #1b1d1f;
+  --viz-seq-ink-3: #1b1d1f;
+  --viz-seq-ink-4: #ffffff;
+  --viz-seq-ink-5: #ffffff;
+  --viz-seq-ink-6: #ffffff;
+  --viz-ord-1: #6cc3ad;
+  --viz-ord-2: #2f9e86;
+  --viz-ord-3: #16775f;
+  --viz-ord-4: #0b4f3e;
+  --viz-cat-1: #257de0;
+  --viz-cat-2: #f47230;
+  --viz-cat-3: #00b894;
+  --viz-cat-4: #f2a600;
+  --viz-cat-5: #ee7fac;
+  --viz-cat-6: #008a17;
+  --viz-cat-7: #6a4ce2;
+  --viz-cat-8: #ec4647;
+  --viz-grid: #e7e8e6;
+  --viz-axis: #b9bdbf;
+  --viz-mask: #eeefed;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-ink: var(--accent-ink);
+  --color-given: var(--given);
+  --color-entered: var(--entered);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-err-surface: var(--err-surface);
+  --color-ok-surface: var(--ok-surface);
+  --color-warn-surface: var(--warn-surface);
+
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-spacemono), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-display: var(--font-geom), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Keep focused or scrolled-to content clear of the sticky header and the mobile module bar. */
+    scroll-padding-top: 3.5rem;
+    scroll-padding-bottom: 5rem;
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-bottom: 0;
+    }
+  }
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--accent-surface);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  /* tracked uppercase for brief instrument labels only */
+  .label-instrument {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .num-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

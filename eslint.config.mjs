@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated or local-only, never committed:
+    "public/ort/**", // ONNX Runtime assets copied from node_modules
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 
