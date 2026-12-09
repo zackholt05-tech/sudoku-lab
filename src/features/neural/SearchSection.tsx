@@ -18,7 +18,7 @@ import { isCancelled } from '@/workers/client';
 import { neural } from '@/workers/neural-client';
 import { fmtInt } from './data';
 import { GuidedChart } from './GuidedChart';
-import { ensureModel } from './models';
+import { allowDownloads, ensureModel } from './models';
 import { SectionHead } from './NeuralScreen';
 
 const BUDGET = { maxNodes: 200_000, maxMs: 10_000 };
@@ -34,6 +34,7 @@ export function SearchSection({ input, solution, models, entry }: { input: Board
   useEffect(() => setLanes(null), [entry.id]);
 
   const run = async () => {
+    allowDownloads();
     ctrl.current?.abort();
     const c = new AbortController();
     ctrl.current = c;

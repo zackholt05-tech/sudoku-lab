@@ -20,10 +20,11 @@ import { neural } from '@/workers/neural-client';
 import type { PuzzleSource } from '../sources/load';
 import { AttentionControls, type AttentionPick, attentionRow } from './AttentionControls';
 import { CellInspector } from './CellInspector';
-import { TRAIN_CLUES } from './data';
+import { ORT_WASM_GZIP_BYTES } from '@/ml/runtime-size';
+import { TRAIN_CLUES, fmtBytes } from './data';
 import { exportRun } from './exportRun';
 import { ModelPicker } from './ModelPicker';
-import { ensureModel, useModelLoad } from './models';
+import { allowDownloads, ensureModel, useDownloadsAllowed, useModelLoad } from './models';
 import { type BoardView, ProbBoard, ScaleLegend } from './ProbBoard';
 
 type Run = { key: string } & ({ status: 'loading' } | { status: 'failed'; message: string } | { status: 'ready'; outputs: Record<string, OutputTensor>; ms: number });
@@ -54,12 +55,13 @@ export function Workbench({
   const [revealed, setRevealed] = useState(false);
   const [attention, setAttention] = useState<AttentionPick>({ on: false, layer: 0, head: 'mean' });
   const load = useModelLoad(entry.id);
+  const allowed = useDownloadsAllowed();
   const givensKey = encodeBoard(input);
   const runKey = `${entry.id}|${givensKey}`;
   const run: Run = result.key === runKey ? result : { key: runKey, status: 'loading' };
 
   useEffect(() => {
-    if (!check.ok) return;
+    if (!check.ok || !allowed) return;
     let live = true;
     const key = `${entry.id}|${givensKey}`;
     ensureModel(entry)
@@ -72,7 +74,7 @@ export function Workbench({
     return () => {
       live = false;
     };
-  }, [entry, givensKey, check.ok]);
+  }, [entry, givensKey, check.ok, allowed]);
 
   const outputs = run.status === 'ready' ? run.outputs : null;
   const roundSpec = entry.outputs.find((o) => o.schema === 'rounds-81x9-logits-v1');
@@ -126,7 +128,14 @@ export function Workbench({
             playerCells={playerCells}
             label={`${source.title}, read by ${entry.title}. Use the arrow keys to move between cells.`}
           />
-          {run.status !== 'ready' ? (
+          {!allowed ? (
+            <div className="absolute inset-x-0 bottom-0 m-3 flex flex-wrap items-center gap-3 text-plate px-4 py-3 text-[13px] text-fg-2">
+              <span>Data saver is on, so no model has been downloaded.</span>
+              <Button size="sm" variant="primary" onClick={allowDownloads}>
+                Run {entry.title} (up to {fmtBytes(ORT_WASM_GZIP_BYTES + entry.bytes)})
+              </Button>
+            </div>
+          ) : run.status !== 'ready' ? (
             <div className="absolute inset-x-0 bottom-0 m-3 text-plate px-4 py-3 text-[13px] text-fg-2" role="status">
               {run.status === 'failed'
                 ? <span className="text-err">{run.message}</span>

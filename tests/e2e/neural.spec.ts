@@ -1,8 +1,9 @@
 /**
  * Neural Lab end to end: the page is reachable from the module menu, the
  * hero and workbench run real models in the worker, the search comparison
- * completes, a model that fails its checksum is refused, and no other page
- * downloads the runtime or a model.
+ * completes, a model that fails its checksum is refused, Save-Data holds
+ * every download until the visitor asks, and no other page downloads the
+ * runtime or a model.
  */
 import { expect, test } from '@playwright/test';
 
@@ -64,6 +65,29 @@ test('a model that fails its checksum is not run', async ({ page }) => {
   const workbench = page.locator('section[aria-labelledby="workbench"]');
   await expect(workbench.getByText('The downloaded model does not match its published SHA-256 checksum. It was not run.')).toBeVisible({ timeout: RUN_TIMEOUT });
   await expect(page.getByText(/^Round 8 of 8/)).toHaveCount(0);
+});
+
+test('with Save-Data on, nothing heavy downloads until the visitor asks', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'navigator.connection is Chromium only');
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'connection', { configurable: true, get: () => ({ saveData: true }) });
+  });
+  const heavy: string[] = [];
+  page.on('request', (r) => {
+    if (/\.wasm(\?|$)|\.onnx(\?|$)/.test(r.url())) heavy.push(r.url());
+  });
+  await page.goto('/neural-lab/');
+  const hero = page.getByRole('figure').first();
+  const workbench = page.locator('section[aria-labelledby="workbench"]');
+  await expect(hero.getByText('Data saver is on, so nothing has been downloaded.')).toBeVisible();
+  await expect(workbench.getByText('Data saver is on, so no model has been downloaded.')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(heavy).toEqual([]);
+  // One answer covers the page: the hero's button also lets the workbench run.
+  await hero.getByRole('button', { name: /^Load the model/ }).click();
+  await expect(hero.getByText(/^Forward pass [\d.]+ ms on this device$/)).toBeVisible({ timeout: RUN_TIMEOUT });
+  await expect(workbench.getByText('Forward pass', { exact: true }).locator('..')).not.toContainText('—', { timeout: RUN_TIMEOUT });
+  expect(heavy.some((u) => /\.wasm/.test(u))).toBe(true);
 });
 
 test('other pages never download the runtime or a model', async ({ page }) => {

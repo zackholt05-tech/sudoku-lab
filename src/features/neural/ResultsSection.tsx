@@ -17,7 +17,7 @@ export const REPO = 'https://github.com/zackholt05-tech/sudoku-lab';
 
 const BLURB: Record<string, string> = {
   mlp: 'Reads the whole board as one flat vector. No notion of rows, columns or boxes.',
-  cnn: 'Slides small filters over the grid, so it sees neighbours but not whole rows at once.',
+  cnn: 'Stacks four layers of 3×3 filters, just enough to span the grid, with no rows, columns or boxes built in.',
   gnn: 'Each cell passes messages to the 20 cells it shares a unit with, four times.',
   rrn: 'The same message passing with shared weights, repeated for eight rounds.',
   transformer: 'Every cell attends to every other cell, learning which ones matter.',

@@ -27,9 +27,11 @@ interface NeuralStore {
   /** First measured download of the runtime binary in this page. */
   runtime: LoadInfo['runtimeTransfer'];
   runtimeVersion: string | null;
+  /** The visitor agreed to downloads on this page despite Save-Data. */
+  downloadsAllowed: boolean;
 }
 
-export const useNeural = create<NeuralStore>(() => ({ manifest: { status: 'loading' }, models: {}, runtime: null, runtimeVersion: null }));
+export const useNeural = create<NeuralStore>(() => ({ manifest: { status: 'loading' }, models: {}, runtime: null, runtimeVersion: null, downloadsAllowed: false }));
 
 const setModel = (id: string, s: ModelLoad) => useNeural.setState((st) => ({ models: { ...st.models, [id]: s } }));
 
@@ -93,6 +95,18 @@ export const useModelLoad = (id: string): ModelLoad => useNeural((s) => s.models
 
 /** The visitor asked the browser to save data: load nothing until asked. */
 export function prefersSaveData(): boolean {
+  if (typeof navigator === 'undefined') return false;
   const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return c?.saveData === true;
+}
+
+/** One opt-in for the whole page: once the visitor agrees, every section may download. */
+export function allowDownloads(): void {
+  useNeural.setState({ downloadsAllowed: true });
+}
+
+/** Whether a section may download the runtime and models without asking first. */
+export function useDownloadsAllowed(): boolean {
+  const allowed = useNeural((s) => s.downloadsAllowed);
+  return allowed || !prefersSaveData();
 }

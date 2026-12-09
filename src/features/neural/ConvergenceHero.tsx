@@ -19,7 +19,7 @@ import { DotLoader } from '@/components/fx/DotLoader';
 import { Button, cx } from '@/components/ui/primitives';
 import { neural } from '@/workers/neural-client';
 import { RESULTS, fmtBytes, fmtParams } from './data';
-import { ensureModel, loadManifest, prefersSaveData, useModelLoad } from './models';
+import { allowDownloads, ensureModel, loadManifest, useDownloadsAllowed, useModelLoad } from './models';
 import { ProbBoard } from './ProbBoard';
 
 const HERO_MODEL = 'rrn-small';
@@ -60,7 +60,7 @@ export function ConvergenceHero() {
   const open = givens.filter((v) => !v).length;
   const prior = useMemo(() => summarize(decode(givens, new Float32Array(CELLS * 9), 'masked'), givens, solution), [givens, solution]);
   const [state, setState] = useState<HeroState>({ status: 'starting' });
-  const [asked, setAsked] = useState(false);
+  const allowed = useDownloadsAllowed();
   const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [round, setRound] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -69,7 +69,7 @@ export function ConvergenceHero() {
   useEffect(() => {
     let live = true;
     (async () => {
-      if (!asked && prefersSaveData()) return setState({ status: 'waiting' });
+      if (!allowed) return setState({ status: 'waiting' });
       const manifest = await loadManifest();
       const entry = manifest.models.find((m) => m.id === HERO_MODEL);
       if (!entry) throw new Error('The recurrent model is missing from the registry.');
@@ -88,7 +88,7 @@ export function ConvergenceHero() {
     return () => {
       live = false;
     };
-  }, [asked, givens, solution, prior, reduced]);
+  }, [allowed, givens, solution, prior, reduced]);
 
   const rounds = state.status === 'ready' ? state.rounds : null;
   const last = rounds ? rounds.length - 1 : 8;
@@ -118,7 +118,7 @@ export function ConvergenceHero() {
         />
         {state.status !== 'ready' ? (
           <div className="absolute inset-x-0 bottom-0 m-3 text-plate px-4 py-3 text-[13px] text-fg-2">
-            <HeroStatus state={state} load={load} onLoad={() => setAsked(true)} />
+            <HeroStatus state={state} load={load} onLoad={allowDownloads} />
           </div>
         ) : null}
       </div>

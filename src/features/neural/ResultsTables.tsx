@@ -90,7 +90,7 @@ export function ParityTable() {
     <Panel title="Browser against Python">
       <DataTable columns={columns} rows={rows} caption="Scores from the browser runtime and from the Python evaluation on the same puzzles" rowKey={(r) => `${r.id}|${r.c}`} />
       <p className="mt-3 text-[12px] leading-relaxed text-fg-3">
-        Every published model re-scored on whole cohorts with the ONNX runtime and decoder this page uses (under Node, single-threaded WebAssembly).
+        Every supervised model re-scored on whole cohorts with the ONNX runtime and decoder this page uses (under Node, single-threaded WebAssembly).
         Revision {PARITY.cohorts[cohorts[0]].environment.revision}.
       </p>
     </Panel>
