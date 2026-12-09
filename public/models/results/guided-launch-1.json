@@ -1,0 +1,839 @@
+{
+ "format": "guided-results-1",
+ "plan": "launch-1",
+ "search": {
+  "version": "guided-1",
+  "engine": "Depth-first search, MRV variable order (first cell on ties), forward checking; the value order is the only difference between rows.",
+  "modelOrder": "The model runs on the current board at every decision with two or more legal digits; those digits are tried in order of its score, ties by digit. No digit is ever skipped, and solutions are checked against the corpus's verified solution.",
+  "budget": {
+   "maxNodes": 200000,
+   "maxMs": 20000
+  }
+ },
+ "corpus": {
+  "id": "launch-1",
+  "sha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89",
+  "sampleSeed": 1,
+  "perCohort": 100
+ },
+ "environment": {
+  "runtime": "onnxruntime-web 1.31.1 (WebAssembly, 1 thread) under Node v24.18.0",
+  "platform": "darwin 25.6.0",
+  "cpu": "Apple M1 Pro",
+  "revision": "1fbf67e",
+  "measuredAt": "2026-12-09T14:05:07.551Z",
+  "note": "Times are from this machine under Node, not a browser; node and backtrack counts do not depend on the machine."
+ },
+ "cohorts": {
+  "test": {
+   "puzzles": 100,
+   "poolSize": 3181,
+   "orders": [
+    {
+     "id": "mrv-ascending",
+     "label": "MRV + FC, ascending digits",
+     "model": null,
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 191.15,
+      "median": 65,
+      "p90": 491,
+      "max": 2163
+     },
+     "backtracks": {
+      "mean": {
+       "value": 124.1,
+       "lo": 70.5,
+       "hi": 186.73,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 10,
+      "p90": 383,
+      "zeroShare": 0.41
+     },
+     "modelCalls": {
+      "mean": 0,
+      "median": 0
+     },
+     "modelMs": {
+      "median": 0,
+      "mean": 0
+     },
+     "totalMs": {
+      "median": 0.06802049999942028,
+      "mean": 0.1625916300000574,
+      "p90": 0.512707999999293
+     },
+     "vsAscending": {
+      "fewerNodes": 0,
+      "sameNodes": 1,
+      "moreNodes": 0,
+      "meanNodeDifference": {
+       "value": 0,
+       "lo": 0,
+       "hi": 0,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-lcv",
+     "label": "MRV + FC, LCV",
+     "model": null,
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 224.73,
+      "median": 61,
+      "p90": 406,
+      "max": 3148
+     },
+     "backtracks": {
+      "mean": {
+       "value": 153.03,
+       "lo": 74.8,
+       "hi": 250.15,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 6,
+      "p90": 325,
+      "zeroShare": 0.44
+     },
+     "modelCalls": {
+      "mean": 0,
+      "median": 0
+     },
+     "modelMs": {
+      "median": 0,
+      "mean": 0
+     },
+     "totalMs": {
+      "median": 0.07006249999994907,
+      "mean": 0.20448172999995676,
+      "p90": 0.5807089999998425
+     },
+     "vsAscending": {
+      "fewerNodes": 0.35,
+      "sameNodes": 0.39,
+      "moreNodes": 0.26,
+      "meanNodeDifference": {
+       "value": 33.58,
+       "lo": -34.19,
+       "hi": 122.07,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-mlp-small",
+     "label": "MRV + FC, MLP order",
+     "model": "mlp-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 262.17,
+      "median": 80.5,
+      "p90": 570,
+      "max": 2733
+     },
+     "backtracks": {
+      "mean": {
+       "value": 189.04,
+       "lo": 102.63,
+       "hi": 293.83,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 23.5,
+      "p90": 458,
+      "zeroShare": 0.37
+     },
+     "modelCalls": {
+      "mean": 22.34,
+      "median": 4
+     },
+     "modelMs": {
+      "median": 0.47985349999999016,
+      "mean": 2.2564878599999645
+     },
+     "totalMs": {
+      "median": 0.5774579999999219,
+      "mean": 2.5605187799999407,
+      "p90": 5.934959000000163
+     },
+     "vsAscending": {
+      "fewerNodes": 0.27,
+      "sameNodes": 0.36,
+      "moreNodes": 0.37,
+      "meanNodeDifference": {
+       "value": 71.02,
+       "lo": 6.18,
+       "hi": 158.53,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-cnn-small",
+     "label": "MRV + FC, CNN order",
+     "model": "cnn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 218.58,
+      "median": 74,
+      "p90": 603,
+      "max": 2517
+     },
+     "backtracks": {
+      "mean": {
+       "value": 148.65,
+       "lo": 85.51,
+       "hi": 223.69,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 16.5,
+      "p90": 500,
+      "zeroShare": 0.37
+     },
+     "modelCalls": {
+      "mean": 19.37,
+      "median": 4
+     },
+     "modelMs": {
+      "median": 3.125228999999763,
+      "mean": 13.682839280000092
+     },
+     "totalMs": {
+      "median": 3.2033539999999903,
+      "mean": 14.01138539000001,
+      "p90": 38.537374999999884
+     },
+     "vsAscending": {
+      "fewerNodes": 0.34,
+      "sameNodes": 0.36,
+      "moreNodes": 0.3,
+      "meanNodeDifference": {
+       "value": 27.43,
+       "lo": -21,
+       "hi": 98.26,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-gnn-small",
+     "label": "MRV + FC, Graph neural network order",
+     "model": "gnn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 154.58,
+      "median": 56.5,
+      "p90": 329,
+      "max": 2268
+     },
+     "backtracks": {
+      "mean": {
+       "value": 92.44,
+       "lo": 40.48,
+       "hi": 157.98,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 0,
+      "p90": 263,
+      "zeroShare": 0.57
+     },
+     "modelCalls": {
+      "mean": 12.37,
+      "median": 3.5
+     },
+     "modelMs": {
+      "median": 9.54300049999938,
+      "mean": 30.581027560000052
+     },
+     "totalMs": {
+      "median": 9.608249500000056,
+      "mean": 30.78378503000002,
+      "p90": 60.967750000000706
+     },
+     "vsAscending": {
+      "fewerNodes": 0.45,
+      "sameNodes": 0.36,
+      "moreNodes": 0.19,
+      "meanNodeDifference": {
+       "value": -36.57,
+       "lo": -89.89,
+       "hi": 21.65,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-rrn-small",
+     "label": "MRV + FC, Recurrent relational network order",
+     "model": "rrn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 96.54,
+      "median": 54,
+      "p90": 147,
+      "max": 1183
+     },
+     "backtracks": {
+      "mean": {
+       "value": 40.08,
+       "lo": 15.5,
+       "hi": 73.02,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 0,
+      "p90": 88,
+      "zeroShare": 0.84
+     },
+     "modelCalls": {
+      "mean": 7.05,
+      "median": 3
+     },
+     "modelMs": {
+      "median": 17.816915999999992,
+      "mean": 41.045103590000075
+     },
+     "totalMs": {
+      "median": 17.91185449999989,
+      "mean": 41.18349173000008,
+      "p90": 71.57433300000002
+     },
+     "vsAscending": {
+      "fewerNodes": 0.49,
+      "sameNodes": 0.39,
+      "moreNodes": 0.12,
+      "meanNodeDifference": {
+       "value": -94.61,
+       "lo": -155.52,
+       "hi": -44.95,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-transformer-small",
+     "label": "MRV + FC, Transformer order",
+     "model": "transformer-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 191.27,
+      "median": 74,
+      "p90": 422,
+      "max": 2571
+     },
+     "backtracks": {
+      "mean": {
+       "value": 124.24,
+       "lo": 68.95,
+       "hi": 189.69,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 16.5,
+      "p90": 327,
+      "zeroShare": 0.37
+     },
+     "modelCalls": {
+      "mean": 16.37,
+      "median": 4
+     },
+     "modelMs": {
+      "median": 10.322624999999903,
+      "mean": 41.35845917
+     },
+     "totalMs": {
+      "median": 10.430875000000015,
+      "mean": 41.59375878000002,
+      "p90": 100.47383400000035
+     },
+     "vsAscending": {
+      "fewerNodes": 0.34,
+      "sameNodes": 0.33,
+      "moreNodes": 0.33,
+      "meanNodeDifference": {
+       "value": 0.12,
+       "lo": -59.93,
+       "hi": 73.49,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    }
+   ]
+  },
+  "ood-search": {
+   "puzzles": 100,
+   "poolSize": 3000,
+   "orders": [
+    {
+     "id": "mrv-ascending",
+     "label": "MRV + FC, ascending digits",
+     "model": null,
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 350.53,
+      "median": 195,
+      "p90": 860,
+      "max": 2480
+     },
+     "backtracks": {
+      "mean": {
+       "value": 268.1,
+       "lo": 198.1,
+       "hi": 349.32,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 127.5,
+      "p90": 713,
+      "zeroShare": 0.04
+     },
+     "modelCalls": {
+      "mean": 0,
+      "median": 0
+     },
+     "modelMs": {
+      "median": 0,
+      "mean": 0
+     },
+     "totalMs": {
+      "median": 0.16902049999953306,
+      "mean": 0.2768287699995926,
+      "p90": 0.8186249999998836
+     },
+     "vsAscending": {
+      "fewerNodes": 0,
+      "sameNodes": 1,
+      "moreNodes": 0,
+      "meanNodeDifference": {
+       "value": 0,
+       "lo": 0,
+       "hi": 0,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-lcv",
+     "label": "MRV + FC, LCV",
+     "model": null,
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 387.66,
+      "median": 193.5,
+      "p90": 865,
+      "max": 2656
+     },
+     "backtracks": {
+      "mean": {
+       "value": 300.79,
+       "lo": 218.72,
+       "hi": 407.15,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 128,
+      "p90": 733,
+      "zeroShare": 0.09
+     },
+     "modelCalls": {
+      "mean": 0,
+      "median": 0
+     },
+     "modelMs": {
+      "median": 0,
+      "mean": 0
+     },
+     "totalMs": {
+      "median": 0.1756039999982022,
+      "mean": 0.3597608899996703,
+      "p90": 0.7146659999998519
+     },
+     "vsAscending": {
+      "fewerNodes": 0.5,
+      "sameNodes": 0.06,
+      "moreNodes": 0.44,
+      "meanNodeDifference": {
+       "value": 37.13,
+       "lo": -45.91,
+       "hi": 137.6,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-mlp-small",
+     "label": "MRV + FC, MLP order",
+     "model": "mlp-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 379.5,
+      "median": 235,
+      "p90": 911,
+      "max": 2568
+     },
+     "backtracks": {
+      "mean": {
+       "value": 295.47,
+       "lo": 214.96,
+       "hi": 382.26,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 161,
+      "p90": 787,
+      "zeroShare": 0.05
+     },
+     "modelCalls": {
+      "mean": 31.94,
+      "median": 17.5
+     },
+     "modelMs": {
+      "median": 1.651186000002781,
+      "mean": 3.0952980699993167
+     },
+     "totalMs": {
+      "median": 1.8613750000004075,
+      "mean": 3.4559900399998513,
+      "p90": 6.731332999999722
+     },
+     "vsAscending": {
+      "fewerNodes": 0.49,
+      "sameNodes": 0.03,
+      "moreNodes": 0.48,
+      "meanNodeDifference": {
+       "value": 28.97,
+       "lo": -40.67,
+       "hi": 101.82,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-cnn-small",
+     "label": "MRV + FC, CNN order",
+     "model": "cnn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 411.34,
+      "median": 233.5,
+      "p90": 935,
+      "max": 2590
+     },
+     "backtracks": {
+      "mean": {
+       "value": 322.58,
+       "lo": 236.58,
+       "hi": 417.71,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 162,
+      "p90": 786,
+      "zeroShare": 0.07
+     },
+     "modelCalls": {
+      "mean": 37.09,
+      "median": 17.5
+     },
+     "modelMs": {
+      "median": 12.55831350000517,
+      "mean": 26.900772620000154
+     },
+     "totalMs": {
+      "median": 12.758187999999791,
+      "mean": 27.31996414999963,
+      "p90": 74.24737500000629
+     },
+     "vsAscending": {
+      "fewerNodes": 0.43,
+      "sameNodes": 0.09,
+      "moreNodes": 0.48,
+      "meanNodeDifference": {
+       "value": 60.81,
+       "lo": -29.1,
+       "hi": 150.77,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-gnn-small",
+     "label": "MRV + FC, Graph neural network order",
+     "model": "gnn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 290.5,
+      "median": 156,
+      "p90": 701,
+      "max": 1891
+     },
+     "backtracks": {
+      "mean": {
+       "value": 213.91,
+       "lo": 154.01,
+       "hi": 288.35,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 95,
+      "p90": 587,
+      "zeroShare": 0.21
+     },
+     "modelCalls": {
+      "mean": 26.3,
+      "median": 11.5
+     },
+     "modelMs": {
+      "median": 28.520895000005112,
+      "mean": 66.28299893000116
+     },
+     "totalMs": {
+      "median": 28.76245800000106,
+      "mean": 66.65644790000016,
+      "p90": 153.75533300000097
+     },
+     "vsAscending": {
+      "fewerNodes": 0.6,
+      "sameNodes": 0.08,
+      "moreNodes": 0.32,
+      "meanNodeDifference": {
+       "value": -60.03,
+       "lo": -149.31,
+       "hi": 32.05,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-rrn-small",
+     "label": "MRV + FC, Recurrent relational network order",
+     "model": "rrn-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 283.25,
+      "median": 118.5,
+      "p90": 701,
+      "max": 1891
+     },
+     "backtracks": {
+      "mean": {
+       "value": 207.8,
+       "lo": 138.32,
+       "hi": 283.98,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 59.5,
+      "p90": 576,
+      "zeroShare": 0.37
+     },
+     "modelCalls": {
+      "mean": 25.6,
+      "median": 11
+     },
+     "modelMs": {
+      "median": 62.751375999998345,
+      "mean": 154.4680570099995
+     },
+     "totalMs": {
+      "median": 62.88981249999779,
+      "mean": 155.02460875999978,
+      "p90": 381.03675000000294
+     },
+     "vsAscending": {
+      "fewerNodes": 0.66,
+      "sameNodes": 0.05,
+      "moreNodes": 0.29,
+      "meanNodeDifference": {
+       "value": -67.28,
+       "lo": -170.21,
+       "hi": 25.8,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    },
+    {
+     "id": "mrv-transformer-small",
+     "label": "MRV + FC, Transformer order",
+     "model": "transformer-small",
+     "solvedVerified": {
+      "value": 1,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999,
+      "k": 100,
+      "n": 100
+     },
+     "budgetReached": 0,
+     "fallbacks": 0,
+     "nodes": {
+      "mean": 404.31,
+      "median": 207.5,
+      "p90": 1108,
+      "max": 2630
+     },
+     "backtracks": {
+      "mean": {
+       "value": 316.18,
+       "lo": 226.72,
+       "hi": 416.42,
+       "n": 100,
+       "resamples": 1000
+      },
+      "median": 142,
+      "p90": 949,
+      "zeroShare": 0.07
+     },
+     "modelCalls": {
+      "mean": 36.37,
+      "median": 16
+     },
+     "modelMs": {
+      "median": 41.666062499985856,
+      "mean": 95.8238976899992
+     },
+     "totalMs": {
+      "median": 41.932082999996055,
+      "mean": 96.45864793000001,
+      "p90": 268.89120900000125
+     },
+     "vsAscending": {
+      "fewerNodes": 0.4,
+      "sameNodes": 0.02,
+      "moreNodes": 0.58,
+      "meanNodeDifference": {
+       "value": 53.78,
+       "lo": -46.93,
+       "hi": 154.99,
+       "n": 100,
+       "resamples": 1000
+      }
+     }
+    }
+   ]
+  }
+ }
+}

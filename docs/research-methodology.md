@@ -162,6 +162,31 @@ hashes, config hash, seeds, selection score, training environment, the
 repository revision and a fingerprint of the training code. Import refuses
 outputs whose model-defining code differs from the local tree.
 
+## Browser checks and guided search
+
+Two Node scripts run the released models with the browser's own runtime
+(onnxruntime-web, WebAssembly, one thread) and the app's TypeScript
+encoder and decoder. Their outputs are in `public/models/results/`, with
+the revision and machine they ran on.
+
+- **Decode parity** (`scripts/eval-parity.ts`, `parity-launch-1.json`).
+  One-shot masked predictions of every released model on every puzzle of
+  the test and ood-search cohorts. Cell accuracy and the exact-match count
+  equal the Python evaluation's for every model on both cohorts (cell
+  accuracy to four decimals; exact-match counts identical).
+- **Guided search** (`scripts/eval-guided.ts`, `guided-launch-1.json`,
+  per-puzzle records in `research/results/launch-1/guided-records.csv`).
+  MRV with forward checking, where only the value order changes:
+  ascending, LCV, or each model's probabilities for the chosen cell, on a
+  seeded sample of 100 puzzles per cohort. Every solution matches the
+  corpus solution. On the test sample, the RRN order is the only one whose
+  95% interval for the mean node difference from ascending excludes zero
+  (−95 nodes, [−156, −45]); on ood-search no order's does. LCV does no
+  better than ascending on either sample. Every model order costs far more
+  time than ascending (median 18 ms per test puzzle for the RRN against
+  0.07 ms), because the model runs at every branching decision. Fewer
+  nodes on some puzzles is the finding; faster solving is not.
+
 ## Compute
 
 Training runs on a free notebook GPU (Colab or Kaggle) at no cost; nothing

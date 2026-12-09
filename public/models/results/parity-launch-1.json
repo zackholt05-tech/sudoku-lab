@@ -1,0 +1,195 @@
+{
+ "format": "parity-results-1",
+ "plan": "launch-1",
+ "method": "One-shot masked argmax (first maximum on ties) of every released model, decoded by src/ml/decode.ts, on every puzzle of the cohort; compared with the Python evaluation of the same puzzles (PyTorch on the training GPU).",
+ "corpus": {
+  "id": "launch-1",
+  "sha256": "e1109a1cf0406d51606b0aa2c70286df0ae5407faa8b5ea69211283b8b914f89"
+ },
+ "cohorts": {
+  "test": {
+   "puzzles": 3181,
+   "environment": {
+    "runtime": "onnxruntime-web 1.31.1 (WebAssembly, 1 thread) under Node v24.18.0",
+    "platform": "darwin 25.6.0",
+    "cpu": "Apple M1 Pro",
+    "revision": "1fbf67e",
+    "measuredAt": "2026-12-09T14:05:46.313Z"
+   },
+   "models": {
+    "mlp-small": {
+     "browser": {
+      "cellAccuracy": 0.4270532794768225,
+      "correctCells": 71048,
+      "unresolvedCells": 166368,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.4270532794768225,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3181
+     },
+     "cellAccuracyDifference": 0
+    },
+    "cnn-small": {
+     "browser": {
+      "cellAccuracy": 0.5581602231198307,
+      "correctCells": 92860,
+      "unresolvedCells": 166368,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.5581602231198307,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3181
+     },
+     "cellAccuracyDifference": 0
+    },
+    "gnn-small": {
+     "browser": {
+      "cellAccuracy": 0.7820374110405848,
+      "correctCells": 130106,
+      "unresolvedCells": 166368,
+      "exactMatch": 0.07324740647595096,
+      "exactPuzzles": 233
+     },
+     "python": {
+      "cellAccuracy": 0.7820374110405848,
+      "exactMatch": 0.07324740647595096,
+      "exactPuzzles": 233,
+      "puzzles": 3181
+     },
+     "cellAccuracyDifference": 0
+    },
+    "rrn-small": {
+     "browser": {
+      "cellAccuracy": 0.8776146855164455,
+      "correctCells": 146007,
+      "unresolvedCells": 166368,
+      "exactMatch": 0.3813266268469035,
+      "exactPuzzles": 1213
+     },
+     "python": {
+      "cellAccuracy": 0.8776146855164455,
+      "exactMatch": 0.3813266268469035,
+      "exactPuzzles": 1213,
+      "puzzles": 3181
+     },
+     "cellAccuracyDifference": 0
+    },
+    "transformer-small": {
+     "browser": {
+      "cellAccuracy": 0.559554722061935,
+      "correctCells": 93092,
+      "unresolvedCells": 166368,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.559554722061935,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3181
+     },
+     "cellAccuracyDifference": 0
+    }
+   }
+  },
+  "ood-search": {
+   "puzzles": 3000,
+   "environment": {
+    "runtime": "onnxruntime-web 1.31.1 (WebAssembly, 1 thread) under Node v24.18.0",
+    "platform": "darwin 25.6.0",
+    "cpu": "Apple M1 Pro",
+    "revision": "1fbf67e",
+    "measuredAt": "2026-12-09T14:06:22.502Z"
+   },
+   "models": {
+    "mlp-small": {
+     "browser": {
+      "cellAccuracy": 0.37422881686841075,
+      "correctCells": 62296,
+      "unresolvedCells": 166465,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.37422881686841075,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3000
+     },
+     "cellAccuracyDifference": 0
+    },
+    "cnn-small": {
+     "browser": {
+      "cellAccuracy": 0.49676508575376205,
+      "correctCells": 82694,
+      "unresolvedCells": 166465,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.49676508575376205,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3000
+     },
+     "cellAccuracyDifference": 0
+    },
+    "gnn-small": {
+     "browser": {
+      "cellAccuracy": 0.6540954555011564,
+      "correctCells": 108884,
+      "unresolvedCells": 166465,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.6540954555011564,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3000
+     },
+     "cellAccuracyDifference": 0
+    },
+    "rrn-small": {
+     "browser": {
+      "cellAccuracy": 0.7143183251734598,
+      "correctCells": 118909,
+      "unresolvedCells": 166465,
+      "exactMatch": 0.01,
+      "exactPuzzles": 30
+     },
+     "python": {
+      "cellAccuracy": 0.7143183251734598,
+      "exactMatch": 0.01,
+      "exactPuzzles": 30,
+      "puzzles": 3000
+     },
+     "cellAccuracyDifference": 0
+    },
+    "transformer-small": {
+     "browser": {
+      "cellAccuracy": 0.49976271288258795,
+      "correctCells": 83193,
+      "unresolvedCells": 166465,
+      "exactMatch": 0,
+      "exactPuzzles": 0
+     },
+     "python": {
+      "cellAccuracy": 0.49976271288258795,
+      "exactMatch": 0,
+      "exactPuzzles": 0,
+      "puzzles": 3000
+     },
+     "cellAccuracyDifference": 0
+    }
+   }
+  }
+ }
+}
