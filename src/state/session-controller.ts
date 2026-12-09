@@ -293,6 +293,20 @@ export class SessionController {
     return this.writer.flush();
   }
 
+  /**
+   * Stop for good without saving again (the session is being deleted).
+   * Resolves once writes already in flight have finished, so storage can be
+   * cleared afterwards without this controller writing the session back.
+   */
+  async discard(): Promise<void> {
+    if (this.disposed) return;
+    if (this.timer) clearInterval(this.timer);
+    this.clock.stop();
+    this.disposed = true;
+    await this.writer.flush();
+    this.listeners.clear();
+  }
+
   async dispose(): Promise<void> {
     if (this.disposed) return;
     if (this.timer) clearInterval(this.timer);

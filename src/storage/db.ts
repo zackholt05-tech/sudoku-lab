@@ -44,6 +44,7 @@ export interface Backend {
   clearSessions(): Promise<void>;
   getMeta<T>(key: string): Promise<T | undefined>;
   putMeta<T>(key: string, value: T): Promise<void>;
+  deleteMeta(key: string): Promise<void>;
   putRecord(store: 'benchmarks' | 'models' | 'metricCache', value: { id: string }): Promise<void>;
   listRecords<T>(store: 'benchmarks' | 'models' | 'metricCache'): Promise<T[]>;
   deleteRecords(store: 'benchmarks' | 'models' | 'metricCache', ids?: string[]): Promise<void>;
@@ -114,6 +115,10 @@ class IdbBackend implements Backend {
 
   async putMeta<T>(key: string, value: T): Promise<void> {
     await this.db.put('meta', { key, value });
+  }
+
+  async deleteMeta(key: string): Promise<void> {
+    await this.db.delete('meta', key);
   }
 
   async putRecord(store: 'benchmarks' | 'models' | 'metricCache', value: { id: string }): Promise<void> {
@@ -194,6 +199,9 @@ class MemoryBackend implements Backend {
   }
   async putMeta<T>(key: string, value: T) {
     this.meta.set(key, structuredClone(value));
+  }
+  async deleteMeta(key: string) {
+    this.meta.delete(key);
   }
   async putRecord(store: keyof MemoryBackend['records'], value: { id: string }) {
     this.records[store].set(value.id, structuredClone(value));

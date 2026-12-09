@@ -6,12 +6,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ConfirmDialog, Dialog } from '@/components/ui/Dialog';
+import { Dialog } from '@/components/ui/Dialog';
 import { Button, SegmentedControl, Switch } from '@/components/ui/primitives';
 import { TRACKS } from '@/features/audio/tracks';
 import { syncAudio } from '@/features/audio/engine';
 import { useApp } from '@/state/app-store';
-import { exportSessions, importSessions } from '@/storage/repository';
+import { ResetHistoryDialog, downloadSessionsExport } from '@/features/history/ResetHistory';
+import { importSessions } from '@/storage/repository';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -25,7 +26,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export function SettingsDialog() {
   const { dialog, openDialog, prefs, setPrefs, storage, bumpSessions } = useApp();
   const [dataMsg, setDataMsg] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const d = prefs.defaults;
   const setDefault = (patch: Partial<typeof d>) => setPrefs((p) => ({ defaults: { ...p.defaults, ...patch } }));
@@ -38,14 +39,8 @@ export function SettingsDialog() {
 
   async function doExport() {
     if (!storage.backend) return;
-    const bundle = await exportSessions(storage.backend);
-    const blob = new Blob([JSON.stringify(bundle)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `sudoku-lab-export-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    setDataMsg(`Exported ${bundle.sessions.length} sessions.`);
+    const n = await downloadSessionsExport(storage.backend);
+    setDataMsg(`Exported ${n} sessions.`);
   }
 
   async function doImport(file: File) {
@@ -59,15 +54,6 @@ export function SettingsDialog() {
     } catch (err) {
       setDataMsg(err instanceof Error ? err.message : 'Import failed.');
     }
-  }
-
-  async function doDelete() {
-    setConfirmDelete(false);
-    if (!storage.backend) return;
-    await storage.backend.clearSessions();
-    await storage.backend.deleteRecords('metricCache');
-    bumpSessions();
-    setDataMsg('All sessions on this device were deleted.');
   }
 
   return (
@@ -209,8 +195,8 @@ export function SettingsDialog() {
             <Button size="sm" onClick={() => fileRef.current?.click()} disabled={!storage.backend}>
               Import sessions
             </Button>
-            <Button size="sm" variant="danger" onClick={() => setConfirmDelete(true)} disabled={!storage.backend}>
-              Delete all sessions
+            <Button size="sm" variant="danger" onClick={() => setConfirmReset(true)} disabled={!storage.backend}>
+              Reset history
             </Button>
             <input
               ref={fileRef}
@@ -231,16 +217,11 @@ export function SettingsDialog() {
           ) : null}
         </Section>
       </Dialog>
-      <ConfirmDialog
-        open={confirmDelete}
-        title="Delete all sessions?"
-        confirmLabel="Delete everything"
-        danger
-        onConfirm={() => void doDelete()}
-        onCancel={() => setConfirmDelete(false)}
-      >
-        This removes every session, its replay history and cached metrics from this browser. Export first if you want a copy. Preferences are kept.
-      </ConfirmDialog>
+      <ResetHistoryDialog
+        open={confirmReset}
+        onClose={() => setConfirmReset(false)}
+        onReset={(n) => setDataMsg(`History reset: ${n} ${n === 1 ? 'session' : 'sessions'} deleted.`)}
+      />
     </>
   );
 }

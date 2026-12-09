@@ -17,6 +17,7 @@ import { HistoryNotices } from '@/features/history/HistoryNotices';
 import { ActivitySection } from './ActivitySection';
 import { CharacteristicsSection } from './CharacteristicsSection';
 import { type AnalyticsFilter, DEFAULT_FILTER, cohortRows, exportRows, toHistoryFilter, totals } from './derive';
+import { ResetHistoryDialog } from '@/features/history/ResetHistory';
 import { FilterBar } from './FilterBar';
 import { Overview, type WindowN } from './Overview';
 import { SessionSection } from './SessionSection';
@@ -28,6 +29,7 @@ export function AnalyticsScreen() {
   const history = useHistory();
   const [filter, setFilter] = useState<AnalyticsFilter>(DEFAULT_FILTER);
   const [window, setWindow] = useState<WindowN>(10);
+  const [confirmReset, setConfirmReset] = useState(false);
   const all = useMemo(() => history.data?.entries ?? [], [history.data]);
   const today = new Date().toISOString().slice(0, 10);
   const entries = useMemo(() => applyFilter(all, toHistoryFilter(filter, today)), [all, filter, today]);
@@ -76,14 +78,21 @@ export function AnalyticsScreen() {
     );
 
   const { unreadable, legacy } = history.data;
+  const resetButton = (
+    <Button size="sm" variant="ghost" onClick={() => setConfirmReset(true)}>
+      Reset history
+    </Button>
+  );
+  const resetDialog = <ResetHistoryDialog open={confirmReset} onClose={() => setConfirmReset(false)} />;
   if (!all.length)
     return (
-      <Shell>
+      <Shell actions={legacy || unreadable.length ? resetButton : undefined}>
         <HistoryNotices unreadable={unreadable} legacy={legacy} />
         <EmptyState title="No solve history yet" action={<Link href="/play/" className="text-sm text-accent underline-offset-2 hover:underline">Play a puzzle</Link>}>
           Analytics is built from the games you play on this device. After your first completion you will see solve time, accuracy, move latency, stalls and where
           on the board you spent your time. Personal bests and trends appear once you have completed unassisted, first-attempt games.
         </EmptyState>
+        {resetDialog}
       </Shell>
     );
 
@@ -97,6 +106,7 @@ export function AnalyticsScreen() {
           <Button size="sm" variant="ghost" onClick={() => exportAs('json')} disabled={!entries.length}>
             Export JSON
           </Button>
+          {resetButton}
         </div>
       }
     >
@@ -119,6 +129,7 @@ export function AnalyticsScreen() {
           <EmptyState title="No sessions match these filters" action={<Button size="sm" onClick={() => setFilter(DEFAULT_FILTER)}>Reset filters</Button>} />
         )}
       </div>
+      {resetDialog}
     </Shell>
   );
 }

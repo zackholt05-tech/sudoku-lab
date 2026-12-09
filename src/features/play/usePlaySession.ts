@@ -13,7 +13,8 @@ import { type PuzzleSnapshot, latestActiveSession } from '@/domain/sessions/sess
 import { type DifficultyLabel, PUZZLE_SCHEMA_VERSION, type PuzzleRecord } from '@/domain/sudoku/puzzle';
 import { useApp } from '@/state/app-store';
 import { type ControllerSnapshot, SessionController, nextAttempt } from '@/state/session-controller';
-import { type SessionClaim, claimSession, takeOverSession } from '@/storage/tabs';
+import type { Backend } from '@/storage/db';
+import { type SessionClaim, claimSession, onTabMessage, takeOverSession } from '@/storage/tabs';
 import { isCancelled } from '@/workers/client';
 import { engine } from '@/workers/engine-client';
 
@@ -56,6 +57,8 @@ export function usePlaySession() {
 
   // Release requests from other tabs are routed to whichever controller is current.
   const releaseRef = useRef<() => void>(() => {});
+  // True between the two phases of a history reset (see storage/reset.ts).
+  const resettingRef = useRef(false);
 
   /**
    * Make `c` the current controller. Writes are enabled only once this tab
@@ -63,6 +66,12 @@ export function usePlaySession() {
    * tabs never append events to the same session.
    */
   const adopt = useCallback(async (c: SessionController, claim?: SessionClaim) => {
+    if (resettingRef.current) {
+      // History is being reset: a game that finished loading meanwhile must not be saved.
+      claim?.release();
+      await c.discard();
+      return;
+    }
     const old = ctlRef.current;
     if (old && old !== c) await old.dispose(); // final save before letting go of the lock
     if (claimRef.current && claimRef.current !== claim) claimRef.current.release();
@@ -166,34 +175,58 @@ export function usePlaySession() {
     void refreshReadOnly();
   }, [sessionsVersion]);
 
-  // Initial load: resume the most recent active session, else start one.
+  /** Resume the most recent active session, else start a new one. */
+  const loadLatest = useEffectEvent(async (backend: Backend, stale: () => boolean) => {
+    const { sessions } = await backend.listSessions();
+    const active = latestActiveSession(sessions);
+    if (stale()) return;
+    if (active) {
+      const r = await SessionController.open(backend, active.id, deps(), { readOnly: true });
+      if (stale()) {
+        if (r.ok) void r.controller.dispose();
+        return;
+      }
+      if (r.ok) {
+        await adopt(r.controller);
+        return;
+      }
+      setNotice(`Your last game could not be resumed: ${r.reason} A new puzzle was started; the saved data was kept.`);
+    }
+    await startNew({ kind: 'random', target: useApp.getState().prefs.lastTarget });
+  });
+
+  // Initial load.
   useEffect(() => {
     if (!prefsLoaded) return;
     let cancelled = false;
     void (async () => {
       const backend = await initStorage();
-      const { sessions } = await backend.listSessions();
-      const active = latestActiveSession(sessions);
-      if (cancelled) return;
-      if (active) {
-        const r = await SessionController.open(backend, active.id, deps(), { readOnly: true });
-        if (cancelled) {
-          if (r.ok) void r.controller.dispose();
-          return;
-        }
-        if (r.ok) {
-          await adopt(r.controller);
-          return;
-        }
-        setNotice(`Your last game could not be resumed: ${r.reason} A new puzzle was started; the saved data was kept.`);
-      }
-      await startNew({ kind: 'random', target: useApp.getState().prefs.lastTarget });
+      await loadLatest(backend, () => cancelled);
     })();
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefsLoaded]);
+  }, [prefsLoaded, initStorage]); // initStorage is a stable store action
+
+  // History reset from any tab: drop the open game without saving and let go of
+  // its lock (`stop`), then load again once storage is empty (`done`).
+  const onHistoryReset = useEffectEvent(async (phase: 'stop' | 'done') => {
+    if (phase === 'stop') {
+      resettingRef.current = true;
+      const c = ctlRef.current;
+      ctlRef.current = null;
+      setController(null);
+      setPhase('loading');
+      setNotice(null);
+      await c?.discard();
+      claimRef.current?.release();
+      claimRef.current = null;
+      return;
+    }
+    resettingRef.current = false;
+    await loadLatest(await initStorage(), () => false);
+  });
+  useEffect(() => onTabMessage((m) => (m.type === 'history-reset' ? void onHistoryReset(m.phase) : undefined)), []);
 
   // Dispose on unmount.
   useEffect(

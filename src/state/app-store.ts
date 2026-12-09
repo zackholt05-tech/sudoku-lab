@@ -64,7 +64,8 @@ export const useApp = create<AppState>((set, get) => ({
     if (!tabListener) {
       tabListener = true;
       onTabMessage((m) => {
-        if (m.type === 'sessions-changed') set((s) => ({ sessionsVersion: s.sessionsVersion + 1 }));
+        if (m.type === 'sessions-changed' || (m.type === 'history-reset' && m.phase === 'done'))
+          set((s) => ({ sessionsVersion: s.sessionsVersion + 1 }));
       });
       // Other tabs' preference changes. The storage event carries the new value
       // itself; re-reading localStorage on a broadcast can return a stale copy

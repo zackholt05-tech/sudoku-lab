@@ -10,6 +10,9 @@
  * BroadcastChannel also announces session list changes so History, Analytics
  * and Review stay current across tabs. Where Web Locks are unavailable the tab
  * proceeds as owner (single-tab assumption) and still broadcasts changes.
+ *
+ * Resetting history is announced in two phases: `stop` (every tab discards its
+ * open game and lets go of its lock) and `done` (storage is empty; tabs reload).
  */
 
 const CHANNEL = 'sudoku-lab';
@@ -17,7 +20,8 @@ const lockName = (sessionId: string) => `sudoku-lab:session:${sessionId}`;
 
 export type TabMessage =
   | { type: 'sessions-changed'; sessionId?: string }
-  | { type: 'release-request'; sessionId: string };
+  | { type: 'release-request'; sessionId: string }
+  | { type: 'history-reset'; phase: 'stop' | 'done' };
 
 type Listener = (m: TabMessage) => void;
 
@@ -35,6 +39,12 @@ function getChannel(): BroadcastChannel | null {
 
 export function broadcast(m: TabMessage): void {
   getChannel()?.postMessage(m);
+}
+
+/** Send to other tabs and to this tab's own listeners (BroadcastChannel skips the sender). */
+export function announce(m: TabMessage): void {
+  for (const l of [...listeners]) l(m);
+  broadcast(m);
 }
 
 export function onTabMessage(l: Listener): () => void {
@@ -99,4 +109,26 @@ export async function takeOverSession(sessionId: string, onReleaseRequested: () 
     await new Promise((r) => setTimeout(r, 150));
   }
   return { owned: false, release: () => {} };
+}
+
+/**
+ * Wait (bounded) until no tab holds any of these sessions, then hold them all.
+ * Returns the claims, or null if some tab did not let go in time.
+ */
+export async function claimAllWhenFree(sessionIds: readonly string[], timeoutMs = 5000): Promise<SessionClaim[] | null> {
+  const claims: SessionClaim[] = [];
+  const deadline = Date.now() + timeoutMs;
+  for (const id of sessionIds) {
+    let claim = await claimSession(id, () => {});
+    while (!claim.owned && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 100));
+      claim = await claimSession(id, () => {});
+    }
+    if (!claim.owned) {
+      for (const c of claims) c.release();
+      return null;
+    }
+    claims.push(claim);
+  }
+  return claims;
 }
