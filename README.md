@@ -1,112 +1,76 @@
-# Sudoku Space
+# Sudoku Lab
 
-A deep-space Sudoku built with Next.js, React, and TypeScript — synthwave audio, a
-neon futuristic board, and a realistic animated starfield. Four difficulty tiers driven
-by a **technique-graded generator** (every puzzle is proven to have a unique solution and
-to be solvable by logic alone), plus the full gamified toolkit: pencil marks, hints,
-lives, scoring & combos, timer, best times, achievements, and a deterministic daily
-challenge.
+A Sudoku research workstation by Zackary Holt. Play with hints that explain themselves, replay your
+decisions, trace classical solvers step by step and see how much information each placement removes.
+Everything runs and is stored in your browser: no accounts, no backend, no tracking.
 
-**Play it:** deployed on Vercel.
+**Live:** [sudoku-space.vercel.app](https://sudoku-space.vercel.app)
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=next.js) ![License](https://img.shields.io/badge/license-MIT-4fe0ff)
+## Modules
 
-## Features
-
-- **Four difficulties — really.** `easy · medium · hard · extreme` are graded by the set
-  of human techniques a puzzle actually requires (naked/hidden singles → locked
-  candidates → pairs/triples → X-wing → XY-wing), not by counting givens. Puzzles that
-  can't be solved without guessing are **rejected and regenerated**, so difficulty means
-  something.
-- **Guaranteed-unique puzzles.** Every generated board is verified to have exactly one
-  solution before it reaches you.
-- **Pencil marks.** Manual notes plus an optional **auto-candidates** mode that maintains
-  them as you play.
-- **Assists.** A next-logical-move **hint** engine, conflict / peer / same-number
-  highlighting, undo / redo, and erase.
-- **A real settings menu.** Music and effects **volume**, 3-strikes vs unlimited mistakes,
-  auto-notes, auto-erase pencil marks, related-cell highlighting, the timer, and the theme.
-- **Gamification.** Score with combos and speed / unit-completion bonuses, a timer,
-  per-difficulty best times and win stats, unlockable achievements with toasts, and a
-  **daily challenge** with a streak (same puzzle for everyone, every day).
-- **Themes.** Swap the entire look, background, and soundtrack between **Deep Space** and
-  **Karg** — a data-analytics brand theme with an electric-blue data-grid board, mono
-  numerals, a live data-network background, and its own synth score. Gameplay is identical
-  across themes, and the theme system is a registry so more can be added.
-- **Audio.** Original in-code synth soundtracks (a dreamy synthwave loop for Deep Space, a
-  cooler data-processing loop for Karg) and reactive SFX — each with its own volume and mute.
-- **Deep-space visuals.** A dedicated animated starfield canvas (nebula, Milky-Way dust
-  band, twinkling parallax stars) behind an angular neon board. Respects
-  `prefers-reduced-motion`.
-- **Runs entirely in your browser.** Puzzle generation happens off the main thread in a
-  Web Worker; best times, stats, achievements, the daily streak, and an in-progress game
-  all persist to `localStorage`. No backend, no accounts, no tracking.
-
-## Controls
-
-| Input | Action |
+| Module | What it does |
 | --- | --- |
-| Click / tap a cell | Select |
-| `1`–`9` | Enter a digit (or a pencil mark in notes mode) |
-| `Backspace` / `Delete` / `0` | Erase |
-| Arrow keys | Move selection |
+| **Play** | Solve generated, daily, seeded or imported puzzles. Every hint names its technique and shows the evidence cells before it changes the board. Sessions resume after a reload. |
+| **Analytics** | Solve times, accuracy, stalls and where on the board your attention goes, across every stored session, with a 53-week activity grid. |
+| **Information** | Candidate entropy per cell and unit, and how many bits each placement removes from the puzzle. |
+| **Laboratory** | Backtracking, constraint propagation, exact cover and SAT on the same puzzle, traced event by event and benchmarked. |
+| **Neural Lab** | In training. Graph, recurrent and transformer models that will run in the browser and be compared with the classical solvers. |
+| **Review** | Replay a finished session move by move, with each action classified and the evidence behind it. |
+
+## Keyboard
+
+| Keys | Action |
+| --- | --- |
+| `1`–`9` | Place a digit, or toggle a note in notes mode |
+| Arrow keys | Move between cells |
+| `Backspace` / `Delete` | Clear the cell (digit first, then notes) |
 | `N` | Toggle notes mode |
-| `H` | Hint |
-| `Ctrl/⌘ + Z` | Undo |
-| `Ctrl/⌘ + Shift + Z` or `Ctrl/⌘ + Y` | Redo |
+| `Ctrl/⌘ Z` | Undo |
+| `Ctrl/⌘ Shift Z` or `Ctrl Y` | Redo |
+| `H` | Open a hint |
+| `Z` | Toggle Zen (can be turned off in settings) |
+| `Space` | Pause or resume (when the board has focus) |
+| `Esc` | Close the inspector or dialog, or exit Zen |
 
 ## Getting started
 
+Requires Node 22 or later.
+
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
 
 ```bash
-npm run build    # production build
-npm start        # serve the production build
-npm test         # run the Vitest suite
+npm run build        # static export to out/
+npm start            # serve out/ on http://localhost:3000
+npm run lint
+npm run typecheck
+npm test             # unit tests (Vitest)
+npm run test:e2e     # end-to-end tests (Playwright); build first
+npm run bench        # solver benchmarks
 ```
 
-Requires Node 18+.
+## How it is built
 
-## How it works
+Next.js 16 as a static export, React 19, TypeScript, Tailwind CSS 4 and zustand.
 
-The Sudoku engine lives in `sudoku/` as **pure, DOM-free, unit-tested TypeScript**, so its
-logic (and especially the generator's grading) is validated in Node before any UI runs.
+- `src/domain/` holds the engine as plain TypeScript with no DOM: the board model, candidates,
+  deduction techniques, the generator and difficulty rating, the solvers, metrics and session analysis.
+- `src/workers/` runs the engine, the analysis and the laboratory in Web Workers, off the main thread.
+- `src/storage/` keeps sessions and settings in IndexedDB, validated against schemas on read.
+- `src/features/` has one folder per module; `src/components/` has the board, charts, shell and effects.
+- `research/` is the Python pipeline that trains and exports the Neural Lab models. See
+  [research/README.md](research/README.md).
 
-- **`rng.ts`** — a seeded `mulberry32` PRNG + string hash, for reproducible generation and
-  the daily puzzle.
-- **`grid.ts`** — index math, the 27 units, peer sets, and bitmask candidate helpers.
-- **`solver.ts`** — an MRV backtracking solver plus `countSolutions(grid, cap)` for
-  uniqueness checks.
-- **`techniques.ts`** — ranked human techniques used for **both grading and hints**; each
-  returns the concrete move it found.
-- **`generator.ts`** — builds a random full solution via band / stack / digit transforms,
-  digs holes while keeping the solution unique, then grades the result. It only returns a
-  puzzle that lands in the requested tier.
-- **`generator.worker.ts`** — runs generation off-thread. `lib/puzzleSource.ts` serves an
-  instant puzzle from a precomputed **bank** (`puzzles.ts`) and quietly swaps in a freshly
-  generated one, so "New Game" never hangs.
-- **`daily.ts`** — maps a date → seed → deterministic puzzle.
-- **`game.ts` / `scoring.ts`** — the pure game reducer (place / note / auto-notes /
-  undo-redo / mistakes / win) and the score math.
+## Methodology
 
-The UI is plain **React DOM** (a CSS-grid board — accessible and keyboard-friendly); the
-only `<canvas>` is the background starfield. State flows through a tiny
-`useSyncExternalStore` store (`lib/store.ts`).
-
-### Regenerating the puzzle bank
-
-```bash
-npx tsx scripts/genbank.ts   # rewrites sudoku/puzzles.ts
-```
-
-## Tech
-
-Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tone.js · Vitest · deployed on
-Vercel.
+- [Difficulty rating and generation](docs/rating.md)
+- [Metrics](docs/metrics.md)
+- [Information](docs/information.md)
+- [Solvers](docs/solver-methodology.md)
+- [Neural Lab research](docs/research-methodology.md)
 
 ## License
 
-[MIT](./LICENSE).
+[MIT](./LICENSE)
