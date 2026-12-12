@@ -20,6 +20,19 @@ test.describe('Landing', () => {
     await expect(html).not.toHaveAttribute('data-theme', before ?? '');
   });
 
+  test('theme toggle turns half a revolution between themes', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const ring = page.locator('header .tgl .ring');
+    const halves = page.locator('header .tgl .halves');
+    // matrix(-1, ~0, ~0, -1, 0, 0) is a 180° turn either way; anything else would leave the seam on the wrong side.
+    await expect(ring).toHaveCSS('transform', /^matrix\(-1, /);
+    await expect(halves).toHaveCSS('transform', /^matrix\(-1, /);
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+    await expect(ring).toHaveCSS('transform', 'none');
+    await expect(halves).toHaveCSS('transform', 'none');
+  });
+
   test('pauses the replay and scrubs it', async ({ page }) => {
     await page.goto('/');
     const pause = page.getByRole('button', { name: 'Pause the replay' });

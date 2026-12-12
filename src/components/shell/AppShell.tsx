@@ -9,9 +9,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
-import { IconHelp, IconMoon, IconSettings, IconSun, IconZen } from '@/components/ui/icons';
+import { IconHelp, IconSettings, IconZen } from '@/components/ui/icons';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { IconButton, cx } from '@/components/ui/primitives';
-import { resolveTheme, useApp } from '@/state/app-store';
+import { useApp } from '@/state/app-store';
 import { ABOUT, MODULES, isAboutPath, isLandingPath, moduleForPath } from './modules';
 import { Wordmark } from './Wordmark';
 import { MenuBar } from './MenuBar';
@@ -25,7 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = moduleForPath(pathname);
   const onAbout = isAboutPath(pathname);
   const title = current?.title ?? (onAbout ? ABOUT.title : null);
-  const { prefs, loadPrefs, setPrefs, zen, setZen, openDialog, initStorage, storage, dismissMigrationNotes } = useApp();
+  const { loadPrefs, zen, setZen, openDialog, initStorage, storage, dismissMigrationNotes } = useApp();
 
   useEffect(() => {
     loadPrefs();
@@ -36,8 +37,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (zen && current?.id !== 'play') setZen(false);
   }, [zen, current, setZen]);
-
-  const dark = resolveTheme(prefs.theme) === 'dark';
 
   if (isLandingPath(pathname))
     return (
@@ -81,9 +80,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <ABOUT.Icon />
             </Link>
-            <IconButton label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setPrefs({ theme: dark ? 'light' : 'dark' })}>
-              {dark ? <IconSun /> : <IconMoon />}
-            </IconButton>
+            <ThemeToggle />
             <IconButton label="Settings" onClick={() => openDialog('settings')}>
               <IconSettings />
             </IconButton>
