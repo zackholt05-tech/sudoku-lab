@@ -1,6 +1,7 @@
 /**
  * New game: difficulty, daily puzzle, explicit seed, or pasted import (validated
- * in the engine worker with conflict and uniqueness checks).
+ * in the engine worker with conflict and uniqueness checks). The form is shown
+ * in a dialog during a game and inline on Play when there is no game to resume.
  */
 'use client';
 
@@ -28,6 +29,14 @@ export function NewGameDialog({
   onStart: (s: GameSource) => void;
   defaultTarget: DifficultyLabel;
 }) {
+  return (
+    <Dialog open={open} onClose={onClose} title="New game">
+      <NewGameForm onStart={onStart} defaultTarget={defaultTarget} />
+    </Dialog>
+  );
+}
+
+export function NewGameForm({ onStart, defaultTarget }: { onStart: (s: GameSource) => void; defaultTarget: DifficultyLabel }) {
   const [tab, setTab] = useState<Tab>('difficulty');
   const [target, setTarget] = useState<DifficultyLabel>(defaultTarget);
   const [seedText, setSeedText] = useState('');
@@ -51,7 +60,7 @@ export function NewGameDialog({
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="New game">
+    <>
       <div className="mb-4">
         <SegmentedControl
           label="Puzzle source"
@@ -166,6 +175,6 @@ export function NewGameDialog({
           <p className="text-[13px] text-fg-3">The puzzle is checked in this browser; nothing is uploaded.</p>
         </div>
       ) : null}
-    </Dialog>
+    </>
   );
 }

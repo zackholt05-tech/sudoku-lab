@@ -1,13 +1,11 @@
 import { type Page, expect, test } from '@playwright/test';
-import { storedEvents } from './helpers';
+import { startNewGame, storedEvents } from './helpers';
 
 const readOnlyBanner = (p: Page) => p.getByText('This game is open in another tab');
 
 test('only one tab writes to a session; ownership moves on request', async ({ context }) => {
   const a = await context.newPage();
-  await a.goto('/play/');
-  const gridA = a.getByRole('grid', { name: /Sudoku board/ });
-  await expect(gridA).toBeVisible({ timeout: 15_000 });
+  const gridA = await startNewGame(a);
   await gridA.getByRole('gridcell', { name: /, empty$/ }).first().click();
   await a.keyboard.press('n');
   await a.keyboard.press('4');

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { importFixtureHistory, storedEvents } from './helpers';
+import { importFixtureHistory, startNewGame, storedEvents } from './helpers';
 
 const HARD = 's-000000000000000e';
 
@@ -62,9 +62,7 @@ test.describe('Information', () => {
 
   test('reading the current game leaves Play untouched', async ({ context }) => {
     const play = await context.newPage();
-    await play.goto('/play/');
-    const grid = play.getByRole('grid', { name: /Sudoku board/ });
-    await expect(grid).toBeVisible({ timeout: 15_000 });
+    const grid = await startNewGame(play);
     await grid.getByRole('gridcell', { name: /, empty$/ }).first().click();
     await play.keyboard.press('n');
     await play.keyboard.press('4');
