@@ -1,7 +1,8 @@
 /**
- * Play module: board-centred layout with toolbar and number pad, a session
- * inspector (timer, puzzle facts, controls), justified hints, completion
- * summary, Zen mode and the full keyboard matrix.
+ * Play module: a start screen to choose the puzzle when no game is open, then a
+ * board-centred layout with toolbar and number pad, a session inspector (timer,
+ * puzzle facts, controls), justified hints, completion summary, Zen mode and
+ * the full keyboard matrix.
  */
 'use client';
 
@@ -22,7 +23,7 @@ import { isCancelled } from '@/workers/client';
 import { engine } from '@/workers/engine-client';
 import { CompletionPanel } from './CompletionPanel';
 import { type HintState, HintPanel } from './HintPanel';
-import { NewGameDialog } from './NewGameDialog';
+import { NewGameDialog, NewGameForm } from './NewGameDialog';
 import { Timer } from './Timer';
 import { useGameKeys } from './useGameKeys';
 import { type GameSource, usePlaySession } from './usePlaySession';
@@ -227,12 +228,29 @@ export function PlayScreen() {
 
   // ------------------------------------------------------------ render
 
-  if (phase === 'error' && !controller) {
+  if (phase === 'choosing' && !controller) {
     return (
-      <div className="mx-auto max-w-xl p-6">
-        <ErrorState title="Could not start a puzzle" action={<Button onClick={() => void startNew({ kind: 'random', target: prefs.lastTarget })}>Try again</Button>}>
-          {error}
-        </ErrorState>
+      <div className="mx-auto w-full max-w-[560px] space-y-4 px-4 py-8 sm:px-6 sm:py-12">
+        <div>
+          <h1 className="font-display text-[22px] font-medium tracking-[-0.01em] text-fg">New game</h1>
+          <p className="text-[13px] text-fg-3">Choose a difficulty, or play the daily puzzle, a seed, or your own.</p>
+        </div>
+        {notice ? (
+          <div role="status" className="border border-line bg-panel px-3 py-2 text-[13px] text-fg-2">
+            {notice}
+          </div>
+        ) : null}
+        {error ? <ErrorState title="Could not start a puzzle">{error}</ErrorState> : null}
+        <section aria-label="Choose a puzzle" className="border border-line bg-panel p-4">
+          <NewGameForm
+            onStart={(source) => {
+              setHint({ status: 'idle' });
+              setSelected(null);
+              void startNew(source);
+            }}
+            defaultTarget={prefs.lastTarget}
+          />
+        </section>
       </div>
     );
   }

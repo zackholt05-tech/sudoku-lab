@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { startNewGame } from './helpers';
 
 // Real audio output is only reliable in Chromium's headless mode.
 test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium only');
@@ -22,8 +23,7 @@ test('music and input sounds are opt-in, start from a gesture, and switch tracks
   });
   const contexts = () => page.evaluate(() => (window as unknown as { __contexts: AudioContext[] }).__contexts.map((c) => c.state));
 
-  await page.goto('/play/');
-  await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
+  await startNewGame(page);
   // Silent by default: Tone is not even loaded.
   expect(await contexts()).toEqual([]);
 

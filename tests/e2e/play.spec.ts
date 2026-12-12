@@ -1,14 +1,28 @@
 import { expect, test } from '@playwright/test';
-import { storedEvents } from './helpers';
+import { startNewGame, storedEvents } from './helpers';
 
 const SOLUTION = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 const NEAR_COMPLETE = '.' + SOLUTION.slice(1, 80) + '.';
 
 test.describe('Play', () => {
-  test('generates a puzzle, records moves, and resumes after reload', async ({ page }) => {
+  test('asks for a difficulty before starting, then generates that puzzle', async ({ page }) => {
     await page.goto('/play/');
-    const grid = page.getByRole('grid', { name: /Sudoku board/ });
-    await expect(grid).toBeVisible({ timeout: 15_000 });
+    const chooser = page.getByRole('region', { name: 'Choose a puzzle' });
+    await expect(chooser).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('grid', { name: /Sudoku board/ })).toHaveCount(0);
+    expect((await storedEvents(page)).events).toEqual([]);
+
+    await chooser.getByRole('radio', { name: 'Easy' }).click();
+    await chooser.getByRole('button', { name: 'Generate Easy puzzle' }).click();
+    await expect(page.getByRole('grid', { name: 'Sudoku board, Easy' })).toBeVisible({ timeout: 15_000 });
+
+    // The choice is remembered for the next start screen.
+    await page.getByRole('button', { name: 'New game' }).first().click();
+    await expect(page.getByRole('dialog', { name: 'New game' }).getByRole('radio', { name: 'Easy' })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  test('generates a puzzle, records moves, and resumes after reload', async ({ page }) => {
+    const grid = await startNewGame(page);
     const empty = grid.getByRole('gridcell', { name: /, empty$/ }).first();
     const label = (await empty.getAttribute('aria-label'))!.split(',')[0];
     await empty.click();
@@ -27,9 +41,7 @@ test.describe('Play', () => {
   });
 
   test('Backspace and Delete clear a typed digit and notes', async ({ page }) => {
-    await page.goto('/play/');
-    const grid = page.getByRole('grid', { name: /Sudoku board/ });
-    await expect(grid).toBeVisible({ timeout: 15_000 });
+    const grid = await startNewGame(page);
     const empty = grid.getByRole('gridcell', { name: /, empty$/ }).first();
     const label = (await empty.getAttribute('aria-label'))!.split(',')[0];
     const cell = (state: string | RegExp) => grid.getByRole('gridcell', { name: typeof state === 'string' ? `${label}, ${state}` : state });
@@ -53,8 +65,7 @@ test.describe('Play', () => {
   });
 
   test('explains a hint before applying it', async ({ page }) => {
-    await page.goto('/play/');
-    await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
+    await startNewGame(page);
     await page.getByRole('button', { name: /^Hint/ }).click();
     const panel = page.getByRole('region', { name: 'Hint' });
     const apply = panel.getByRole('button', { name: /^Place \d at R\dC\d$/ });
@@ -65,11 +76,9 @@ test.describe('Play', () => {
     await expect(page.getByText('assisted', { exact: false }).first()).toBeVisible();
   });
 
-  test('imports a puzzle and completes it', async ({ page }) => {
+  test('imports a puzzle from the start screen and completes it', async ({ page }) => {
     await page.goto('/play/');
-    await expect(page.getByRole('grid', { name: /Sudoku board/ })).toBeVisible({ timeout: 15_000 });
-    await page.getByRole('button', { name: 'New game' }).first().click();
-    const dialog = page.getByRole('dialog', { name: 'New game' });
+    const dialog = page.getByRole('region', { name: 'Choose a puzzle' });
     await dialog.getByRole('radio', { name: 'Import' }).click();
     await dialog.getByRole('textbox').fill(NEAR_COMPLETE);
     await dialog.getByRole('button', { name: 'Check puzzle' }).click();

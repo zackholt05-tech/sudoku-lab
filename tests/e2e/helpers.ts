@@ -16,6 +16,18 @@ export async function importFixtureHistory(page: Page, path = '/analytics/') {
   await expect(dialog).toBeHidden();
 }
 
+/**
+ * Open Play and start a puzzle from the start screen (fresh storage has no game
+ * to resume, so Play waits for a choice). Returns the board.
+ */
+export async function startNewGame(page: Page) {
+  await page.goto('/play/');
+  await page.getByRole('region', { name: 'Choose a puzzle' }).getByRole('button', { name: /^Generate \w+ puzzle$/ }).click();
+  const grid = page.getByRole('grid', { name: /Sudoku board/ });
+  await expect(grid).toBeVisible({ timeout: 15_000 });
+  return grid;
+}
+
 export interface StoredEvent {
   kind: string;
   seq: number;

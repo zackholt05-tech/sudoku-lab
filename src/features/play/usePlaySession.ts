@@ -1,6 +1,6 @@
 /**
- * Play session lifecycle hook: resumes the latest unfinished session or starts
- * a new puzzle, owns the SessionController, coordinates tab ownership and
+ * Play session lifecycle hook: resumes the latest unfinished session or waits
+ * for the player to choose a new puzzle, owns the SessionController, coordinates tab ownership and
  * page visibility, applies setting changes as recorded events, and keeps the
  * status strip truthful.
  */
@@ -24,7 +24,8 @@ export type GameSource =
   | { kind: 'daily'; key: string }
   | { kind: 'puzzle'; record: PuzzleRecord };
 
-export type Phase = 'loading' | 'generating' | 'ready' | 'error';
+/** `choosing`: no game is open; the player picks the next puzzle's difficulty or source. */
+export type Phase = 'loading' | 'choosing' | 'generating' | 'ready';
 
 const noopSubscribe = () => () => {};
 const nullSnapshot = (): ControllerSnapshot | null => null;
@@ -132,7 +133,7 @@ export function usePlaySession() {
       } catch (err) {
         if (isCancelled(err)) return;
         setError(err instanceof Error ? err.message : 'Could not start a puzzle.');
-        setPhase(ctlRef.current ? 'ready' : 'error');
+        setPhase(ctlRef.current ? 'ready' : 'choosing');
       }
     },
     [initStorage, setPrefs, adopt, deps],
@@ -175,7 +176,7 @@ export function usePlaySession() {
     void refreshReadOnly();
   }, [sessionsVersion]);
 
-  /** Resume the most recent active session, else start a new one. */
+  /** Resume the most recent active session, else let the player choose a new puzzle. */
   const loadLatest = useEffectEvent(async (backend: Backend, stale: () => boolean) => {
     const { sessions } = await backend.listSessions();
     const active = latestActiveSession(sessions);
@@ -190,9 +191,9 @@ export function usePlaySession() {
         await adopt(r.controller);
         return;
       }
-      setNotice(`Your last game could not be resumed: ${r.reason} A new puzzle was started; the saved data was kept.`);
+      setNotice(`Your last game could not be resumed: ${r.reason} The saved data was kept.`);
     }
-    await startNew({ kind: 'random', target: useApp.getState().prefs.lastTarget });
+    setPhase('choosing');
   });
 
   // Initial load.

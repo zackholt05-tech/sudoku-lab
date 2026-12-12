@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { importFixtureHistory, storedEvents } from './helpers';
+import { importFixtureHistory, startNewGame, storedEvents } from './helpers';
 
 test('resets all history from Analytics', async ({ page }) => {
   await importFixtureHistory(page);
@@ -19,9 +19,7 @@ test('resets all history from Analytics', async ({ page }) => {
 
 test('a game open in another tab is discarded, not written back', async ({ context }) => {
   const play = await context.newPage();
-  await play.goto('/play/');
-  const grid = play.getByRole('grid', { name: /Sudoku board/ });
-  await expect(grid).toBeVisible({ timeout: 15_000 });
+  const grid = await startNewGame(play);
   await grid.getByRole('gridcell', { name: /, empty$/ }).first().click();
   await play.keyboard.press('n');
   await play.keyboard.press('4');
@@ -35,9 +33,9 @@ test('a game open in another tab is discarded, not written back', async ({ conte
   await other.getByRole('dialog', { name: 'Reset all history?' }).getByRole('button', { name: 'Reset history' }).click();
   await expect(other.getByRole('status').filter({ hasText: /^History reset: 1 session deleted\.$/ })).toBeVisible({ timeout: 10_000 });
 
-  // The Play tab starts a fresh game, and the old session never comes back.
-  await expect(grid).toBeVisible({ timeout: 15_000 });
-  await expect.poll(async () => Object.keys((await storedEvents(play)).lastSeq), { timeout: 15_000 }).toEqual([expect.not.stringMatching(oldId)]);
+  // The Play tab returns to the start screen, and the old session never comes back.
+  await expect(play.getByRole('region', { name: 'Choose a puzzle' })).toBeVisible({ timeout: 15_000 });
+  await expect(grid).toHaveCount(0);
   await play.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
@@ -49,10 +47,8 @@ test('a game open in another tab is discarded, not written back', async ({ conte
   await expect(play.getByText('This game is open in another tab')).toHaveCount(0);
 });
 
-test('resetting from the Play page starts a fresh game', async ({ page }) => {
-  await page.goto('/play/');
-  const grid = page.getByRole('grid', { name: /Sudoku board/ });
-  await expect(grid).toBeVisible({ timeout: 15_000 });
+test('resetting from the Play page returns to the start screen', async ({ page }) => {
+  const grid = await startNewGame(page);
   await grid.getByRole('gridcell', { name: /, empty$/ }).first().click();
   await page.keyboard.press('n');
   await page.keyboard.press('4');
@@ -65,6 +61,10 @@ test('resetting from the Play page starts a fresh game', async ({ page }) => {
   await expect(page.getByRole('status').filter({ hasText: /^History reset: 1 session deleted\.$/ })).toBeVisible({ timeout: 10_000 });
   await page.keyboard.press('Escape');
 
+  const chooser = page.getByRole('region', { name: 'Choose a puzzle' });
+  await expect(chooser).toBeVisible({ timeout: 15_000 });
+  await expect(grid).toHaveCount(0);
+  await chooser.getByRole('button', { name: /^Generate \w+ puzzle$/ }).click();
   await expect(grid).toBeVisible({ timeout: 15_000 });
   await expect(grid.getByRole('gridcell', { name: /, notes / })).toHaveCount(0);
   await expect.poll(async () => Object.keys((await storedEvents(page)).lastSeq), { timeout: 15_000 }).toEqual([expect.not.stringMatching(oldId)]);
