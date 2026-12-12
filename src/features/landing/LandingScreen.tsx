@@ -16,11 +16,10 @@ import { MetallicLink } from '@/components/fx/MetallicButton';
 import { PixelField } from '@/components/fx/PixelField';
 import { Reveal } from '@/components/fx/Reveal';
 import { TiltCard } from '@/components/fx/TiltCard';
-import { IconMoon, IconSun } from '@/components/ui/icons';
-import { IconButton } from '@/components/ui/primitives';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ABOUT, MODULES } from '@/components/shell/modules';
 import { Wordmark } from '@/components/shell/Wordmark';
-import { resolveTheme, useApp } from '@/state/app-store';
+import { useApp } from '@/state/app-store';
 import { FullscreenMenu, type MenuEntry } from './FullscreenMenu';
 import { HeroReplay } from './HeroReplay';
 import type { HeroRun } from './useHeroTrace';
@@ -220,11 +219,10 @@ function ClosingSection() {
 }
 
 function LandingHeader() {
-  const { prefs, loadPrefs, setPrefs } = useApp();
+  const loadPrefs = useApp((s) => s.loadPrefs);
   useEffect(() => {
     loadPrefs();
   }, [loadPrefs]);
-  const dark = resolveTheme(prefs.theme) === 'dark';
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-6 px-5 md:px-8">
@@ -244,9 +242,7 @@ function LandingHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <FullscreenMenu entries={MENU} />
-          <IconButton label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setPrefs({ theme: dark ? 'light' : 'dark' })}>
-            {dark ? <IconSun /> : <IconMoon />}
-          </IconButton>
+          <ThemeToggle />
           <Link href="/play/" className="metal-polished hidden h-9 items-center px-4 text-[14px] font-medium sm:inline-flex">
             Open the lab
           </Link>

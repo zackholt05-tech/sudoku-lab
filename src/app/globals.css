@@ -377,6 +377,54 @@
   }
 }
 
+/* Theme toggle, the same button as zh-personal-site's (from KARG); the one
+   round control. In dark the disc turns back half a revolution and the ring
+   forward, so the seam swaps sides. The site's red hover rim is the accent
+   here. Reduced motion is handled by the global rule at the end of the file. */
+@layer components {
+  .tgl {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--elevated);
+    color: var(--fg-2);
+    cursor: pointer;
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      transform 0.1s;
+  }
+  .tgl:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+  .tgl:active {
+    transform: scale(0.95);
+  }
+  .tgl svg {
+    width: 24px;
+    height: 24px;
+  }
+  .tgl .halves,
+  .tgl .ring {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transition: transform 0.35s ease-in-out;
+  }
+  [data-theme='dark'] .tgl .halves {
+    transform: rotate(-180deg);
+  }
+  [data-theme='dark'] .tgl .ring {
+    transform: rotate(180deg);
+  }
+}
+
 /* Landing page. Arrival and reveal motion is short and settles flat: no glow,
    no parallax. Reduced motion shows everything in place. */
 @layer components {
