@@ -71,7 +71,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#mlp-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
@@ -146,7 +146,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#cnn-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
@@ -231,7 +231,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#gnn-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
@@ -316,7 +316,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#rrn-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
@@ -405,7 +405,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#transformer-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",
@@ -487,7 +487,7 @@
         }
       },
       "evaluation": "/models/results/launch-1.json#policy-small",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "028be8a",
         "sourceSha256": "c23db55334f55ab22f82cbc677299f514890025011152163781b95f623d53b87",

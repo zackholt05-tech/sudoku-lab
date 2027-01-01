@@ -7,7 +7,7 @@ MLP trained by the Sudoku Lab research pipeline (plan `launch-1`). It predicts a
 - Family: mlp; parameters: 714,713; ONNX file: 2,862,781 bytes (2,654,685 gzip).
 - Input: `cells` [1, 81, 19] (cells-onehot-cand-v1). Outputs: `logits` [1, 81, 9] (81x9-logits-v1).
 - Architecture: `research/config/models/mlp-small.json@a45ad97db6`.
-- License: MIT (weights trained by this project on its own generated corpus).
+- License: Apache-2.0 (weights trained by this project on its own generated corpus).
 
 ## Training data
 

@@ -7,7 +7,7 @@ Transformer trained by the Sudoku Lab research pipeline (plan `launch-1`). It pr
 - Family: transformer; parameters: 346,281; ONNX file: 1,399,666 bytes (1,284,256 gzip).
 - Input: `cells` [1, 81, 19] (cells-onehot-cand-v1). Outputs: `logits` [1, 81, 9] (81x9-logits-v1), `attention` [1, 3, 4, 81, 81] (layers-heads-81x81-attention-v1).
 - Architecture: `research/config/models/transformer-small.json@0198e70e9e`.
-- License: MIT (weights trained by this project on its own generated corpus).
+- License: Apache-2.0 (weights trained by this project on its own generated corpus).
 
 ## Training data
 

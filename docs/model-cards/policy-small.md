@@ -7,7 +7,7 @@ RL placement policy trained by the Sudoku Lab research pipeline (plan `launch-1`
 - Family: policy; parameters: 66,826; ONNX file: 320,904 bytes (253,607 gzip).
 - Input: `cells` [1, 81, 19] (cells-onehot-cand-v1). Outputs: `action_logits` [1, 81, 9] (81x9-action-logits-v1), `value` [1, 1] (scalar-value-v1).
 - Architecture: `research/config/models/policy-small.json@7b023b0d37`.
-- License: MIT (weights trained by this project on its own generated corpus).
+- License: Apache-2.0 (weights trained by this project on its own generated corpus).
 
 ## Training data
 
