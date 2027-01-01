@@ -65,7 +65,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#mlp-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
@@ -135,7 +135,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#cnn-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
@@ -215,7 +215,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#gnn-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
@@ -295,7 +295,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#rrn-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
@@ -378,7 +378,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#transformer-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",
@@ -456,7 +456,7 @@
         }
       },
       "evaluation": "/models/results/tiny.json#policy-tiny",
-      "license": "MIT (weights trained by this project on its own generated corpus)",
+      "license": "Apache-2.0 (weights trained by this project on its own generated corpus)",
       "provenance": {
         "revision": "8431d9d with uncommitted research changes",
         "sourceSha256": "47e57c4ef607562d306ab47f68fc283e890c9e3d68f3ee90b33c51e815cd358a",

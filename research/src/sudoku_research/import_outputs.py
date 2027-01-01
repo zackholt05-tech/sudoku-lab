@@ -37,7 +37,7 @@ from .provenance import forward_sha256, source_sha256
 from .training.config import config_hash
 
 REPO = ROOT.parent
-LICENSE = "MIT (weights trained by this project on its own generated corpus)"
+LICENSE = "Apache-2.0 (weights trained by this project on its own generated corpus)"
 
 
 class ImportError_(RuntimeError):

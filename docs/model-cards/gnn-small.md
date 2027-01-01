@@ -7,7 +7,7 @@ Graph neural network trained by the Sudoku Lab research pipeline (plan `launch-1
 - Family: gnn; parameters: 111,497; ONNX file: 499,014 bytes (421,616 gzip).
 - Input: `cells` [1, 81, 19] (cells-onehot-cand-v1). Outputs: `logits` [1, 81, 9] (81x9-logits-v1), `round_logits` [1, 4, 81, 9] (rounds-81x9-logits-v1).
 - Architecture: `research/config/models/gnn-small.json@16aabdaf66`.
-- License: MIT (weights trained by this project on its own generated corpus).
+- License: Apache-2.0 (weights trained by this project on its own generated corpus).
 
 ## Training data
 

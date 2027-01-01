@@ -73,4 +73,5 @@ Next.js 16 as a static export, React 19, TypeScript, Tailwind CSS 4 and zustand.
 
 ## License
 
-[MIT](./LICENSE)
+Copyright 2026 Zackary Holt. Licensed under the [Apache License 2.0](./LICENSE), model weights included.
+Third-party code and fonts keep the licenses noted in their files.

@@ -7,7 +7,7 @@ Recurrent relational network trained by the Sudoku Lab research pipeline (plan `
 - Family: rrn; parameters: 56,009; ONNX file: 315,093 bytes (221,364 gzip).
 - Input: `cells` [1, 81, 19] (cells-onehot-cand-v1). Outputs: `logits` [1, 81, 9] (81x9-logits-v1), `round_logits` [1, 8, 81, 9] (rounds-81x9-logits-v1).
 - Architecture: `research/config/models/rrn-small.json@c7da91a64a`.
-- License: MIT (weights trained by this project on its own generated corpus).
+- License: Apache-2.0 (weights trained by this project on its own generated corpus).
 
 ## Training data
 
